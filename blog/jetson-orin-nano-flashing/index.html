@@ -38,7 +38,7 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=9f5f93e0c88f"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=9b563739d600"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
 <script src="/assets/js/site.js?v=222b1e1a9e4a" defer></script>
 <script src="/assets/js/atmosphere.js?v=a822ac798e30" defer></script>
 </head>
@@ -153,7 +153,129 @@ sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w
 <ul>
 <li>出现 successful 就是大功告成啦!</li>
 </ul>
-<p><img alt="2025-07-10_10-47-39.png" src="assets/20250710104748635.png" loading="lazy" decoding="async"  width="1001" height="179" /></p></article></div><nav class="page-toc article-toc is-visible" aria-label="On this page"><span class="toc-title">ON THIS PAGE</span><a href="#_1" class="toc-level-1">前言</a><a href="#_2" class="toc-level-1">环境搭建过程</a><a href="#ubuntu" class="toc-level-2">在安装有 Ubuntu 系统的电脑主机上安装应用库</a><a href="#nvidia" class="toc-level-2">从 NVIDIA 官网下载所需版本的驱动程序包，和示例根文件系统包</a><a href="#_3" class="toc-level-2">查阅指导文档</a><a href="#_4" class="toc-level-1">开始动手烧录系统</a></nav></div><nav class="post-neighbors" aria-label="Adjacent posts"><a class="post-neighbor previous" href="/blog/rknn-yolov7/"><span class="post-neighbor-label"><i class="link-arrow link-arrow-left" aria-hidden="true"></i>Previous post</span><strong>YOLOv7 目标检测模型训练与 RKNN 适配</strong></a><a class="post-neighbor next" href="/blog/lan-vpn-proxy-for-devices/"><span class="post-neighbor-label">Next post<i class="link-arrow" aria-hidden="true"></i></span><strong>通过局域网主机共享代理：以 Jetson 为例</strong></a></nav></main>
+<p><img alt="2025-07-10_10-47-39.png" src="assets/20250710104748635.png" loading="lazy" decoding="async"  width="1001" height="179" /></p></article><div class="signature article-signature" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg"
+     class="shine-signature"
+     viewBox="0 0 280 120"
+     fill="none"
+     stroke-width="2.5"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     role="img"
+     aria-label="Shine">
+
+  <defs>
+    <linearGradient id="shine-gradient"
+                    x1="20" y1="0"
+                    x2="270" y2="0"
+                    gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#003366"/>
+      <stop offset="32%" stop-color="#003366"/>
+      <stop offset="68%" stop-color="#CC9900"/>
+      <stop offset="100%" stop-color="#CC9900"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .shine-signature path {
+        stroke-dasharray: 1 1;
+      }
+
+      .shine-signature .shine-main {
+        animation:
+          shine-main-dash 7s cubic-bezier(.35,.15,.65,.9) infinite,
+          shine-main-visibility 7s steps(1,end) infinite;
+      }
+
+      .shine-signature .shine-dot {
+        animation:
+          shine-dot-dash 7s linear infinite,
+          shine-dot-visibility 7s steps(1,end) infinite;
+      }
+
+      .shine-signature .shine-tail {
+        animation:
+          shine-tail-dash 7s cubic-bezier(.35,.15,.65,.9) infinite,
+          shine-tail-visibility 7s steps(1,end) infinite;
+      }
+    }
+
+    @keyframes shine-main-dash {
+      0%, 5%    { stroke-dashoffset: 1; }
+      28%, 83%  { stroke-dashoffset: 0; }
+      96%, 100% { stroke-dashoffset: 1; }
+    }
+
+    @keyframes shine-dot-dash {
+      0%, 30%   { stroke-dashoffset: 1; }
+      32%, 79%  { stroke-dashoffset: 0; }
+      81%, 100% { stroke-dashoffset: 1; }
+    }
+
+    @keyframes shine-tail-dash {
+      0%, 34%   { stroke-dashoffset: 1; }
+      48%, 68%  { stroke-dashoffset: 0; }
+      78%, 100% { stroke-dashoffset: 1; }
+    }
+
+    @keyframes shine-main-visibility {
+      0%        { visibility: hidden; }
+      5%        { visibility: visible; }
+      96%, 100% { visibility: hidden; }
+    }
+
+    @keyframes shine-dot-visibility {
+      0%        { visibility: hidden; }
+      30%       { visibility: visible; }
+      81%, 100% { visibility: hidden; }
+    }
+
+    @keyframes shine-tail-visibility {
+      0%        { visibility: hidden; }
+      34%       { visibility: visible; }
+      78%, 100% { visibility: hidden; }
+    }
+  </style>
+
+  <!-- Shi -->
+  <path class="shine-main"
+        stroke="url(#shine-gradient)"
+        pathLength="1"
+        d="M83 22
+           C70 10 46 19 39 34
+           C31 50 60 55 64 69
+           C70 87 44 103 27 92
+           C17 84 30 79 42 85
+           C56 94 69 98 81 84
+           C96 67 106 35 118 22
+           C129 10 136 20 124 38
+           C113 56 95 77 88 94
+           C98 76 108 62 118 65
+           C131 69 109 94 121 95
+           C133 96 142 76 148 65
+           C143 81 133 95 144 95
+           C150 95 154 91 158 87"/>
+
+  <!-- Dot of i -->
+  <path class="shine-dot"
+        stroke="#CC9900"
+        pathLength="1"
+        d="M153 50 Q154 49 155 48"/>
+
+  <!-- ne -->
+  <path class="shine-tail"
+        stroke="url(#shine-gradient)"
+        pathLength="1"
+        d="M158 87
+           C164 81 169 71 173 65
+           C170 76 165 86 162 95
+           C173 77 184 62 193 66
+           C205 71 182 94 195 95
+           C208 96 224 80 225 72
+           C226 62 211 66 207 81
+           C201 99 224 99 242 89
+           C252 84 261 82 270 81"/>
+</svg></div></div><nav class="page-toc article-toc is-visible" aria-label="On this page"><span class="toc-title">ON THIS PAGE</span><a href="#_1" class="toc-level-1">前言</a><a href="#_2" class="toc-level-1">环境搭建过程</a><a href="#ubuntu" class="toc-level-2">在安装有 Ubuntu 系统的电脑主机上安装应用库</a><a href="#nvidia" class="toc-level-2">从 NVIDIA 官网下载所需版本的驱动程序包，和示例根文件系统包</a><a href="#_3" class="toc-level-2">查阅指导文档</a><a href="#_4" class="toc-level-1">开始动手烧录系统</a></nav></div><nav class="post-neighbors" aria-label="Adjacent posts"><a class="post-neighbor previous" href="/blog/rknn-yolov7/"><span class="post-neighbor-label"><i class="link-arrow link-arrow-left" aria-hidden="true"></i>Previous post</span><strong>YOLOv7 目标检测模型训练与 RKNN 适配</strong></a><a class="post-neighbor next" href="/blog/lan-vpn-proxy-for-devices/"><span class="post-neighbor-label">Next post<i class="link-arrow" aria-hidden="true"></i></span><strong>通过局域网主机共享代理：以 Jetson 为例</strong></a></nav></main>
 <footer class="site-footer">
   <div class="wrap footer-utility">
     <a class="footer-license" href="https://github.com/FuTseYi/FuTseYi/blob/main/LICENSING.md" target="_blank" rel="noopener noreferrer"><span>Yoink it.</span><span class="link-arrow" aria-hidden="true"></span><span>CC BY 4.0 &middot; Code MIT</span></a>

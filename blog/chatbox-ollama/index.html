@@ -38,7 +38,7 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=9f5f93e0c88f"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=9b563739d600"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
 <script src="/assets/js/site.js?v=222b1e1a9e4a" defer></script>
 <script src="/assets/js/atmosphere.js?v=a822ac798e30" defer></script>
 </head>
@@ -133,7 +133,129 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload<span 
 在 windows 终端输入 <code>curl http://192.168.XX.XX:11434/api/tags</code>
 若返回 Ollama 的模型列表则代表内网穿透成功
 最后在 Chatbox 中选择 Ollama API 输入 API 域名 <code>http://192.168.XX.XX:11434</code></p>
-</blockquote></article></div><nav class="page-toc article-toc is-visible" aria-label="On this page"><span class="toc-title">ON THIS PAGE</span><a href="#ollama-systemd-ollama" class="toc-level-1">在服务器上安装 Ollama 框架&amp;并使用 systemd 管理 Ollama</a><a href="#chatbox-ollama" class="toc-level-1">使用 Chatbox 连接到远程 Ollama 服务</a><a href="#ollama-systemd-systemctl" class="toc-level-2">Ollama 作为 systemd 服务运行，应使用==systemctl== 设置环境变量：</a><a href="#ollama-11434" class="toc-level-2">在防火墙中允许 Ollama 服务的端口（默认为 11434）</a><a href="#chatbox" class="toc-level-2">在 Chatbox 中配置连接</a></nav></div><nav class="post-neighbors" aria-label="Adjacent posts"><a class="post-neighbor previous" href="/blog/biome-code-review/"><span class="post-neighbor-label"><i class="link-arrow link-arrow-left" aria-hidden="true"></i>Previous post</span><strong>使用 Biome 进行代码检查</strong></a><a class="post-neighbor next" href="/blog/qwen25-vl-vllm-deployment/"><span class="post-neighbor-label">Next post<i class="link-arrow" aria-hidden="true"></i></span><strong>Qwen2.5-VL 的 vLLM 部署与图像分析</strong></a></nav></main>
+</blockquote></article><div class="signature article-signature" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg"
+     class="shine-signature"
+     viewBox="0 0 280 120"
+     fill="none"
+     stroke-width="2.5"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     role="img"
+     aria-label="Shine">
+
+  <defs>
+    <linearGradient id="shine-gradient"
+                    x1="20" y1="0"
+                    x2="270" y2="0"
+                    gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#003366"/>
+      <stop offset="32%" stop-color="#003366"/>
+      <stop offset="68%" stop-color="#CC9900"/>
+      <stop offset="100%" stop-color="#CC9900"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .shine-signature path {
+        stroke-dasharray: 1 1;
+      }
+
+      .shine-signature .shine-main {
+        animation:
+          shine-main-dash 7s cubic-bezier(.35,.15,.65,.9) infinite,
+          shine-main-visibility 7s steps(1,end) infinite;
+      }
+
+      .shine-signature .shine-dot {
+        animation:
+          shine-dot-dash 7s linear infinite,
+          shine-dot-visibility 7s steps(1,end) infinite;
+      }
+
+      .shine-signature .shine-tail {
+        animation:
+          shine-tail-dash 7s cubic-bezier(.35,.15,.65,.9) infinite,
+          shine-tail-visibility 7s steps(1,end) infinite;
+      }
+    }
+
+    @keyframes shine-main-dash {
+      0%, 5%    { stroke-dashoffset: 1; }
+      28%, 83%  { stroke-dashoffset: 0; }
+      96%, 100% { stroke-dashoffset: 1; }
+    }
+
+    @keyframes shine-dot-dash {
+      0%, 30%   { stroke-dashoffset: 1; }
+      32%, 79%  { stroke-dashoffset: 0; }
+      81%, 100% { stroke-dashoffset: 1; }
+    }
+
+    @keyframes shine-tail-dash {
+      0%, 34%   { stroke-dashoffset: 1; }
+      48%, 68%  { stroke-dashoffset: 0; }
+      78%, 100% { stroke-dashoffset: 1; }
+    }
+
+    @keyframes shine-main-visibility {
+      0%        { visibility: hidden; }
+      5%        { visibility: visible; }
+      96%, 100% { visibility: hidden; }
+    }
+
+    @keyframes shine-dot-visibility {
+      0%        { visibility: hidden; }
+      30%       { visibility: visible; }
+      81%, 100% { visibility: hidden; }
+    }
+
+    @keyframes shine-tail-visibility {
+      0%        { visibility: hidden; }
+      34%       { visibility: visible; }
+      78%, 100% { visibility: hidden; }
+    }
+  </style>
+
+  <!-- Shi -->
+  <path class="shine-main"
+        stroke="url(#shine-gradient)"
+        pathLength="1"
+        d="M83 22
+           C70 10 46 19 39 34
+           C31 50 60 55 64 69
+           C70 87 44 103 27 92
+           C17 84 30 79 42 85
+           C56 94 69 98 81 84
+           C96 67 106 35 118 22
+           C129 10 136 20 124 38
+           C113 56 95 77 88 94
+           C98 76 108 62 118 65
+           C131 69 109 94 121 95
+           C133 96 142 76 148 65
+           C143 81 133 95 144 95
+           C150 95 154 91 158 87"/>
+
+  <!-- Dot of i -->
+  <path class="shine-dot"
+        stroke="#CC9900"
+        pathLength="1"
+        d="M153 50 Q154 49 155 48"/>
+
+  <!-- ne -->
+  <path class="shine-tail"
+        stroke="url(#shine-gradient)"
+        pathLength="1"
+        d="M158 87
+           C164 81 169 71 173 65
+           C170 76 165 86 162 95
+           C173 77 184 62 193 66
+           C205 71 182 94 195 95
+           C208 96 224 80 225 72
+           C226 62 211 66 207 81
+           C201 99 224 99 242 89
+           C252 84 261 82 270 81"/>
+</svg></div></div><nav class="page-toc article-toc is-visible" aria-label="On this page"><span class="toc-title">ON THIS PAGE</span><a href="#ollama-systemd-ollama" class="toc-level-1">在服务器上安装 Ollama 框架&amp;并使用 systemd 管理 Ollama</a><a href="#chatbox-ollama" class="toc-level-1">使用 Chatbox 连接到远程 Ollama 服务</a><a href="#ollama-systemd-systemctl" class="toc-level-2">Ollama 作为 systemd 服务运行，应使用==systemctl== 设置环境变量：</a><a href="#ollama-11434" class="toc-level-2">在防火墙中允许 Ollama 服务的端口（默认为 11434）</a><a href="#chatbox" class="toc-level-2">在 Chatbox 中配置连接</a></nav></div><nav class="post-neighbors" aria-label="Adjacent posts"><a class="post-neighbor previous" href="/blog/biome-code-review/"><span class="post-neighbor-label"><i class="link-arrow link-arrow-left" aria-hidden="true"></i>Previous post</span><strong>使用 Biome 进行代码检查</strong></a><a class="post-neighbor next" href="/blog/qwen25-vl-vllm-deployment/"><span class="post-neighbor-label">Next post<i class="link-arrow" aria-hidden="true"></i></span><strong>Qwen2.5-VL 的 vLLM 部署与图像分析</strong></a></nav></main>
 <footer class="site-footer">
   <div class="wrap footer-utility">
     <a class="footer-license" href="https://github.com/FuTseYi/FuTseYi/blob/main/LICENSING.md" target="_blank" rel="noopener noreferrer"><span>Yoink it.</span><span class="link-arrow" aria-hidden="true"></span><span>CC BY 4.0 &middot; Code MIT</span></a>
