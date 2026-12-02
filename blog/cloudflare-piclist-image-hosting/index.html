@@ -38,8 +38,8 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=9b563739d600"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
-<script src="/assets/js/site.js?v=222b1e1a9e4a" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=4e1ba9e52067"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<script src="/assets/js/site.js?v=eb790897cf6f" defer></script>
 <script src="/assets/js/atmosphere.js?v=a822ac798e30" defer></script>
 </head>
 <body class="blog-page article-page">
@@ -72,12 +72,12 @@
 <ol>
 <li>一个提前注册好的 Cloudflare 账号，并添加一个付费计划,不必担心扣费，可以选择 0 元免费计划</li>
 <li>一个提前注册好的域名，可以选便宜一些的,域名后缀无所谓，只是作为图片网址使用如果不想花一年十几块的域名费，也可以去网上找免费的域名使用</li>
-<li><a href="https://github.com/Kuingsmile/PicList">Piclist软件</a></li>
+<li><a href="https://github.com/Kuingsmile/PicList" rel="noopener noreferrer" target="_blank">Piclist软件</a></li>
 </ol>
 <h2 id="cloudflare-r2">创建 Cloudflare R2 存储桶</h2>
 <p><strong>R2 实际上是一个对象存储。Cloudflare 提供 10G 的免费存储和每月 1000 万次的免费访问</strong></p>
 <ol>
-<li>进入 <a href="https://dash.cloudflare.com/">Cloudflare 仪表盘</a>，进入 R2 页面，为你的存储桶起一个名字，然后单击创建</li>
+<li>进入 <a href="https://dash.cloudflare.com/" rel="noopener noreferrer" target="_blank">Cloudflare 仪表盘</a>，进入 R2 页面，为你的存储桶起一个名字，然后单击创建</li>
 </ol>
 <p><img alt="202408281607397" src="assets/202408281607397.png" loading="lazy" decoding="async"  width="1997" height="1368" /></p>
 <ol start="2">
@@ -111,7 +111,7 @@
 <p>现在，事情来到了最后一步 —— 我们需要一个工具软件来接入我们配置好的 S3 API，方便我们从本地上传和管理图片，而不必每次都打开 cloudflare 面板，而 PicList 就是这方面的不二之选。</p>
 </blockquote>
 <ol>
-<li>打开 <a href="https://piclist.cn/">PicList 官方网站</a>，下载安装软件</li>
+<li>打开 <a href="https://piclist.cn/" rel="noopener noreferrer" target="_blank">PicList 官方网站</a>，下载安装软件</li>
 <li>载安装软件，打开后，可以看到，其已经内置支持了不少图床,但是…… 好像就是没有我们用的 cloudflare R2？别急，移步左侧的 “插件” 选项,搜索 s3</li>
 <li>~~插件有 s3 和 s3-lls,不知道是是不是 BUG,使用两者插件输出图片链接格式不同,对于 CF 图床生成的链接格式 (自定义域名 / 设定的文件路径 / 文件名),s3-lls 插件输出才符合~~</li>
 </ol>
@@ -181,8 +181,8 @@
 </blockquote>
 <h2 id="_2">相关参考链接</h2>
 <blockquote>
-<p><a href="https://www.zbf1009.top/archives/28">https://www.zbf1009.top/archives/28</a></p>
-<p><a href="https://tyxiaoming.xin/2025/01/12/%E6%90%AD%E5%BB%BA%E5%9B%BE%E5%BA%8A/">https://tyxiaoming.xin/2025/01/12/%E6%90%AD%E5%BB%BA%E5%9B%BE%E5%BA%8A/</a></p>
+<p><a href="https://www.zbf1009.top/archives/28" rel="noopener noreferrer" target="_blank">https://www.zbf1009.top/archives/28</a></p>
+<p><a href="https://tyxiaoming.xin/2025/01/12/%E6%90%AD%E5%BB%BA%E5%9B%BE%E5%BA%8A/" rel="noopener noreferrer" target="_blank">https://tyxiaoming.xin/2025/01/12/%E6%90%AD%E5%BB%BA%E5%9B%BE%E5%BA%8A/</a></p>
 </blockquote></article><div class="signature article-signature" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg"
      class="shine-signature"
      viewBox="0 0 280 120"

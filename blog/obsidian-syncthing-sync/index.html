@@ -38,8 +38,8 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=9b563739d600"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
-<script src="/assets/js/site.js?v=222b1e1a9e4a" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=4e1ba9e52067"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<script src="/assets/js/site.js?v=eb790897cf6f" defer></script>
 <script src="/assets/js/atmosphere.js?v=a822ac798e30" defer></script>
 </head>
 <body class="blog-page article-page">
@@ -75,20 +75,20 @@
 <p>Obsidian 的同步最大的问题是 IOS 端，在桌面端我们可以利用 OneDrive，Dropbox 等工具来同步，但是在 IOS 端我们无法使用这些工具来同步其他 app 的数据，所以如果不使用官方的同步，我们只能依赖插件，例如 <code>remotely-save</code> 和 <code>live-sync</code> 或者基于 <code>git</code> 的 http 插件以及 <code>working copy</code> 来同步文件，这些插件的最大问题就是性能和对冲突的处理策略不友好，那么 <code>syncthing</code> 便是终极的同步方案！</p>
 <p><code>Syncthing</code> 一个几乎实时的 Obsidian 同步方案，某些方面，它甚至优于官方同步。</p>
 <h2 id="syncthing">Syncthing 的介绍</h2>
-<p>以下来自 <a href="https://syncthing.net/">官网</a></p>
+<p>以下来自 <a href="https://syncthing.net/" rel="noopener noreferrer" target="_blank">官网</a></p>
 <blockquote>
 <p>Syncthing is a <strong>continuous file synchronization</strong> program. It synchronizes files between two or more computers in real time, safely protected from prying eyes. Your data is your data alone and you deserve to choose where it is stored, whether it is shared with some third party, and how it’s transmitted over the internet.</p>
 </blockquote>
 <p>总结来说：syncthing 是一个开源的多端 p2p 同步工具。</p>
 <h2 id="syncthing_1">Syncthing 的安装</h2>
-<p>桌面端的下载地址：<a href="https://syncthing.net/downloads/">官网下载</a></p>
+<p>桌面端的下载地址：<a href="https://syncthing.net/downloads/" rel="noopener noreferrer" target="_blank">官网下载</a></p>
 <h3 id="windows">Windows 端</h3>
 <p>windows 端有 2 类客户端，一类是基于命令行 +web 端 ui 的客户端，一类是集成 ui 客户端，两种都是一样的。</p>
 <h4 id="ui-ui">集成 UI 客户端 (有本地 UI 界面)</h4>
-<p><a href="https://github.com/canton7/SyncTrayzor">SyncTrayzor 下载地址</a></p>
+<p><a href="https://github.com/canton7/SyncTrayzor" rel="noopener noreferrer" target="_blank">SyncTrayzor 下载地址</a></p>
 <h4 id="webui-base">基于 WebUI 的 Base 客户端</h4>
-<p>建议下载安装版 <a href="https://github.com/Bill-Stewart/SyncthingWindowsSetup/">Windows 安装版</a></p>
-<p>运行：开启菜单中搜索 <code>syncthing</code>，找到 <code>Start Syncthing</code> 打开即运行，没有窗口，没有托盘，这时我们打开浏览器，输入 <code>http://127.0.0.1:8384</code> 即可管理 <a href="https://syncthing.net/">Syncthing</a>。</p>
+<p>建议下载安装版 <a href="https://github.com/Bill-Stewart/SyncthingWindowsSetup/" rel="noopener noreferrer" target="_blank">Windows 安装版</a></p>
+<p>运行：开启菜单中搜索 <code>syncthing</code>，找到 <code>Start Syncthing</code> 打开即运行，没有窗口，没有托盘，这时我们打开浏览器，输入 <code>http://127.0.0.1:8384</code> 即可管理 <a href="https://syncthing.net/" rel="noopener noreferrer" target="_blank">Syncthing</a>。</p>
 <p>注意：安装版无法开机自启动，你可以安装以下步骤设置自启动。</p>
 <ol>
 <li>资源管理器打开 <code>%APPDATA%\Microsoft\Windows\Start Menu\Programs\Syncthing</code> 复制 <code>Start Syncthing</code> 这个快捷方式</li>
@@ -101,9 +101,9 @@
 <p>iPhone 上一直没有一个友好的 syncthing 客户端，主要是无法跨沙箱，也就无法同步文件夹，这确实非常的难受，使用起来很受限，之前一直使用 <code>mobius sync</code> 这个收费的客户端，它能跨沙箱，但是如果体验后就必须保持后台，使用体验不算很好。直到开源的 <code>Synctrain</code> 的出现让 IOS 上的同步体验达到几乎无感。</p>
 </blockquote>
 <h4 id="synctrain">Synctrain(免费开源,建议使用这个)</h4>
-<p><a href="https://github.com/pixelspark/sushitrain">Github 项目</a></p>
-<p>App Store：<a href="https://apps.apple.com/nl/app/synctrain/id6553985316">Download on the App Store</a>(非国区哦)</p>
-<p>TF：<a href="https://testflight.apple.com/join/2f54I4CM">Test beta versions through TestFlight</a></p>
+<p><a href="https://github.com/pixelspark/sushitrain" rel="noopener noreferrer" target="_blank">Github 项目</a></p>
+<p>App Store：<a href="https://apps.apple.com/nl/app/synctrain/id6553985316" rel="noopener noreferrer" target="_blank">Download on the App Store</a>(非国区哦)</p>
+<p>TF：<a href="https://testflight.apple.com/join/2f54I4CM" rel="noopener noreferrer" target="_blank">Test beta versions through TestFlight</a></p>
 <h4 id="mobius-sync">Mobius Sync</h4>
 <p>App Store 下载，国区 38 元买断，也很不错的 app。</p>
 <p><strong>两个 app 最大的区别在于能否用快捷方式！</strong></p>
@@ -159,8 +159,8 @@
 <h2 id="syncthing_3">Syncthing 并非仅能同步局域网内的电脑，广域网内电脑照样好同步 (后续更新)</h2>
 <h2 id="_2">参考链接</h2>
 <blockquote>
-<p><a href="https://laozhang.org/archives/3506.html">Obsidian多端同步终极大法Syncthing、备份终极大法Kopia | 老张博客</a></p>
-<p><a href="https://blog.zdawn.net/archives/obisidian-sync-to-syncthing">Obsidian利用Syncthing全平台同步终极方案 - Janz Blog</a></p>
+<p><a href="https://laozhang.org/archives/3506.html" rel="noopener noreferrer" target="_blank">Obsidian多端同步终极大法Syncthing、备份终极大法Kopia | 老张博客</a></p>
+<p><a href="https://blog.zdawn.net/archives/obisidian-sync-to-syncthing" rel="noopener noreferrer" target="_blank">Obsidian利用Syncthing全平台同步终极方案 - Janz Blog</a></p>
 </blockquote></article><div class="signature article-signature" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg"
      class="shine-signature"
      viewBox="0 0 280 120"

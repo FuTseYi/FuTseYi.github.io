@@ -38,8 +38,8 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=9b563739d600"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
-<script src="/assets/js/site.js?v=222b1e1a9e4a" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=4e1ba9e52067"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<script src="/assets/js/site.js?v=eb790897cf6f" defer></script>
 <script src="/assets/js/atmosphere.js?v=a822ac798e30" defer></script>
 </head>
 <body class="blog-page article-page">
@@ -72,7 +72,7 @@
 <p>一直想给自己的域名配一套邮箱地址：对外使用简洁的自定义地址，收到的邮件仍然由熟悉的 Outlook 统一管理。</p>
 <p>但仔细想想，我现阶段并不需要用域名<strong>发送</strong>邮件，也不需要为它单独开一个邮箱客户端、购买存储空间或维护邮件服务器。真正需要的只有一件事：</p>
 <p><strong>别人给自有域名发信，邮件可以自动转发到现有的 Outlook 收件箱。</strong></p>
-<p>最后选择了 <a href="https://developers.cloudflare.com/email-service/">Cloudflare Email Routing</a>。整个过程不需要部署服务器，也没有额外购买企业邮箱。配置完成后，我用其他邮箱实际测试过收信，转发链路正常。</p>
+<p>最后选择了 <a href="https://developers.cloudflare.com/email-service/" rel="noopener noreferrer" target="_blank">Cloudflare Email Routing</a>。整个过程不需要部署服务器，也没有额外购买企业邮箱。配置完成后，我用其他邮箱实际测试过收信，转发链路正常。</p>
 <p>这篇文章把步骤和几个容易忽略的细节记录下来，以后换域名或调整转发规则时也能直接参考。</p>
 <blockquote>
 <p>文中邮箱与域名统一使用 <code>example.com</code> 等示例值；实际操作时替换为自己的域名和已验证的收件邮箱即可。</p>
@@ -108,7 +108,7 @@ Cloudflare Email Routing（接收、匹配规则并转发）
 <p>如果域名已经接入 Microsoft 365、Google Workspace 等邮箱服务，不要直接覆盖正在使用的 MX 记录。否则原本的收信系统可能受到影响。这次我的域名没有需要保留的其他收信服务，所以可以直接启用 Cloudflare 的邮件路由。</p>
 <h2 id="cloudflare-email-routing">Cloudflare Email Routing 配置过程</h2>
 <h3 id="_4">启用邮件路由</h3>
-<p>进入 <a href="https://dash.cloudflare.com/">Cloudflare Dashboard</a>：</p>
+<p>进入 <a href="https://dash.cloudflare.com/" rel="noopener noreferrer" target="_blank">Cloudflare Dashboard</a>：</p>
 <div class="codehilite"><pre><span></span><code>Cloudflare Dashboard
 → Email / 电子邮件服务
 → Email Routing / 邮件路由
@@ -121,12 +121,12 @@ Cloudflare Email Routing（接收、匹配规则并转发）
 <h3 id="dnsmxspfdkim">检查 DNS：MX、SPF、DKIM</h3>
 <p>Cloudflare 会提示配置邮件路由所需的 DNS 记录。我的配置中，启用后相关记录已经自动同步，没有必要逐条手动复制。</p>
 <p>其中最重要的是：</p>
-<div class="article-table" role="region" aria-label="Data table" tabindex="0"><table>
+<div aria-label="Data table" class="article-table" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>记录类型</th>
-<th>用途</th>
-<th>配置建议</th>
+<th scope="col">记录类型</th>
+<th scope="col">用途</th>
+<th scope="col">配置建议</th>
 </tr>
 </thead>
 <tbody>
@@ -146,8 +146,8 @@ Cloudflare Email Routing（接收、匹配规则并转发）
 <td>按 Cloudflare 控制台的实际提示配置</td>
 </tr>
 </tbody>
-</table></div>
-<p>在 DNS 页面能看到 Cloudflare 对应的 MX 服务器记录，是检查是否接管收信入口的直观方式。<strong>MX 优先级以控制台生成的值为准</strong>，不要照搬其他人的数字。</p>
+</table>
+</div><p>在 DNS 页面能看到 Cloudflare 对应的 MX 服务器记录，是检查是否接管收信入口的直观方式。<strong>MX 优先级以控制台生成的值为准</strong>，不要照搬其他人的数字。</p>
 <p>如果域名已经有 SPF 记录，也应当合并所需机制，而不是额外再创建一条独立的 <code>v=spf1</code> 记录。</p>
 <h3 id="outlook">添加并验证 Outlook 目标邮箱</h3>
 <p>这一步非常关键，也是我实际配置过程中碰到的一个限制。</p>
@@ -167,11 +167,11 @@ Cloudflare Email Routing（接收、匹配规则并转发）
 <h3 id="_5">创建四个自定义邮箱地址</h3>
 <p>目标地址验证完成后，进入域名的 <strong>Routing Rules / 路由规则</strong> 页面，点击 <strong>Create routing rule / 创建路由规则</strong>。</p>
 <p>在我的中文控制台里，创建规则时主要填写三项：</p>
-<div class="article-table" role="region" aria-label="Data table" tabindex="0"><table>
+<div aria-label="Data table" class="article-table" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>字段</th>
-<th>我的选择</th>
+<th scope="col">字段</th>
+<th scope="col">我的选择</th>
 </tr>
 </thead>
 <tbody>
@@ -188,14 +188,14 @@ Cloudflare Email Routing（接收、匹配规则并转发）
 <td><strong>发送到电子邮件</strong>，然后选择已验证的 Outlook 目标地址</td>
 </tr>
 </tbody>
-</table></div>
-<p>这里不需要选择 <code>发送到 Worker</code>。只有简单转发需求时，用控制台内置规则就足够了。</p>
+</table>
+</div><p>这里不需要选择 <code>发送到 Worker</code>。只有简单转发需求时，用控制台内置规则就足够了。</p>
 <p>为了兼顾个人身份、正式联系和研究交流，我最终采用四个地址。下表全部以示例域名演示：</p>
-<div class="article-table" role="region" aria-label="Data table" tabindex="0"><table>
+<div aria-label="Data table" class="article-table" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>示例地址</th>
-<th>用途</th>
+<th scope="col">示例地址</th>
+<th scope="col">用途</th>
 </tr>
 </thead>
 <tbody>
@@ -216,8 +216,8 @@ Cloudflare Email Routing（接收、匹配规则并转发）
 <td>学术与科研合作</td>
 </tr>
 </tbody>
-</table></div>
-<p>这四条规则的操作都相同：<strong>转发至同一个已验证的 Outlook 收件箱</strong>。创建完成后，确认每条规则的状态均为 <code>Active</code> / <code>已启用</code>。</p>
+</table>
+</div><p>这四条规则的操作都相同：<strong>转发至同一个已验证的 Outlook 收件箱</strong>。创建完成后，确认每条规则的状态均为 <code>Active</code> / <code>已启用</code>。</p>
 <p>我没有继续增加更多用途相近的别名。对个人使用来说，能覆盖真实场景、又不会增加额外管理负担，比追求地址数量更重要。</p>
 <h3 id="catch-all">保持 Catch-all 关闭</h3>
 <p><code>Catch-all</code> 是通配符收件规则，可以处理那些没有被明确创建的地址，例如有人发信到 <code>random@example.com</code>。</p>
@@ -259,11 +259,11 @@ Cloudflare Email Routing（接收、匹配规则并转发）
 <p><strong>用自己的域名作为稳定的对外入口，用成熟的邮箱服务负责日常收件。</strong> 对现阶段的我来说，这已经是简洁、可维护且足够实用的方案。</p>
 <h2 id="_14">参考资料</h2>
 <ul>
-<li><a href="https://developers.cloudflare.com/email-service/">Cloudflare Email Service 文档</a></li>
-<li><a href="https://developers.cloudflare.com/email-service/get-started/route-emails/">Cloudflare：开始配置邮件路由</a></li>
-<li><a href="https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/">Cloudflare：邮箱地址与转发规则</a></li>
-<li><a href="https://developers.cloudflare.com/email-service/configuration/domains/">Cloudflare：邮件路由 DNS 配置</a></li>
-<li><a href="https://developers.cloudflare.com/email-service/concepts/email-lifecycle/">Cloudflare：邮件处理流程</a></li>
+<li><a href="https://developers.cloudflare.com/email-service/" rel="noopener noreferrer" target="_blank">Cloudflare Email Service 文档</a></li>
+<li><a href="https://developers.cloudflare.com/email-service/get-started/route-emails/" rel="noopener noreferrer" target="_blank">Cloudflare：开始配置邮件路由</a></li>
+<li><a href="https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/" rel="noopener noreferrer" target="_blank">Cloudflare：邮箱地址与转发规则</a></li>
+<li><a href="https://developers.cloudflare.com/email-service/configuration/domains/" rel="noopener noreferrer" target="_blank">Cloudflare：邮件路由 DNS 配置</a></li>
+<li><a href="https://developers.cloudflare.com/email-service/concepts/email-lifecycle/" rel="noopener noreferrer" target="_blank">Cloudflare：邮件处理流程</a></li>
 </ul></article><div class="signature article-signature" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg"
      class="shine-signature"
      viewBox="0 0 280 120"

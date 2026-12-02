@@ -39,8 +39,8 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=9b563739d600"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
-<script src="/assets/js/site.js?v=222b1e1a9e4a" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=4e1ba9e52067"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<script src="/assets/js/site.js?v=eb790897cf6f" defer></script>
 <script src="/assets/js/atmosphere.js?v=a822ac798e30" defer></script>
 </head>
 <body class="blog-page article-page">
@@ -84,12 +84,12 @@
 <hr />
 <h3 id="icloud">iCloud 邮箱邮件通知配置</h3>
 <h4 id="icloud-smtp">iCloud SMTP 配置参数</h4>
-<div class="article-table" role="region" aria-label="Data table" tabindex="0"><table>
+<div aria-label="Data table" class="article-table" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>参数</th>
-<th>示例</th>
-<th>说明</th>
+<th scope="col">参数</th>
+<th scope="col">示例</th>
+<th scope="col">说明</th>
 </tr>
 </thead>
 <tbody>
@@ -144,13 +144,13 @@
 <td>自定义邮件发件地址</td>
 </tr>
 </tbody>
-</table></div>
-<blockquote>
+</table>
+</div><blockquote>
 <p><strong>注意</strong>：iCloud 需要使用 “应用专用密码” 代替登录密码，确保 SMTP 认证成功。</p>
 </blockquote>
 <h4 id="_2">应用专用密码获取方式</h4>
 <ul>
-<li>访问 Apple's <a href="https://appleid.apple.com/">Apple ID 账户页面</a></li>
+<li>访问 Apple's <a href="https://appleid.apple.com/" rel="noopener noreferrer" target="_blank">Apple ID 账户页面</a></li>
 <li>开启两步验证或双因素认证</li>
 <li>生成新的应用专用密码，复制用于 <code>SMTP_PASS</code>
 <img alt="20251012213948306" src="assets/20251012213948306.jpg" loading="lazy" decoding="async"  width="1209" height="882" /></li>
@@ -163,12 +163,12 @@
 <hr />
 <h3 id="gmail">Gmail 邮箱邮件通知配置</h3>
 <h4 id="gmail-smtp">Gmail SMTP 配置参数</h4>
-<div class="article-table" role="region" aria-label="Data table" tabindex="0"><table>
+<div aria-label="Data table" class="article-table" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>参数</th>
-<th>示例</th>
-<th>说明</th>
+<th scope="col">参数</th>
+<th scope="col">示例</th>
+<th scope="col">说明</th>
 </tr>
 </thead>
 <tbody>
@@ -203,10 +203,10 @@
 <td>博主邮箱，接收新评论通知</td>
 </tr>
 </tbody>
-</table></div>
-<h4 id="_4">应用专用密码获取方式</h4>
+</table>
+</div><h4 id="_4">应用专用密码获取方式</h4>
 <ul>
-<li>登录 Google 账户，进入 <a href="https://myaccount.google.com/apppasswords">应用专用密码页面</a></li>
+<li>登录 Google 账户，进入 <a href="https://myaccount.google.com/apppasswords" rel="noopener noreferrer" target="_blank">应用专用密码页面</a></li>
 <li>为你的 Waline 服务生成应用专用密码</li>
 <li>将生成的密码填入 <code>SMTP_PASS</code>
 <img alt="2025-10-12_21-43-49.png" src="assets/20251012214354595.jpg" loading="lazy" decoding="async"  width="1138" height="945" /></li>
@@ -267,11 +267,11 @@
 </ol>
 <hr />
 <h3 id="_6">常见问题与解决方案</h3>
-<div class="article-table" role="region" aria-label="Data table" tabindex="0"><table>
+<div aria-label="Data table" class="article-table" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>问题</th>
-<th>解决方案</th>
+<th scope="col">问题</th>
+<th scope="col">解决方案</th>
 </tr>
 </thead>
 <tbody>
@@ -292,7 +292,8 @@
 <td>改用 587 端口并关闭直接 SSL (SMTP_SECURE=false)</td>
 </tr>
 </tbody>
-</table></div></article><div class="signature article-signature" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg"
+</table>
+</div></article><div class="signature article-signature" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg"
      class="shine-signature"
      viewBox="0 0 280 120"
      fill="none"

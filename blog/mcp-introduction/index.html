@@ -38,8 +38,8 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=9b563739d600"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
-<script src="/assets/js/site.js?v=222b1e1a9e4a" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=4e1ba9e52067"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<script src="/assets/js/site.js?v=eb790897cf6f" defer></script>
 <script src="/assets/js/atmosphere.js?v=a822ac798e30" defer></script>
 </head>
 <body class="blog-page article-page">
@@ -81,12 +81,12 @@
 </ul>
 <h2 id="mcp-0">MCP 的技术架构（0 基础易懂版）</h2>
 <p>MCP 采用典型的“客户端 - 服务器”架构，分为三个主要角色：</p>
-<div class="article-table" role="region" aria-label="Data table" tabindex="0"><table>
+<div aria-label="Data table" class="article-table" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>角色</th>
-<th>作用</th>
-<th>举例</th>
+<th scope="col">角色</th>
+<th scope="col">作用</th>
+<th scope="col">举例</th>
 </tr>
 </thead>
 <tbody>
@@ -106,8 +106,8 @@
 <td>数据库服务器、API 服务、文件服务器</td>
 </tr>
 </tbody>
-</table></div>
-<h2 id="mcp_2">MCP 的工作流程</h2>
+</table>
+</div><h2 id="mcp_2">MCP 的工作流程</h2>
 <ol>
 <li><strong>初始化连接</strong>：Host 中的 MCP Client 与 MCP Server 建立连接。</li>
 <li><strong>请求资源/工具</strong>：当 AI 模型需要外部数据或功能时，Client 向 Server 发出请求。</li>
@@ -130,12 +130,12 @@
 </ul>
 <h2 id="mcp_5">MCP 架构简化理解</h2>
 <p>MCP 采用<strong>客户端 - 服务器（C/S）架构</strong>，包含三个核心角色 ：</p>
-<div class="article-table" role="region" aria-label="Data table" tabindex="0"><table>
+<div aria-label="Data table" class="article-table" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>角色</th>
-<th>职责举例</th>
-<th>类比</th>
+<th scope="col">角色</th>
+<th scope="col">职责举例</th>
+<th scope="col">类比</th>
 </tr>
 </thead>
 <tbody>
@@ -155,8 +155,8 @@
 <td>U 盘/外设</td>
 </tr>
 </tbody>
-</table></div>
-<hr />
+</table>
+</div><hr />
 <h2 id="_1">工作原理：一步步举例</h2>
 <h2 id="ai"><strong>场景举例：AI 助手查天气</strong></h2>
 <ol>

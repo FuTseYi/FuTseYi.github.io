@@ -39,8 +39,8 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=9b563739d600"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
-<script src="/assets/js/site.js?v=222b1e1a9e4a" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=4e1ba9e52067"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<script src="/assets/js/site.js?v=eb790897cf6f" defer></script>
 <script src="/assets/js/atmosphere.js?v=a822ac798e30" defer></script>
 </head>
 <body class="blog-page article-page">
@@ -72,7 +72,7 @@
 <main class="blog-container wrap" id="main"><div class="article-layout"><div class="article-main"><a class="back-link" href="/blog/"><span class="link-arrow link-arrow-left" aria-hidden="true"></span>All posts</a><div class="article-head"><span class="blog-kicker">BLOG & NOTES</span><h1>Claude Desktop 第三方模型接入：CC Switch 配置实践</h1><div class="article-meta"><time class="post-date" datetime="2026-04-30">Apr 30, 2026</time><a class="post-date" href="https://github.com/FuTseYi/FuTseYi/edit/main/posts/claude-desktop-third-party-api-ccswitch/index.md" target="_blank" rel="noopener noreferrer"><em>Edit on GitHub</em></a></div><div class="post-tags"><a class="post-tag" href="/blog/tags/#tag-c0f8a6bc2e30"># Claude Desktop</a><a class="post-tag" href="/blog/tags/#tag-e5567c51831c"># CC Switch</a><a class="post-tag" href="/blog/tags/#tag-2b8939917b6a"># DeepSeek</a><a class="post-tag" href="/blog/tags/#tag-370515d5b19f"># LLM</a></div></div><div class="article-toc-inline"><button class="article-toc-toggle" type="button" aria-expanded="false" aria-controls="article-toc-links">On this page</button><div class="article-toc-panel"><div class="article-toc-clip"><nav id="article-toc-links" aria-label="Article contents"><a href="#claude-desktop-ccswitch-api" class="toc-level-1">Claude Desktop 接入 ccswitch：第三方模型 API 配置与踩坑记录</a><a href="#claude-desktop-claude-code" class="toc-level-2">先搞清楚：Claude Desktop 和 Claude Code 不是同一条链路</a><a href="#ccswitch" class="toc-level-2">开启 ccswitch 本地路由</a><a href="#claude-desktop-gateway" class="toc-level-2">配置 Claude Desktop 的 Gateway</a><a href="#inferencemodels" class="toc-level-2">最关键的一步：手动补 inferenceModels</a><a href="#reg-inferencemodels" class="toc-level-2">通过 .reg 添加 inferenceModels</a><a href="#haiku-sonnet-opus" class="toc-level-2">haiku / sonnet / opus 只是别名</a><a href="#1m" class="toc-level-2">关于模型名后缀，比如 [1m]</a><a href="#thinking-false" class="toc-level-2">thinking: false 不是必选项</a><a href="#_1" class="toc-level-2">常见报错怎么理解？</a><a href="#claude-desktop-ccswitch" class="toc-level-2">如何确认 Claude Desktop 真的走了 ccswitch？</a><a href="#_2" class="toc-level-2">最终流程总结</a><a href="#_4" class="toc-level-2">最终使用习惯</a><a href="#_5" class="toc-level-2">结论</a></nav></div></div></div><article class="article" data-pagefind-body><h2 id="claude-desktop-ccswitch-api">Claude Desktop 接入 ccswitch：第三方模型 API 配置与踩坑记录</h2>
 <p>最近想让 Claude Desktop 也能像 Claude Code 一样，通过 ccswitch 接入第三方模型 API，方便在桌面端里切换不同 Provider 测试。</p>
 <p>我主要参考了 LINUX DO 上 sandleft 佬的这篇教程：</p>
-<p><a href="https://linux.do/t/topic/2032344">《如何用功能更强大更美观的 claude 桌面端替代 cli 还能随意切换模型？》</a></p>
+<p><a href="https://linux.do/t/topic/2032344" rel="noopener noreferrer" target="_blank">《如何用功能更强大更美观的 claude 桌面端替代 cli 还能随意切换模型？》</a></p>
 <p>原教程已经把核心方案讲清楚了：<strong>Claude Desktop 通过官方 3P Gateway 连接到 ccswitch 本地路由，再由 ccswitch 转发到当前选中的 Provider</strong>。</p>
 <p>不过我实际配置时还是遇到了一些坑，比如：</p>
 <div class="codehilite"><pre><span></span><code>Gateway returned HTTP 400

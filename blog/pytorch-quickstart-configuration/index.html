@@ -38,8 +38,8 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=9b563739d600"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
-<script src="/assets/js/site.js?v=222b1e1a9e4a" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=4e1ba9e52067"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<script src="/assets/js/site.js?v=eb790897cf6f" defer></script>
 <script src="/assets/js/atmosphere.js?v=a822ac798e30" defer></script>
 </head>
 <body class="blog-page article-page">
@@ -69,7 +69,7 @@
   </div>
 </header>
 <main class="blog-container wrap" id="main"><div class="article-layout"><div class="article-main"><a class="back-link" href="/blog/"><span class="link-arrow link-arrow-left" aria-hidden="true"></span>All posts</a><div class="article-head"><span class="blog-kicker">BLOG & NOTES</span><h1>PyTorch 入门 01：环境配置</h1><div class="article-meta"><time class="post-date" datetime="2025-07-13">Jul 13, 2025</time><a class="post-date" href="https://github.com/FuTseYi/FuTseYi/edit/main/posts/pytorch-quickstart-configuration/index.md" target="_blank" rel="noopener noreferrer"><em>Edit on GitHub</em></a></div><div class="post-tags"><a class="post-tag" href="/blog/tags/#tag-98a2e30eeb85"># PyTorch</a><a class="post-tag" href="/blog/tags/#tag-5b8059958504"># Deep Learning</a><a class="post-tag" href="/blog/tags/#tag-2701a94c0eb5"># Tutorial</a></div></div><div class="article-toc-inline"><button class="article-toc-toggle" type="button" aria-expanded="false" aria-controls="article-toc-links">On this page</button><div class="article-toc-panel"><div class="article-toc-clip"><nav id="article-toc-links" aria-label="Article contents"><a href="#01" class="toc-level-1">第 01 讲 配置📝</a><a href="#_1" class="toc-level-1">基本环境</a><a href="#anaconda" class="toc-level-2">Anaconda</a><a href="#pytorch" class="toc-level-2">PyTorch</a><a href="#_2" class="toc-level-1">基本工具</a><a href="#pycharm" class="toc-level-2">PyCharm</a><a href="#jupyter" class="toc-level-2">Jupyter</a><a href="#_3" class="toc-level-2">两个函数</a><a href="#_4" class="toc-level-2">工具对比</a></nav></div></div></div><article class="article" data-pagefind-body><blockquote>
-<p>教程视频见 B 站 up 主 <a href="https://www.bilibili.com/video/BV1hE411t7RN?p=9&amp;vd_source=db1ba321ac57d0740e3f5bc3b365ddff">小土堆</a></p>
+<p>教程视频见 B 站 up 主 <a href="https://www.bilibili.com/video/BV1hE411t7RN?p=9&amp;vd_source=db1ba321ac57d0740e3f5bc3b365ddff" rel="noopener noreferrer" target="_blank">小土堆</a></p>
 </blockquote>
 <h2 id="01">第 01 讲 配置📝</h2>
 <h2 id="_1">基本环境</h2>
@@ -77,25 +77,25 @@
 <blockquote>
 <p>安装当前最新版 Anaconda，安装时记好自己的 安装路径</p>
 </blockquote>
-<div class="article-table" role="region" aria-label="Data table" tabindex="0"><table>
+<div aria-label="Data table" class="article-table" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Anaconda</th>
-<th>链接</th>
+<th scope="col">Anaconda</th>
+<th scope="col">链接</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>当前</td>
-<td><a href="https://www.anaconda.com/download/success">https://www.anaconda.com/download/success</a></td>
+<td><a href="https://www.anaconda.com/download/success" rel="noopener noreferrer" target="_blank">https://www.anaconda.com/download/success</a></td>
 </tr>
 <tr>
 <td>其他</td>
-<td><a href="https://repo.anaconda.com/">https://repo.anaconda.com</a></td>
+<td><a href="https://repo.anaconda.com/" rel="noopener noreferrer" target="_blank">https://repo.anaconda.com</a></td>
 </tr>
 </tbody>
-</table></div>
-<blockquote>
+</table>
+</div><blockquote>
 <p>也许，你之后会遇到不同的项目，需要使用到不同版本的环境</p>
 <p>比如这个项目要用到 pytorch 0.4，另一个项目要用到 pytorch 1.0</p>
 <p>Anaconda 集成的 conda 就能够解决这个问题</p>
@@ -128,25 +128,25 @@ pip<span class="w"> </span>list
 <blockquote>
 <p>有显卡参考 cuda 版本选择 (无显卡选择 CPU 版本)，选择后复制相应指令</p>
 </blockquote>
-<div class="article-table" role="region" aria-label="Data table" tabindex="0"><table>
+<div aria-label="Data table" class="article-table" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>PyTorch</th>
-<th>链接</th>
+<th scope="col">PyTorch</th>
+<th scope="col">链接</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>当前</td>
-<td><a href="https://pytorch.org/">https://pytorch.org/</a></td>
+<td><a href="https://pytorch.org/" rel="noopener noreferrer" target="_blank">https://pytorch.org/</a></td>
 </tr>
 <tr>
 <td>文档</td>
-<td><a href="https://pytorch.org/docs/stable/index.html">https://pytorch.org/docs/stable/index.html</a></td>
+<td><a href="https://pytorch.org/docs/stable/index.html" rel="noopener noreferrer" target="_blank">https://pytorch.org/docs/stable/index.html</a></td>
 </tr>
 </tbody>
-</table></div>
-<div class="codehilite"><pre><span></span><code><span class="c1"># GPU版</span>
+</table>
+</div><div class="codehilite"><pre><span></span><code><span class="c1"># GPU版</span>
 
 pip3<span class="w"> </span>install<span class="w"> </span>torch<span class="w"> </span>torchvision<span class="w"> </span>torchaudio<span class="w"> </span>--index-url<span class="w"> </span>https://download.pytorch.org/whl/cu118
 
@@ -174,7 +174,7 @@ True
 <h2 id="_2">基本工具</h2>
 <h3 id="pycharm">PyCharm</h3>
 <blockquote>
-<p>安装当前最新版 PyCharm 专业版 <a href="https://www.jetbrains.com/pycharm/download">https://www.jetbrains.com/pycharm/download</a></p>
+<p>安装当前最新版 PyCharm 专业版 <a href="https://www.jetbrains.com/pycharm/download" rel="noopener noreferrer" target="_blank">https://www.jetbrains.com/pycharm/download</a></p>
 </blockquote>
 <p>新建项目 ： <strong>「自定义环境」</strong> -&gt; <strong>「选择现有」</strong> -&gt; <strong>「Conda」</strong> -&gt; <strong>「conda.exe 路径」</strong> -&gt; 选择创建的 pytorch <img alt="ec4f70a98895d5f0642cc2fae8daa4d8 b9qski00 zi9v6n" src="assets/ec4f70a98895d5f0642cc2fae8daa4d8-b9qski00-zi9v6n.webp" loading="lazy" decoding="async"  width="970" height="341" /></p>
 <div class="codehilite"><pre><span></span><code><span class="c1"># Python 控制台 可以输入指令检测是否成功导入Conda的环境</span>
@@ -231,11 +231,11 @@ http://localhost:8888/?token<span class="o">=</span>xxxxxx
 - 查看帮助：PyCharm 中使用 <strong>「ctrl+ 鼠标移动」</strong> Jupyter 中使用 <strong>「Name+??」</strong>
 - 查看参数：PyCharm 中使用 <strong>「ctrl+P」</strong></p>
 </blockquote>
-<div class="article-table" role="region" aria-label="Data table" tabindex="0"><table>
+<div aria-label="Data table" class="article-table" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>函数</th>
-<th>功能</th>
+<th scope="col">函数</th>
+<th scope="col">功能</th>
 </tr>
 </thead>
 <tbody>
@@ -248,8 +248,8 @@ http://localhost:8888/?token<span class="o">=</span>xxxxxx
 <td>能让我们知道每个工具是如何使用</td>
 </tr>
 </tbody>
-</table></div>
-<p><img alt="cc733d193c182b310918d7b3efcf799f m 3ok7u1 idkmk" src="assets/cc733d193c182b310918d7b3efcf799f-m-3ok7u1-idkmk.webp" loading="lazy" decoding="async"  width="1775" height="780" /></p>
+</table>
+</div><p><img alt="cc733d193c182b310918d7b3efcf799f m 3ok7u1 idkmk" src="assets/cc733d193c182b310918d7b3efcf799f-m-3ok7u1-idkmk.webp" loading="lazy" decoding="async"  width="1775" height="780" /></p>
 <div class="codehilite"><pre><span></span><code><span class="c1"># 导入 torch</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
