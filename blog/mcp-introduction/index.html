@@ -68,141 +68,56 @@
     </nav>
   </div>
 </header>
-<main class="blog-container wrap" id="main"><div class="article-layout"><div class="article-main"><a class="back-link" href="/blog/"><span class="link-arrow link-arrow-left" aria-hidden="true"></span>All posts</a><div class="article-head"><span class="blog-kicker">BLOG & NOTES</span><h1>初识 MCP：概念与应用</h1><div class="article-meta"><time class="post-date" datetime="2025-06-16">Jun 16, 2025</time><a class="post-date" href="https://github.com/FuTseYi/FuTseYi/edit/main/posts/mcp-introduction/index.md" target="_blank" rel="noopener noreferrer"><em>Edit on GitHub</em></a></div><div class="post-tags"><a class="post-tag" href="/blog/tags/#tag-21593b807a96"># MCP</a><a class="post-tag" href="/blog/tags/#tag-c493babc6900"># AI Agents</a><a class="post-tag" href="/blog/tags/#tag-4fc60ef5d690"># Tooling</a></div></div><div class="article-toc-inline"><button class="article-toc-toggle" type="button" aria-expanded="false" aria-controls="article-toc-links">On this page</button><div class="article-toc-panel"><div class="article-toc-clip"><nav id="article-toc-links" aria-label="Article contents"><a href="#mcp" class="toc-level-1">什么是 MCP 技术？</a><a href="#mcp_1" class="toc-level-1">MCP 的核心作用</a><a href="#mcp-0" class="toc-level-1">MCP 的技术架构（0 基础易懂版）</a><a href="#mcp_2" class="toc-level-1">MCP 的工作流程</a><a href="#mcp_3" class="toc-level-1">MCP 能做什么？</a><a href="#mcp_4" class="toc-level-1">为什么 MCP 重要？</a><a href="#mcp_5" class="toc-level-1">MCP 架构简化理解</a><a href="#_1" class="toc-level-1">工作原理：一步步举例</a><a href="#ai" class="toc-level-1">场景举例：AI 助手查天气</a><a href="#_2" class="toc-level-1">核心流程总结</a><a href="#_3" class="toc-level-1">关键术语简明解释</a><a href="#_4" class="toc-level-1">总结类比</a></nav></div></div></div><article class="article" data-pagefind-body><p><img alt="mcp" src="assets/mcp.gif" loading="lazy" decoding="async"  width="1184" height="1100" /></p>
-<h2 id="mcp">什么是 MCP 技术？</h2>
-<p>MCP，全称 Model Context Protocol（模型上下文协议），是一种开放标准协议，最早由 Anthropic 公司于 2024 年 11 月推出，旨在让大型语言模型（LLM）能够以标准化的方式无缝连接外部工具和数据源。</p>
-<p>可以把 MCP 理解为 AI 界的“USB-C 接口”或“HTTP 协议”：它统一了 AI 模型与外部世界（如数据库、API、文件系统等）交互的方式，让开发者和用户不需要为每种工具或数据源单独开发适配接口，而是“插上就能用”。</p>
-<h2 id="mcp_1">MCP 的核心作用</h2>
-<ul>
-<li><strong>标准化接口</strong>：让 AI 模型和各种外部资源之间的通信变得统一、简单。</li>
-<li><strong>高效扩展</strong>：开发者只需遵循 MCP 协议，就能让 AI 应用轻松接入新的工具或数据源，无需重复开发。</li>
-<li><strong>多模态支持</strong>：不仅支持文本，还能处理图片、音频等多种数据类型。</li>
-<li><strong>上下文管理</strong>：让 AI 模型能高效管理多轮对话和复杂的上下文信息。</li>
-</ul>
-<h2 id="mcp-0">MCP 的技术架构（0 基础易懂版）</h2>
-<p>MCP 采用典型的“客户端 - 服务器”架构，分为三个主要角色：</p>
+<main class="blog-container wrap" id="main"><div class="article-layout"><div class="article-main"><a class="back-link" href="/blog/"><span class="link-arrow link-arrow-left" aria-hidden="true"></span>All posts</a><div class="article-head"><span class="blog-kicker">BLOG & NOTES</span><h1>初识 MCP：概念与应用</h1><div class="article-meta"><time class="post-date" datetime="2025-06-16">Jun 16, 2025</time><a class="post-date" href="https://github.com/FuTseYi/FuTseYi/edit/main/posts/mcp-introduction/index.md" target="_blank" rel="noopener noreferrer"><em>Edit on GitHub</em></a></div><div class="post-tags"><a class="post-tag" href="/blog/tags/#tag-21593b807a96"># MCP</a><a class="post-tag" href="/blog/tags/#tag-c493babc6900"># AI Agents</a><a class="post-tag" href="/blog/tags/#tag-4fc60ef5d690"># Tooling</a></div></div><div class="article-toc-inline"><button class="article-toc-toggle" type="button" aria-expanded="false" aria-controls="article-toc-links">On this page</button><div class="article-toc-panel"><div class="article-toc-clip"><nav id="article-toc-links" aria-label="Article contents"><a href="#_1" class="toc-level-1">三个核心角色</a><a href="#server" class="toc-level-1">Server 对外暴露的三类能力</a><a href="#_2" class="toc-level-1">一次完整的调用流程</a></nav></div></div></div><article class="article" data-pagefind-body><p><img alt="mcp" src="assets/mcp.gif" loading="lazy" decoding="async"  width="1184" height="1100" /></p>
+<p>MCP（Model Context Protocol，模型上下文协议）是 Anthropic 在 2024 年 11 月推出的一套开放协议，用来统一大语言模型与外部工具、数据源之间的连接方式。</p>
+<p>常见的一个类比是 AI 领域的 <strong>USB-C 接口</strong>：以前每让模型接一个新工具（数据库、本地文件、Web API、邮件系统等），往往都要为不同应用单独写一套适配代码；有了 MCP 之后，工具方按协议暴露能力，AI 应用按协议接入，两边解耦，接入和复用都省事很多。</p>
+<h3 id="_1">三个核心角色</h3>
+<p>MCP 采用客户端-服务器（C/S）架构，拆成三层：</p>
 <div aria-label="Data table" class="article-table" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th scope="col">角色</th>
-<th scope="col">作用</th>
-<th scope="col">举例</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Host（主机）</td>
-<td>运行 AI 应用的地方，集成 MCP 客户端，负责与用户交互</td>
-<td>Claude Desktop、智能体 App、IDE 插件</td>
-</tr>
-<tr>
-<td>Client（客户端）</td>
-<td>嵌入在 Host 中的模块，负责和 MCP 服务器通信，是 AI 和外部世界的桥梁</td>
-<td>MCP Client 插件</td>
-</tr>
-<tr>
-<td>Server（服务器）</td>
-<td>提供具体的数据、工具和提示模板等资源，供 AI 模型远程调用</td>
-<td>数据库服务器、API 服务、文件服务器</td>
-</tr>
-</tbody>
-</table>
-</div><h2 id="mcp_2">MCP 的工作流程</h2>
-<ol>
-<li><strong>初始化连接</strong>：Host 中的 MCP Client 与 MCP Server 建立连接。</li>
-<li><strong>请求资源/工具</strong>：当 AI 模型需要外部数据或功能时，Client 向 Server 发出请求。</li>
-<li><strong>执行操作</strong>：Server 根据请求，执行相应操作（如查数据库、运行代码）。</li>
-<li><strong>返回结果</strong>：Server 将结果返回给 Client，Client 再传递给 AI 模型。</li>
-<li><strong>AI 继续处理</strong>：AI 模型用这些数据继续完成用户任务。</li>
-</ol>
-<h2 id="mcp_3">MCP 能做什么？</h2>
-<ul>
-<li>让 AI 自动查找和分析本地或远程文件</li>
-<li>让 AI 直接调用数据库、Web API、执行代码等</li>
-<li>让 AI 与各种外部系统（如 CRM、OA、邮件等）无缝集成</li>
-<li>支持开发自己的 AI Agent（智能体），并快速扩展其能力</li>
-</ul>
-<h2 id="mcp_4">为什么 MCP 重要？</h2>
-<ul>
-<li><strong>极大降低开发难度</strong>：以前每接一个新工具都要写很多集成代码，有了 MCP 只需遵循协议即可。</li>
-<li><strong>让 AI 应用更强大</strong>：AI 模型不再是“信息孤岛”，能实时访问和操作各种数据和工具。</li>
-<li><strong>推动 AI Agent 爆发</strong>：MCP 让智能体开发和扩展变得前所未有的简单。</li>
-</ul>
-<h2 id="mcp_5">MCP 架构简化理解</h2>
-<p>MCP 采用<strong>客户端 - 服务器（C/S）架构</strong>，包含三个核心角色 ：</p>
-<div aria-label="Data table" class="article-table" role="region" tabindex="0"><table>
-<thead>
-<tr>
-<th scope="col">角色</th>
-<th scope="col">职责举例</th>
+<th scope="col">职责</th>
+<th scope="col">例子</th>
 <th scope="col">类比</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Host</td>
-<td>用户直接操作的 AI 应用（如 AI 助手）</td>
+<td><strong>Host（主机）</strong></td>
+<td>用户直接交互的 AI 应用，内置 MCP Client</td>
+<td>Claude Desktop、IDE 插件、Agent 应用</td>
 <td>电脑主机</td>
 </tr>
 <tr>
-<td>Client</td>
-<td>在 Host 内，负责与 Server 通信</td>
-<td>USB 驱动程序</td>
+<td><strong>Client（客户端）</strong></td>
+<td>嵌在 Host 里的通信模块，负责和 Server 建连与收发消息</td>
+<td>应用内置的 MCP Client</td>
+<td>USB 驱动</td>
 </tr>
 <tr>
-<td>Server</td>
-<td>提供具体功能（如查天气、查文件）</td>
-<td>U 盘/外设</td>
+<td><strong>Server（服务器）</strong></td>
+<td>按 MCP 协议对外暴露具体数据或功能的服务</td>
+<td>文件服务、数据库、天气 API 封装</td>
+<td>外设 / U 盘</td>
 </tr>
 </tbody>
 </table>
-</div><hr />
-<h2 id="_1">工作原理：一步步举例</h2>
-<h2 id="ai"><strong>场景举例：AI 助手查天气</strong></h2>
+</div><h3 id="server">Server 对外暴露的三类能力</h3>
+<ul>
+<li><strong>Tools（工具）</strong>：模型可以主动调用的操作，比如查天气、查数据库、发邮件、执行脚本。</li>
+<li><strong>Resources（资源）</strong>：供模型读取的数据内容，比如本地文件、日志或知识库条目。</li>
+<li><strong>Prompts（提示模板）</strong>：预设好的指令模板，方便在常见任务里复用。</li>
+</ul>
+<h3 id="_2">一次完整的调用流程</h3>
+<p>以在 AI 助手里问“帮我查下明天北京的天气”为例，整个过程大致是：</p>
 <ol>
-<li>
-<p><strong>用户提问</strong>
-        你在 AI 助手（Host）里输入：“帮我查下明天北京的天气。”</p>
-</li>
-<li>
-<p><strong>客户端转发请求</strong>
-        Host 中的 MCP Client 收到请求，发现需要用到“查天气”这个工具，于是向 MCP Server 发起调用请求 。</p>
-</li>
-<li>
-<p><strong>服务器处理请求</strong>
-        MCP Server 收到请求，调用天气 API 获取北京明天的天气数据</p>
-</li>
-<li>
-<p><strong>返回结果</strong>
-        MCP Server 把查到的天气数据返回给 Client，Client 再传回 Host。</p>
-</li>
-<li>
-<p><strong>AI 助手答复</strong>
-        Host 把天气结果整理后，用自然语言回复你：“明天北京多云，最高温度 28℃。”</p>
-</li>
+<li><strong>建立连接与能力发现</strong>：Host 启动后，内置的 MCP Client 与对应的 MCP Server 建连，拿到 Server 提供的工具和资源清单。</li>
+<li><strong>模型决定调用工具</strong>：用户输入问题后，模型判断需要查天气，通过 Client 向天气 MCP Server 发出工具调用请求。</li>
+<li><strong>Server 执行并返回</strong>：MCP Server 调用上游天气 API，把查到的数据返回给 Client，再转交给 Host。</li>
+<li><strong>整理答复</strong>：模型拿到返回结果，组织成自然语言回复给用户（比如“明天北京多云，最高温度 28℃”）。</li>
 </ol>
-<hr />
-<h2 id="_2"><strong>核心流程总结</strong></h2>
-<ul>
-<li><strong>连接建立</strong>：Host 通过 Client 连接 Server，发现有哪些工具可用。</li>
-<li><strong>能力发现</strong>：Client 向 Server 请求“你能做什么”，Server 返回工具清单（如查天气、查文件等）。</li>
-<li><strong>工具调用</strong>：AI 模型根据用户需求，通过 Client 调用 Server 上的相关工具 。</li>
-<li><strong>结果整合</strong>：Server 返回结果，Client 转交 Host，AI 模型用这些数据生成最终答复 。</li>
-</ul>
-<hr />
-<h2 id="_3">关键术语简明解释</h2>
-<ul>
-<li><strong>Tools（工具）</strong>：AI 可以调用的具体功能（如查天气、发邮件）。</li>
-<li><strong>Resources（资源）</strong>：AI 可以访问的数据内容（如本地文件、数据库）。</li>
-<li><strong>Prompts（提示）</strong>：预设的任务模板或指令，帮助 AI 更好地理解和操作工具 。</li>
-</ul>
-<hr />
-<h2 id="_4">总结类比</h2>
-<ul>
-<li>过去，AI 和每个外部系统都要单独“造轮子”对接，开发量大、难维护。</li>
-<li>有了 MCP，AI 和工具都只需遵循 MCP 协议，就像所有设备都用 USB 接口，插上即用，极大简化了集成和扩展。</li>
-</ul>
-<p><strong>一句话总结</strong>：MCP 让 AI 像插 USB 一样，安全、标准地访问和调用各种外部工具和数据，实现“万物互联”的 AI 应用体验。</p></article><div class="signature article-signature" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg"
+<p>MCP 做的事情其实不玄乎：把“模型怎么发现工具、怎么读数据、怎么收结果”定成一套通用协议，少写重复的胶水代码，也方便给不同 AI 应用挂载同一批外部能力。</p></article><div class="signature article-signature" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg"
      class="shine-signature"
      viewBox="0 0 280 120"
      fill="none"
@@ -324,7 +239,7 @@
            C226 62 211 66 207 81
            C201 99 224 99 242 89
            C252 84 261 82 270 81"/>
-</svg></div></div><nav class="page-toc article-toc is-visible" aria-label="On this page"><span class="toc-title">ON THIS PAGE</span><a href="#mcp" class="toc-level-1">什么是 MCP 技术？</a><a href="#mcp_1" class="toc-level-1">MCP 的核心作用</a><a href="#mcp-0" class="toc-level-1">MCP 的技术架构（0 基础易懂版）</a><a href="#mcp_2" class="toc-level-1">MCP 的工作流程</a><a href="#mcp_3" class="toc-level-1">MCP 能做什么？</a><a href="#mcp_4" class="toc-level-1">为什么 MCP 重要？</a><a href="#mcp_5" class="toc-level-1">MCP 架构简化理解</a><a href="#_1" class="toc-level-1">工作原理：一步步举例</a><a href="#ai" class="toc-level-1">场景举例：AI 助手查天气</a><a href="#_2" class="toc-level-1">核心流程总结</a><a href="#_3" class="toc-level-1">关键术语简明解释</a><a href="#_4" class="toc-level-1">总结类比</a></nav></div><nav class="post-neighbors" aria-label="Adjacent posts"><a class="post-neighbor previous" href="/blog/qwen25-vl-vllm-deployment/"><span class="post-neighbor-label"><i class="link-arrow link-arrow-left" aria-hidden="true"></i>Previous post</span><strong>Qwen2.5-VL 的 vLLM 部署与图像分析</strong></a><a class="post-neighbor next" href="/blog/vulcan-salute/"><span class="post-neighbor-label">Next post<i class="link-arrow" aria-hidden="true"></i></span><strong>瓦肯举手礼</strong></a></nav></main>
+</svg></div></div><nav class="page-toc article-toc is-visible" aria-label="On this page"><span class="toc-title">ON THIS PAGE</span><a href="#_1" class="toc-level-1">三个核心角色</a><a href="#server" class="toc-level-1">Server 对外暴露的三类能力</a><a href="#_2" class="toc-level-1">一次完整的调用流程</a></nav></div><nav class="post-neighbors" aria-label="Adjacent posts"><a class="post-neighbor previous" href="/blog/qwen25-vl-vllm-deployment/"><span class="post-neighbor-label"><i class="link-arrow link-arrow-left" aria-hidden="true"></i>Previous post</span><strong>Qwen2.5-VL 的 vLLM 部署与图像分析</strong></a><a class="post-neighbor next" href="/blog/vulcan-salute/"><span class="post-neighbor-label">Next post<i class="link-arrow" aria-hidden="true"></i></span><strong>瓦肯举手礼</strong></a></nav></main>
 <footer class="site-footer">
   <div class="wrap footer-utility">
     <a class="footer-license" href="https://github.com/FuTseYi/FuTseYi/blob/main/LICENSING.md" target="_blank" rel="noopener noreferrer"><span>Yoink it.</span><span class="link-arrow" aria-hidden="true"></span><span>CC BY 4.0 &middot; Code MIT</span></a>

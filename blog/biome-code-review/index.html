@@ -2,10 +2,10 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Biome 检测到多个 .astro 和 .svelte 文件的格式问题，主要是 代码缩进和换行不一致 。Biome 会尝试自动修复这些问题，但你需要手动确认或调整配置。">
+<meta name="description" content="折腾 Astro 博客项目时跑了一遍 Biome，结果扫出一堆 .astro 和 .svelte 文件的缩进和换行不一致。顺手把平时处理格式检查、自动修复和常用配置记在这里，方便后面直接翻。">
 <meta property="og:site_name" content="FuTseYi (Shine)">
 <meta property="og:title" content="使用 Biome 进行代码检查">
-<meta property="og:description" content="Biome 检测到多个 .astro 和 .svelte 文件的格式问题，主要是 代码缩进和换行不一致 。Biome 会尝试自动修复这些问题，但你需要手动确认或调整配置。">
+<meta property="og:description" content="折腾 Astro 博客项目时跑了一遍 Biome，结果扫出一堆 .astro 和 .svelte 文件的缩进和换行不一致。顺手把平时处理格式检查、自动修复和常用配置记在这里，方便后面直接翻。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://www.futseyi.com/blog/biome-code-review/">
 <meta property="og:locale" content="zh_CN">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@FuTseYi">
 <meta name="twitter:title" content="使用 Biome 进行代码检查">
-<meta name="twitter:description" content="Biome 检测到多个 .astro 和 .svelte 文件的格式问题，主要是 代码缩进和换行不一致 。Biome 会尝试自动修复这些问题，但你需要手动确认或调整配置。">
+<meta name="twitter:description" content="折腾 Astro 博客项目时跑了一遍 Biome，结果扫出一堆 .astro 和 .svelte 文件的缩进和换行不一致。顺手把平时处理格式检查、自动修复和常用配置记在这里，方便后面直接翻。">
 <meta name="twitter:image" content="https://www.futseyi.com/assets/images/profile/me.jpg">
 <meta name="twitter:image:alt" content="FuTseYi&#x27;s profile photo">
 <meta property="article:tag" content="Biome">
@@ -68,31 +68,29 @@
     </nav>
   </div>
 </header>
-<main class="blog-container wrap" id="main"><div class="article-layout"><div class="article-main"><a class="back-link" href="/blog/"><span class="link-arrow link-arrow-left" aria-hidden="true"></span>All posts</a><div class="article-head"><span class="blog-kicker">BLOG & NOTES</span><h1>使用 Biome 进行代码检查</h1><div class="article-meta"><time class="post-date" datetime="2025-06-07">Jun 7, 2025</time><a class="post-date" href="https://github.com/FuTseYi/FuTseYi/edit/main/posts/biome-code-review/index.md" target="_blank" rel="noopener noreferrer"><em>Edit on GitHub</em></a></div><div class="post-tags"><a class="post-tag" href="/blog/tags/#tag-4e60685e05f6"># Biome</a><a class="post-tag" href="/blog/tags/#tag-4f46ab91d174"># Code Quality</a><a class="post-tag" href="/blog/tags/#tag-4fc60ef5d690"># Tooling</a></div></div><div class="article-toc-inline"><button class="article-toc-toggle" type="button" aria-expanded="false" aria-controls="article-toc-links">On this page</button><div class="article-toc-panel"><div class="article-toc-clip"><nav id="article-toc-links" aria-label="Article contents"><a href="#_1" class="toc-level-1">解决方案</a><a href="#_2" class="toc-level-2">自动修复格式问题</a><a href="#_3" class="toc-level-2">手动检查差异</a><a href="#biome" class="toc-level-2">调整 Biome 配置（可选）</a><a href="#_4" class="toc-level-2">忽略特定文件或规则</a><a href="#npx" class="toc-level-2">使用 npx 临时运行</a></nav></div></div></div><article class="article" data-pagefind-body><blockquote>
-<p>Biome 检测到多个 <code>.astro</code> 和 <code>.svelte</code> 文件的格式问题，主要是 <strong>代码缩进和换行不一致</strong>。Biome 会尝试自动修复这些问题，但你需要手动确认或调整配置。</p>
-</blockquote>
-<h2 id="_1"><strong>解决方案</strong></h2>
-<h3 id="_2"><strong>自动修复格式问题</strong></h3>
-<p>运行以下命令，让 Biome 自动修复所有格式问题：</p>
+<main class="blog-container wrap" id="main"><div class="article-layout"><div class="article-main"><a class="back-link" href="/blog/"><span class="link-arrow link-arrow-left" aria-hidden="true"></span>All posts</a><div class="article-head"><span class="blog-kicker">BLOG & NOTES</span><h1>使用 Biome 进行代码检查</h1><div class="article-meta"><time class="post-date" datetime="2025-06-07">Jun 7, 2025</time><a class="post-date" href="https://github.com/FuTseYi/FuTseYi/edit/main/posts/biome-code-review/index.md" target="_blank" rel="noopener noreferrer"><em>Edit on GitHub</em></a></div><div class="post-tags"><a class="post-tag" href="/blog/tags/#tag-4e60685e05f6"># Biome</a><a class="post-tag" href="/blog/tags/#tag-4f46ab91d174"># Code Quality</a><a class="post-tag" href="/blog/tags/#tag-4fc60ef5d690"># Tooling</a></div></div><div class="article-toc-inline"><button class="article-toc-toggle" type="button" aria-expanded="false" aria-controls="article-toc-links">On this page</button><div class="article-toc-panel"><div class="article-toc-clip"><nav id="article-toc-links" aria-label="Article contents"><a href="#_1" class="toc-level-1">自动修复格式</a><a href="#_2" class="toc-level-1">查看具体差异</a><a href="#biomejson" class="toc-level-1">调整 biome.json 规则与忽略文件</a></nav></div></div></div><article class="article" data-pagefind-body><p>折腾 Astro 博客项目时跑了一遍 Biome，结果扫出一堆 <code>.astro</code> 和 <code>.svelte</code> 文件的缩进和换行不一致。顺手把平时处理格式检查、自动修复和常用配置记在这里，方便后面直接翻。</p>
+<h3 id="_1">自动修复格式</h3>
+<p>先把能自动修的格式问题直接改掉：</p>
 <div class="codehilite"><pre><span></span><code>biome<span class="w"> </span>format<span class="w"> </span>./src<span class="w"> </span>--write
 </code></pre></div>
 
-<p>这会直接修改文件，使其符合 Biome 的默认规则。</p>
-<hr />
-<h3 id="_3"><strong>手动检查差异</strong></h3>
-<p>如果自动修复后仍有问题，可以对比 Biome 的期望格式和当前文件的差异：</p>
+<p>如果本地不想全局装 Biome，直接用 <code>npx</code> 跑也行：</p>
+<div class="codehilite"><pre><span></span><code>npx<span class="w"> </span>@biomejs/biome<span class="w"> </span>format<span class="w"> </span>--write<span class="w"> </span>./src
+</code></pre></div>
+
+<h3 id="_2">查看具体差异</h3>
+<p>跑完自动格式化之后如果还有警告或报错，用 <code>check</code> 看具体哪一行不符合规则：</p>
 <div class="codehilite"><pre><span></span><code>biome<span class="w"> </span>check<span class="w"> </span>./src
 </code></pre></div>
 
-<p>Biome 会显示哪些行需要调整，例如：</p>
+<p>输出会直接标出差异，<code>-</code> 是当前写法，<code>+</code> 是 Biome 期望的格式：</p>
 <div class="codehilite"><pre><span></span><code>×<span class="w"> </span>Formatter<span class="w"> </span>would<span class="w"> </span>have<span class="w"> </span>printed<span class="w"> </span>the<span class="w"> </span>following<span class="w"> </span>content:
 <span class="w">  </span><span class="m">1</span><span class="w"> </span>│<span class="w"> </span>-<span class="w"> </span>import·<span class="o">{</span>·Icon·<span class="o">}</span>·from·<span class="s2">"astro-icon/components"</span><span class="p">;</span>
 <span class="w">  </span><span class="m">2</span><span class="w"> </span>│<span class="w"> </span>+<span class="w"> </span>import·<span class="o">{</span>·Icon·<span class="o">}</span>·from·<span class="s2">"astro-icon/components"</span><span class="p">;</span>
 </code></pre></div>
 
-<p><code>-</code> 表示当前代码，<code>+</code> 表示 Biome 期望的格式。</p>
-<h3 id="biome"><strong>调整 Biome 配置（可选）</strong></h3>
-<p>如果默认规则不符合你的需求，可以在 <code>biome.json</code> 中修改配置：</p>
+<h3 id="biomejson">调整 <code>biome.json</code> 规则与忽略文件</h3>
+<p>默认规则不顺手的话，在项目根目录的 <code>biome.json</code> 里按需改缩进、行宽或关闭个别检查项：</p>
 <div class="codehilite"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"formatter"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"indentStyle"</span><span class="p">:</span><span class="w"> </span><span class="s2">"space"</span><span class="p">,</span><span class="w">  </span><span class="c1">// 或 "tab"</span>
@@ -103,19 +101,14 @@
 <span class="w">    </span><span class="nt">"rules"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"recommended"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"correctness"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"noUnusedVariables"</span><span class="p">:</span><span class="w"> </span><span class="s2">"off"</span><span class="w">  </span><span class="c1">// 关闭未使用变量的检查</span>
+<span class="w">        </span><span class="nt">"noUnusedVariables"</span><span class="p">:</span><span class="w"> </span><span class="s2">"off"</span>
 <span class="w">      </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
 
-<p>然后重新运行检查：</p>
-<div class="codehilite"><pre><span></span><code>biome<span class="w"> </span>check<span class="w"> </span>./src
-</code></pre></div>
-
-<h3 id="_4"><strong>忽略特定文件或规则</strong></h3>
-<p>如果某些文件不需要格式化，可以在 <code>biome.json</code> 中添加 <code>ignore</code>：</p>
+<p>不想让 Biome 动的文件直接放进 <code>files.ignore</code>：</p>
 <div class="codehilite"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"files"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"ignore"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -126,10 +119,7 @@
 <span class="p">}</span>
 </code></pre></div>
 
-<h3 id="npx"><strong>使用 <code>npx</code> 临时运行</strong></h3>
-<p>如果不想全局安装，可以用 <code>npx</code> 直接运行：</p>
-<div class="codehilite"><pre><span></span><code>npx<span class="w"> </span>@biomejs/biome<span class="w"> </span>format<span class="w"> </span>--write<span class="w"> </span>./src
-</code></pre></div></article><div class="signature article-signature" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg"
+<p>改完配置再跑一遍 <code>biome check ./src</code> 确认通过即可。</p></article><div class="signature article-signature" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg"
      class="shine-signature"
      viewBox="0 0 280 120"
      fill="none"
@@ -251,7 +241,7 @@
            C226 62 211 66 207 81
            C201 99 224 99 242 89
            C252 84 261 82 270 81"/>
-</svg></div></div><nav class="page-toc article-toc is-visible" aria-label="On this page"><span class="toc-title">ON THIS PAGE</span><a href="#_1" class="toc-level-1">解决方案</a><a href="#_2" class="toc-level-2">自动修复格式问题</a><a href="#_3" class="toc-level-2">手动检查差异</a><a href="#biome" class="toc-level-2">调整 Biome 配置（可选）</a><a href="#_4" class="toc-level-2">忽略特定文件或规则</a><a href="#npx" class="toc-level-2">使用 npx 临时运行</a></nav></div><nav class="post-neighbors" aria-label="Adjacent posts"><a class="post-neighbor previous" href="/blog/cloudflare-piclist-image-hosting/"><span class="post-neighbor-label"><i class="link-arrow link-arrow-left" aria-hidden="true"></i>Previous post</span><strong>使用 Cloudflare 与 PicList 搭建图床</strong></a><a class="post-neighbor next" href="/blog/chatbox-ollama/"><span class="post-neighbor-label">Next post<i class="link-arrow" aria-hidden="true"></i></span><strong>Ollama 远程部署与 Chatbox 连接</strong></a></nav></main>
+</svg></div></div><nav class="page-toc article-toc is-visible" aria-label="On this page"><span class="toc-title">ON THIS PAGE</span><a href="#_1" class="toc-level-1">自动修复格式</a><a href="#_2" class="toc-level-1">查看具体差异</a><a href="#biomejson" class="toc-level-1">调整 biome.json 规则与忽略文件</a></nav></div><nav class="post-neighbors" aria-label="Adjacent posts"><a class="post-neighbor previous" href="/blog/cloudflare-piclist-image-hosting/"><span class="post-neighbor-label"><i class="link-arrow link-arrow-left" aria-hidden="true"></i>Previous post</span><strong>使用 Cloudflare 与 PicList 搭建图床</strong></a><a class="post-neighbor next" href="/blog/chatbox-ollama/"><span class="post-neighbor-label">Next post<i class="link-arrow" aria-hidden="true"></i></span><strong>Ollama 远程部署与 Chatbox 连接</strong></a></nav></main>
 <footer class="site-footer">
   <div class="wrap footer-utility">
     <a class="footer-license" href="https://github.com/FuTseYi/FuTseYi/blob/main/LICENSING.md" target="_blank" rel="noopener noreferrer"><span>Yoink it.</span><span class="link-arrow" aria-hidden="true"></span><span>CC BY 4.0 &middot; Code MIT</span></a>

@@ -633,7 +633,7 @@
 
 <blockquote>
 <p>注意点:</p>
-<p><code>torch.flatten(imgs)</code>，它<strong>直接把所有图片合成了一个一维向量</strong>，丢掉了 batch 信息。模型只能输出 `torch.Size([10])</p>
+<p><code>torch.flatten(imgs)</code>，它<strong>直接把所有图片合成了一个一维向量</strong>，丢掉了 batch 信息。模型只能输出 <code>torch.Size([10])</code></p>
 <p><code>nn.Flatten()</code>，只展平单张图片，<strong>不会丢失 batch</strong>，所以每一张图片都能独立得到 10 维预测，输出就是 <code>torch.Size([64,10])</code></p>
 </blockquote>
 <h3 id="sequential">Sequential</h3>
