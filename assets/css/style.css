@@ -164,13 +164,15 @@ body {
 
 /* WebGL atmosphere; the page background remains the fallback. */
 .atmosphere {
-    position:absolute;inset:0 0 auto;height:min(100%,1120px);z-index:-1;pointer-events:none;
-    -webkit-mask-image:linear-gradient(#000000fc 0%,#000000e8 9%,transparent 100%);
-    mask-image:linear-gradient(#000000fc 0%,#000000e8 9%,transparent 100%);
+    position:absolute;inset:0;max-height:1120px;z-index:-1;pointer-events:none;
     overflow:hidden;opacity:0;transition:opacity .45s ease-out;
   }
 .atmosphere.is-ready{opacity:var(--atmosphere-opacity)}
-.article-page .atmosphere{height:min(100%,420px);-webkit-mask-image:linear-gradient(#000000eb 0%,#000000a8 26%,transparent 100%);mask-image:linear-gradient(#000000eb 0%,#000000a8 26%,transparent 100%)}
+.atmosphere-stage {
+    position:absolute;inset:0 0 auto;height:1120px;
+    -webkit-mask-image:linear-gradient(#000000fc 0%,#000000e8 9%,transparent 100%);
+    mask-image:linear-gradient(#000000fc 0%,#000000e8 9%,transparent 100%);
+  }
 .atmosphere canvas{display:block;width:100%;height:100%}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .theme-control{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;margin-left:18px;order:2;padding:8px;border:0;background-color:transparent;color:var(--ink-soft);cursor:pointer}
