@@ -38,8 +38,8 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=0bd60fbf8486"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
-<script src="/assets/js/site.js?v=0f7b0b1106ad" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=4e5a71d12eab"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<script src="/assets/js/site.js?v=d1b4eb08485e" defer></script>
 <script src="/assets/js/atmosphere.js?v=777612ecd7bf" defer></script>
 </head>
 <body class="blog-page article-page">
@@ -79,7 +79,7 @@
 <img alt="fca95ba8f46ae627d659f12c0db2e616 tljk4sl0 z5swsr" src="assets/fca95ba8f46ae627d659f12c0db2e616-tljk4sl0-z5swsr.webp" loading="lazy" decoding="async"  width="692" height="351" /></p>
 <p>nn_module.py</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>  
 
@@ -126,7 +126,7 @@
 <img alt="2025-07-17_10-19-29.png" src="assets/20250717101933745.png" loading="lazy" decoding="async"  width="236" height="84" /></p>
 <p>nn_conv.py</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn.functional</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">F</span>  
 
@@ -193,7 +193,7 @@
 <p>nn_conv2d.py</p>
 <p>以下正式讲解卷积层的使用</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">torchvision</span>  
 
@@ -298,7 +298,7 @@
 <blockquote>
 <p>nn_maxpool.py</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">torchvision</span>  
 
@@ -424,7 +424,7 @@
 <p>非线性激活函数有很多，如比较常见 <strong>「ReLU」</strong> 和 <strong>「Sigmoid」</strong></p>
 <p>nn_relu.py</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">torchvision</span>  
 
@@ -562,7 +562,7 @@
 <img alt="91c6d5f2a22884cd2ac3f956ff27ae5d k9wvj 79 ztqv3o" src="assets/91c6d5f2a22884cd2ac3f956ff27ae5d-k9wvj-79-ztqv3o.webp" loading="lazy" decoding="async"  width="1246" height="697" /></p>
 <p>nn_linear.py</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">torchvision</span>  
 
@@ -647,7 +647,7 @@
 <img alt="2025-07-18_15-41-43.png" src="assets/20250718154312620.png" loading="lazy" decoding="async"  width="449" height="480" /></p>
 <p>使用 sequential 统一管理中间层</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>  
 
@@ -725,7 +725,7 @@
 <p>损失函数（Loss Function）用于衡量模型的「预测输出」与「实际标签」之间的差异或者误差</p>
 <p>损失越小越好，根据 loss 调整参数，以减小损失 <img alt="304e06e4fc68fac4eaf17f5d86f68a49 d nkg qp z2fic4r" src="assets/304e06e4fc68fac4eaf17f5d86f68a49-d-nkg-qp-z2fic4r.webp" loading="lazy" decoding="async"  width="977" height="222" /></p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="c1"># 计算output和target之差的「绝对值」</span>
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="c1"># 计算output和target之差的「绝对值」</span>
 
 <span class="n">nn</span><span class="o">.</span><span class="n">L1Loss</span><span class="p">()</span>
 
@@ -735,7 +735,7 @@
 </code></pre></div>
 
 <p><img alt="0da9a7533ef2b36e39e3606f9a5225d9 byr0pmmp zt78v1" src="assets/0da9a7533ef2b36e39e3606f9a5225d9-byr0pmmp-zt78v1.webp" loading="lazy" decoding="async"  width="729" height="120" /></p>
-<div class="codehilite"><pre><span></span><code><span class="c1"># 交叉熵损失函数（Cross-Entropy Loss Function）是在分类问题中经常使用的一种损失函数</span>
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="c1"># 交叉熵损失函数（Cross-Entropy Loss Function）是在分类问题中经常使用的一种损失函数</span>
 
 <span class="c1"># 当分类预测正确时，损失要比较小，即\`-x[class]\`相比右边的项应较大</span>
 
@@ -746,7 +746,7 @@
 <blockquote>
 <p>nn_loss.py</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="kn">import</span> <span class="n">L1Loss</span>  
 
@@ -809,7 +809,7 @@
 <p>反向传播：计算估计值与实际值之间的误差，并将误差从「输出层」向「隐藏层」反向传播，直至「输入层」</p>
 <p>nn_loss_network.py</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torchvision</span>  
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torchvision</span>  
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>  
 
@@ -900,7 +900,7 @@
 <blockquote>
 <p>nn_optim.py</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">torchvision</span>  
 

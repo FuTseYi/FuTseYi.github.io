@@ -39,8 +39,8 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=0bd60fbf8486"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
-<script src="/assets/js/site.js?v=0f7b0b1106ad" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=4e5a71d12eab"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<script src="/assets/js/site.js?v=d1b4eb08485e" defer></script>
 <script src="/assets/js/atmosphere.js?v=777612ecd7bf" defer></script>
 </head>
 <body class="blog-page article-page">
@@ -72,12 +72,12 @@
 <main class="blog-container wrap" id="main"><div class="article-layout"><div class="article-main"><a class="back-link" href="/blog/"><span class="link-arrow link-arrow-left" aria-hidden="true"></span>All posts</a><div class="article-head"><span class="blog-kicker">BLOG & NOTES</span><h1>GitHub README 透明图片出现灰底的解决方法</h1><div class="article-meta"><time class="post-date" datetime="2026-11-02">Nov 2, 2026</time><a class="post-date" href="https://github.com/FuTseYi/FuTseYi/edit/main/posts/github-readme-transparent-image-background/index.md" target="_blank" rel="noopener noreferrer"><em>Edit on GitHub</em></a></div><div class="post-tags"><a class="post-tag" href="/blog/tags/#tag-5442e2b64fa0"># GitHub</a><a class="post-tag" href="/blog/tags/#tag-69e27356ef62"># README</a><a class="post-tag" href="/blog/tags/#tag-50fce6d02899"># SVG</a><a class="post-tag" href="/blog/tags/#tag-285ec850c11d"># Troubleshooting</a></div></div><article class="article" data-pagefind-body><p>整理 README 里的组织 Logo 时碰到一个很怪的现象：图片本身是透明背景的，在网站和本地编辑器预览里都完全正常，唯独传到 GitHub 页面上多了一层灰底。</p>
 <p>一开始我以为是图片代理缓存或者文件导出有问题，对比了一圈原图和网页渲染结果，发现文件本身没毛病，问题出在 README 最终生成的 <code>&lt;img&gt;</code> 标签上。</p>
 <p>我的 README 是脚本从网站内容自动生成的，里面给每个 Logo 同时写了宽高：</p>
-<div class="codehilite"><pre><span></span><code><span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">"logo.svg"</span> <span class="na">alt</span><span class="o">=</span><span class="s">""</span> <span class="na">width</span><span class="o">=</span><span class="s">"32"</span> <span class="na">height</span><span class="o">=</span><span class="s">"32"</span> <span class="na">align</span><span class="o">=</span><span class="s">"middle"</span><span class="p">&gt;</span>
+<div data-lang="HTML" class="codehilite"><pre><span></span><code><span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">"logo.svg"</span> <span class="na">alt</span><span class="o">=</span><span class="s">""</span> <span class="na">width</span><span class="o">=</span><span class="s">"32"</span> <span class="na">height</span><span class="o">=</span><span class="s">"32"</span> <span class="na">align</span><span class="o">=</span><span class="s">"middle"</span><span class="p">&gt;</span>
 </code></pre></div>
 
 <p>去查了一下，<a href="https://github.com/orgs/community/discussions/192847" rel="noopener noreferrer" target="_blank">GitHub Community 里正好有人反馈过同样的问题</a>：GitHub 渲染 Markdown 里的 <code>&lt;img&gt;</code> 时，如果同时声明了 <code>width</code> 和 <code>height</code>，透明图就会被垫上一层灰色背景，删掉其中一个属性就能绕过去。</p>
 <p>所以我只改了生成脚本，保留 <code>width</code>，把 <code>height</code> 去掉：</p>
-<div class="codehilite"><pre><span></span><code><span class="gd">- &lt;img src="logo.svg" alt="" width="32" height="32" align="middle"&gt;</span>
+<div data-lang="Diff" class="codehilite"><pre><span></span><code><span class="gd">- &lt;img src="logo.svg" alt="" width="32" height="32" align="middle"&gt;</span>
 <span class="gi">+ &lt;img src="logo.svg" alt="" width="32" align="middle"&gt;</span>
 </code></pre></div>
 

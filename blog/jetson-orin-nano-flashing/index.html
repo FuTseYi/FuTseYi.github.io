@@ -38,8 +38,8 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=0bd60fbf8486"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
-<script src="/assets/js/site.js?v=0f7b0b1106ad" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=4e5a71d12eab"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<script src="/assets/js/site.js?v=d1b4eb08485e" defer></script>
 <script src="/assets/js/atmosphere.js?v=777612ecd7bf" defer></script>
 </head>
 <body class="blog-page article-page">
@@ -81,7 +81,7 @@
 </blockquote>
 <h2 id="_2">环境搭建过程</h2>
 <h3 id="ubuntu">在安装有 Ubuntu 系统的电脑主机上安装应用库</h3>
-<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>qemu-user-static<span class="w"> </span>
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>qemu-user-static<span class="w"> </span>
 sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>python<span class="w"> </span>
 </code></pre></div>
 
@@ -120,7 +120,7 @@ sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w
 1. 解压包</p>
 </li>
 </ul>
-<div class="codehilite"><pre><span></span><code><span class="m">1</span>.<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>jeston
+<div data-lang="Bash" class="codehilite"><pre><span></span><code><span class="m">1</span>.<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>jeston
 <span class="m">2</span>.<span class="w"> </span>tar<span class="w"> </span>xf<span class="w"> </span>Jetson_Linux_R35.3.1_aarch64.tbz2
 <span class="m">3</span>.<span class="w"> </span>sudo<span class="w"> </span>tar<span class="w"> </span>xpf<span class="w"> </span>Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64.tbz2<span class="w"> </span>-C<span class="w"> </span>Linux_for_Tegra/rootfs/<span class="w"> </span><span class="c1">#解压到Linux_for_Tegra/rootfs/中</span>
 <span class="m">4</span>.<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>Linux_for_Tegra/
@@ -131,13 +131,13 @@ sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w
 <ol start="2">
 <li>开始烧录</li>
 </ol>
-<div class="codehilite"><pre><span></span><code><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>Linux_for_Tegra
+<div data-lang="Bash" class="codehilite"><pre><span></span><code><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>Linux_for_Tegra
 </code></pre></div>
 
 <p>查看<strong>Quick Start</strong>的第六点,选择烧入的方式 (NVMe,USB,SD)</p>
 <p><img alt="2025-07-10_10-36-13.png" src="assets/20250710103616045.png" loading="lazy" decoding="async"  width="1920" height="911" /></p>
 <p>这里 Jetson orin Nano 是板载了固态 NVMe,故使用第一条命令</p>
-<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>./tools/kernel_flash/l4t_initrd_flash.sh<span class="w"> </span>--external-device<span class="w"> </span>nvme0n1p1<span class="w"> </span><span class="se">\ </span><span class="w">  </span>-c<span class="w"> </span>tools/kernel_flash/flash_l4t_external.xml<span class="w"> </span>-p<span class="w"> </span><span class="s2">"-c bootloader/t186ref/cfg/flash_t234_qspi.xml"</span><span class="w"> </span><span class="se">\ </span><span class="w">  </span>--showlogs<span class="w"> </span>--network<span class="w"> </span>usb0<span class="w"> </span>jetson-orin-nano-devkit<span class="w"> </span>internal
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>./tools/kernel_flash/l4t_initrd_flash.sh<span class="w"> </span>--external-device<span class="w"> </span>nvme0n1p1<span class="w"> </span><span class="se">\ </span><span class="w">  </span>-c<span class="w"> </span>tools/kernel_flash/flash_l4t_external.xml<span class="w"> </span>-p<span class="w"> </span><span class="s2">"-c bootloader/t186ref/cfg/flash_t234_qspi.xml"</span><span class="w"> </span><span class="se">\ </span><span class="w">  </span>--showlogs<span class="w"> </span>--network<span class="w"> </span>usb0<span class="w"> </span>jetson-orin-nano-devkit<span class="w"> </span>internal
 </code></pre></div>
 
 <blockquote>

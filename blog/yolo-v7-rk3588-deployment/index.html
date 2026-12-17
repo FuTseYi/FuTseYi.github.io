@@ -39,8 +39,8 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=0bd60fbf8486"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
-<script src="/assets/js/site.js?v=0f7b0b1106ad" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=4e5a71d12eab"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<script src="/assets/js/site.js?v=d1b4eb08485e" defer></script>
 <script src="/assets/js/atmosphere.js?v=777612ecd7bf" defer></script>
 </head>
 <body class="blog-page article-page">
@@ -104,13 +104,13 @@ sudo ip addr add 192.168.137.3/24 dev eth0</p>
 <blockquote>
 <p>我使用 docker 挂载 file 文件夹中的 code、data、rknn</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="n">docker</span> <span class="n">attach</span> <span class="n">yolov7</span>
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="n">docker</span> <span class="n">attach</span> <span class="n">yolov7</span>
 </code></pre></div>
 
 <blockquote>
 <p>训练</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="c1"># 开始</span>
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="c1"># 开始</span>
 <span class="n">python</span> <span class="n">train</span><span class="o">.</span><span class="n">py</span> <span class="o">--</span><span class="n">data</span> <span class="n">data</span><span class="o">/</span><span class="n">VisDrone</span><span class="o">.</span><span class="n">yaml</span> <span class="o">--</span><span class="n">name</span> <span class="n">yolov7</span><span class="o">-</span><span class="n">vis2019</span>
 
 <span class="c1"># 恢复</span>
@@ -120,7 +120,7 @@ sudo ip addr add 192.168.137.3/24 dev eth0</p>
 </code></pre></div>
 
 <h3 id="bestpt-onnx">best.pt 转换为 onnx 模型</h3>
-<div class="codehilite"><pre><span></span><code><span class="n">python</span> <span class="n">export</span><span class="o">.</span><span class="n">py</span> <span class="o">--</span><span class="n">rknpu</span> <span class="n">rk3588</span> <span class="o">--</span><span class="n">weight</span> <span class="o">./</span><span class="n">runs</span><span class="o">/</span><span class="n">train</span><span class="o">/</span><span class="n">yolov7</span><span class="o">-</span><span class="n">vis2019</span><span class="o">/</span><span class="n">weights</span><span class="o">/</span><span class="n">best</span><span class="o">.</span><span class="n">pt</span> <span class="c1"># ./当前目录</span>
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="n">python</span> <span class="n">export</span><span class="o">.</span><span class="n">py</span> <span class="o">--</span><span class="n">rknpu</span> <span class="n">rk3588</span> <span class="o">--</span><span class="n">weight</span> <span class="o">./</span><span class="n">runs</span><span class="o">/</span><span class="n">train</span><span class="o">/</span><span class="n">yolov7</span><span class="o">-</span><span class="n">vis2019</span><span class="o">/</span><span class="n">weights</span><span class="o">/</span><span class="n">best</span><span class="o">.</span><span class="n">pt</span> <span class="c1"># ./当前目录</span>
 </code></pre></div>
 
 <h3 id="onnx-rknn-rknn-toolkit">onnx 转 rknn 模型 (安装 rknn-toolkit 工具)</h3>
@@ -128,7 +128,7 @@ sudo ip addr add 192.168.137.3/24 dev eth0</p>
 <p>请注意,要在此项目上运行新的 onnx 转 rknn 的模型,需要特定的 toolkit 版本 -&gt;1.5.2
 <a href="https://github.com/airockchip/rknn-toolkit2/tree/v1.5.2" rel="noopener noreferrer" target="_blank">GitHub - airockchip/rknn-toolkit2 at v1.5.2</a></p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="c1"># python</span>
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="c1"># python</span>
 <span class="n">conda</span> <span class="n">activate</span> <span class="n">rknntoolkit</span>
 
 <span class="n">pip</span> <span class="n">install</span> <span class="n">rknn_toolkit2</span><span class="o">-</span><span class="mf">1.5.2</span><span class="o">+</span><span class="n">b642f30c</span><span class="o">-</span><span class="n">cp36</span><span class="o">-</span><span class="n">cp36m</span><span class="o">-</span><span class="n">linux_x86_64</span><span class="o">.</span><span class="n">whl</span>
@@ -137,11 +137,11 @@ sudo ip addr add 192.168.137.3/24 dev eth0</p>
 <blockquote>
 <p>在 file/rknn/rknn_model_zoo/examples/yolov7/python 中运行代码进行 onnx -&gt; rknn</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="n">python</span> <span class="n">convert</span><span class="o">.</span><span class="n">py</span> <span class="o">../</span><span class="n">model</span><span class="o">/</span><span class="n">best</span><span class="o">.</span><span class="n">onnx</span> <span class="n">rk3588</span>
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="n">python</span> <span class="n">convert</span><span class="o">.</span><span class="n">py</span> <span class="o">../</span><span class="n">model</span><span class="o">/</span><span class="n">best</span><span class="o">.</span><span class="n">onnx</span> <span class="n">rk3588</span>
 </code></pre></div>
 
 <h2 id="_4">板端操作</h2>
-<div class="codehilite"><pre><span></span><code><span class="c1">#烧入镜像后修改 orangepi 初始密码并通过 orange-config 设置串口 0/1</span>
+<div data-lang="Bash" class="codehilite"><pre><span></span><code><span class="c1">#烧入镜像后修改 orangepi 初始密码并通过 orange-config 设置串口 0/1</span>
 
 sudo<span class="w"> </span>passwd<span class="w"> </span>orangepi<span class="w">  </span>改成<span class="w"> </span><span class="m">423</span><span class="w">  </span><span class="c1">#修改的是orangepi这个账户密码</span>
 
@@ -175,7 +175,7 @@ postprocess.cc<span class="w"> </span>是<span class="w"> </span>postprocess.h<s
 <blockquote>
 <p>基础修改</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code>将转换好的模型拷贝至部署代码的model/RK3588的文件夹中，同时参照model文件夹中的文本编写类别信息
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>将转换好的模型拷贝至部署代码的model/RK3588的文件夹中，同时参照model文件夹中的文本编写类别信息
 
 修改include/postprocess.h中OBJ_CLASS_NUM（类别数）<span class="w"> </span>
 
@@ -192,11 +192,11 @@ postprocess.cc<span class="w"> </span>是<span class="w"> </span>postprocess.h<s
 <blockquote>
 <p>修改模型后记得重新编译</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code>./build-linux_RK3588.sh
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>./build-linux_RK3588.sh
 </code></pre></div>
 
 <h2 id="_6">手动启动</h2>
-<div class="codehilite"><pre><span></span><code>./start.sh
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>./start.sh
 </code></pre></div></article><div class="signature article-signature" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg"
      class="shine-signature"
      viewBox="0 0 280 120"

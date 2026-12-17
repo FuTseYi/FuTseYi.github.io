@@ -38,8 +38,8 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=0bd60fbf8486"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
-<script src="/assets/js/site.js?v=0f7b0b1106ad" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=4e5a71d12eab"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<script src="/assets/js/site.js?v=d1b4eb08485e" defer></script>
 <script src="/assets/js/atmosphere.js?v=777612ecd7bf" defer></script>
 </head>
 <body class="blog-page article-page">
@@ -77,7 +77,7 @@
 <p>最常用的为 VGG16 和 VGG19，VGG16 的数据集 ImageNet 需安装「scipy」</p>
 <p>model_pretrained.py</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torchvision</span>  
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torchvision</span>  
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>  
 
@@ -143,7 +143,7 @@
 <p>训练好的模型需要进行保存，以备后续加载使用</p>
 <p>model_save.py</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">torchvision</span>  
 
@@ -200,7 +200,7 @@
 <p>自定义模型保存后加载，记得要 「导入」</p>
 <p>model_load.py</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">torchvision</span>  
 
@@ -259,7 +259,7 @@
 <blockquote>
 <p>train.py</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torchvision</span>  
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torchvision</span>  
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataLoader</span>  
 
@@ -449,7 +449,7 @@
 <blockquote>
 <p>model.py</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>  
 
@@ -517,7 +517,7 @@
 <blockquote>
 <p>argmax() 函数.py</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
 
 
 
@@ -551,7 +551,7 @@
 <blockquote>
 <p>train_gpu_1.py</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">torchvision</span>  
 
@@ -641,7 +641,7 @@
 <blockquote>
 <p>train_gpu_2.py</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">torchvision</span>  
 
@@ -745,7 +745,7 @@
 <p>本节加载模型，选择导入 model 文件中模型的方式，不再复制代码</p>
 <p>test.py</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">torchvision</span>  
 

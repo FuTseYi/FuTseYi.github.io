@@ -38,8 +38,8 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=0bd60fbf8486"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
-<script src="/assets/js/site.js?v=0f7b0b1106ad" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=4e5a71d12eab"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<script src="/assets/js/site.js?v=d1b4eb08485e" defer></script>
 <script src="/assets/js/atmosphere.js?v=777612ecd7bf" defer></script>
 </head>
 <body class="blog-page article-page">
@@ -71,7 +71,7 @@
 <main class="blog-container wrap" id="main"><div class="article-layout"><div class="article-main"><a class="back-link" href="/blog/"><span class="link-arrow link-arrow-left" aria-hidden="true"></span>All posts</a><div class="article-head"><span class="blog-kicker">BLOG & NOTES</span><h1>通过局域网主机共享代理：以 Jetson 为例</h1><div class="article-meta"><time class="post-date" datetime="2025-07-10">Jul 10, 2025</time><a class="post-date" href="https://github.com/FuTseYi/FuTseYi/edit/main/posts/lan-vpn-proxy-for-devices/index.md" target="_blank" rel="noopener noreferrer"><em>Edit on GitHub</em></a></div><div class="post-tags"><a class="post-tag" href="/blog/tags/#tag-53ebc572b4a4"># Network</a><a class="post-tag" href="/blog/tags/#tag-d1cea344353e"># Proxy</a><a class="post-tag" href="/blog/tags/#tag-6a7f188c8adb"># Jetson</a></div></div><div class="article-toc-inline"><button class="article-toc-toggle" type="button" aria-expanded="false" aria-controls="article-toc-links">On this page</button><div class="article-toc-panel"><div class="article-toc-clip"><nav id="article-toc-links" aria-label="Article contents"><a href="#_1" class="toc-level-1">主机端代理设置</a><a href="#_2" class="toc-level-2">确认代理允许局域网访问</a><a href="#jetson-ip" class="toc-level-2">用防火墙只放行 Jetson 的 IP</a><a href="#jetson" class="toc-level-1">Jetson 端代理配置</a><a href="#1" class="toc-level-2">1. 系统全局配置</a><a href="#2-git" class="toc-level-2">2. 终端临时代理与 Git 代理</a><a href="#_3" class="toc-level-1">验证是否生效</a></nav></div></div></div><article class="article" data-pagefind-body><p>Jetson 这类开发板默认不会继承同一局域网下 Windows 主机的代理规则，装包、拉代码或者连外网服务都很麻烦。直接把主机的代理端口开放给局域网、再给 Jetson 配好指向，就能共用同一套代理。</p>
 <h3 id="_1">主机端代理设置</h3>
 <p>先在 Windows 主机查一下当前的局域网 IP（注意 DHCP 环境下可能会变）：</p>
-<div class="codehilite"><pre><span></span><code>ipconfig
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>ipconfig
 </code></pre></div>
 
 <p>记录主机的 IPv4 地址和代理端口，比如我这边是：</p>
@@ -81,7 +81,7 @@
 </ul>
 <h4 id="_2">确认代理允许局域网访问</h4>
 <p>在 PowerShell 里查端口监听情况：</p>
-<div class="codehilite"><pre><span></span><code><span class="n">netstat</span> <span class="n">-ano</span> <span class="p">|</span> <span class="n">findstr</span> <span class="s2">"10809"</span>
+<div data-lang="PowerShell" class="codehilite"><pre><span></span><code><span class="n">netstat</span> <span class="n">-ano</span> <span class="p">|</span> <span class="n">findstr</span> <span class="s2">"10809"</span>
 </code></pre></div>
 
 <p>如果输出里是 <code>0.0.0.0:10809</code> 或 <code>192.168.3.68:10809</code>，说明已经对局域网开放；如果只有 <code>127.0.0.1:10809</code>，说明只监听本机，需要改代理配置：</p>
@@ -92,14 +92,14 @@
 <p><img alt="2025-07-08_20-29-09.png" src="assets/20250708202937664.png" loading="lazy" decoding="async"  width="852" height="541" /></p>
 <h4 id="jetson-ip">用防火墙只放行 Jetson 的 IP</h4>
 <p>端口对局域网敞开后，可以在 Windows 防火墙里限制只放行 Jetson 的 IP（假设为 <code>192.168.3.170</code>）访问 <code>10808</code> 和 <code>10809</code>。以管理员权限打开 PowerShell 执行：</p>
-<div class="codehilite"><pre><span></span><code><span class="c"># 允许 Jetson (192.168.3.170) 访问 HTTP 代理端口 10809</span>
+<div data-lang="PowerShell" class="codehilite"><pre><span></span><code><span class="c"># 允许 Jetson (192.168.3.170) 访问 HTTP 代理端口 10809</span>
 <span class="nb">New-NetFirewallRule</span> <span class="n">-DisplayName</span> <span class="s2">"Allow_Jetson_HTTP"</span> <span class="n">-Direction</span> <span class="n">Inbound</span> <span class="n">-LocalPort</span> <span class="n">10809</span> <span class="n">-Protocol</span> <span class="n">TCP</span> <span class="n">-RemoteAddress</span> <span class="n">192</span><span class="p">.</span><span class="n">168</span><span class="p">.</span><span class="n">3</span><span class="p">.</span><span class="n">170</span> <span class="n">-Action</span> <span class="n">Allow</span>
 <span class="c"># 允许 Jetson 访问 SOCKS5 代理端口 10808</span>
 <span class="nb">New-NetFirewallRule</span> <span class="n">-DisplayName</span> <span class="s2">"Allow_Jetson_SOCKS5"</span> <span class="n">-Direction</span> <span class="n">Inbound</span> <span class="n">-LocalPort</span> <span class="n">10808</span> <span class="n">-Protocol</span> <span class="n">TCP</span> <span class="n">-RemoteAddress</span> <span class="n">192</span><span class="p">.</span><span class="n">168</span><span class="p">.</span><span class="n">3</span><span class="p">.</span><span class="n">170</span> <span class="n">-Action</span> <span class="n">Allow</span>
 </code></pre></div>
 
 <p>检查规则有没有建好：</p>
-<div class="codehilite"><pre><span></span><code><span class="nb">Get-NetFirewallRule</span> <span class="n">-DisplayName</span> <span class="s2">"Allow_Jetson_*"</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">DisplayName</span><span class="p">,</span><span class="n">Enabled</span><span class="p">,</span><span class="n">Action</span><span class="p">,</span><span class="n">Direction</span><span class="p">,</span><span class="n">RemoteAddress</span>
+<div data-lang="PowerShell" class="codehilite"><pre><span></span><code><span class="nb">Get-NetFirewallRule</span> <span class="n">-DisplayName</span> <span class="s2">"Allow_Jetson_*"</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">DisplayName</span><span class="p">,</span><span class="n">Enabled</span><span class="p">,</span><span class="n">Action</span><span class="p">,</span><span class="n">Direction</span><span class="p">,</span><span class="n">RemoteAddress</span>
 </code></pre></div>
 
 <p>正常会输出：</p>
@@ -115,7 +115,7 @@ Allow_Jetson_HTTP     True Allow  Inbound   192.168.3.170
 <li><strong>图形界面</strong>：进 Ubuntu 的“设置 → 网络 → 网络代理”，切到“手动”，把 HTTP/HTTPS 代理填成 <code>192.168.3.68:10809</code>。这种方式只管浏览器等桌面程序，终端不会跟着走。</li>
 <li><strong>全局环境变量</strong>：想让 <code>apt</code>、<code>curl</code> 等终端命令统一走代理，用管理员权限编辑 <code>/etc/environment</code>，加上：</li>
 </ul>
-<div class="codehilite"><pre><span></span><code><span class="nv">http_proxy</span><span class="o">=</span><span class="s2">"http://192.168.3.68:10809"</span>
+<div data-lang="Bash" class="codehilite"><pre><span></span><code><span class="nv">http_proxy</span><span class="o">=</span><span class="s2">"http://192.168.3.68:10809"</span>
 <span class="nv">https_proxy</span><span class="o">=</span><span class="s2">"http://192.168.3.68:10809"</span>
 <span class="nv">no_proxy</span><span class="o">=</span><span class="s2">"localhost,127.0.0.1"</span>
 </code></pre></div>
@@ -123,12 +123,12 @@ Allow_Jetson_HTTP     True Allow  Inbound   192.168.3.170
 <p>光执行 <code>source /etc/environment</code> 有时候不会同步到所有已打开的会话，改完直接重启一次 Jetson 最省事。</p>
 <h4 id="2-git">2. 终端临时代理与 Git 代理</h4>
 <p>不想改全局，只在当前终端会话生效：</p>
-<div class="codehilite"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">http_proxy</span><span class="o">=</span>http://192.168.3.68:10809
+<div data-lang="Bash" class="codehilite"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">http_proxy</span><span class="o">=</span>http://192.168.3.68:10809
 <span class="nb">export</span><span class="w"> </span><span class="nv">https_proxy</span><span class="o">=</span>http://192.168.3.68:10809
 </code></pre></div>
 
 <p>单独给 Git 配代理和取消代理：</p>
-<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>http.proxy<span class="w"> </span>http://192.168.3.68:10809
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>http.proxy<span class="w"> </span>http://192.168.3.68:10809
 git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>https.proxy<span class="w"> </span>http://192.168.3.68:10809
 
 <span class="c1"># 取消代理</span>
@@ -138,11 +138,11 @@ git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"
 
 <h3 id="_3">验证是否生效</h3>
 <p>在 Jetson 终端显式指定代理测一下连通性，返回 <code>HTTP/2 200</code> 就说明主机端口通了：</p>
-<div class="codehilite"><pre><span></span><code>curl<span class="w"> </span>-x<span class="w"> </span>http://192.168.3.68:10809<span class="w"> </span>-I<span class="w"> </span>https://www.google.com
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>curl<span class="w"> </span>-x<span class="w"> </span>http://192.168.3.68:10809<span class="w"> </span>-I<span class="w"> </span>https://www.google.com
 </code></pre></div>
 
 <p>再不加 <code>-x</code> 直接测全局环境变量有没有生效：</p>
-<div class="codehilite"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span>http://www.google.com
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span>http://www.google.com
 </code></pre></div>
 
 <p>输出里能看到 <code>Connecting to 192.168.3.68:10809...</code> 就说明终端已经自动走上主机代理了。</p></article><div class="signature article-signature" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg"

@@ -39,8 +39,8 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=0bd60fbf8486"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
-<script src="/assets/js/site.js?v=0f7b0b1106ad" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=4e5a71d12eab"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<script src="/assets/js/site.js?v=d1b4eb08485e" defer></script>
 <script src="/assets/js/atmosphere.js?v=777612ecd7bf" defer></script>
 </head>
 <body class="blog-page article-page">
@@ -156,7 +156,7 @@ trey.ns.cloudflare.com
 </code></pre></div>
 
 <p><code>index.html</code> 当作后备页：</p>
-<div class="codehilite"><pre><span></span><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
+<div data-lang="HTML" class="codehilite"><pre><span></span><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
 <span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">"en"</span><span class="p">&gt;</span>
 <span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">"UTF-8"</span><span class="p">&gt;</span>
@@ -200,7 +200,7 @@ trey.ns.cloudflare.com
 <li><strong>关闭</strong>：由父区直接发布 CNAME，走父区 DNSSEC。</li>
 </ul>
 <p>关掉这个开关，等同步完成后用 PowerShell 确认解析已经返回指向 <code>web-redirect.pages.dev</code> 的 CNAME：</p>
-<div class="codehilite"><pre><span></span><code><span class="nb">Resolve-DnsName</span> <span class="n">futseyi</span><span class="p">.</span><span class="n">cmd</span><span class="p">.</span><span class="n">page</span> <span class="n">-Type</span> <span class="n">CNAME</span>
+<div data-lang="PowerShell" class="codehilite"><pre><span></span><code><span class="nb">Resolve-DnsName</span> <span class="n">futseyi</span><span class="p">.</span><span class="n">cmd</span><span class="p">.</span><span class="n">page</span> <span class="n">-Type</span> <span class="n">CNAME</span>
 <span class="nb">Resolve-DnsName</span> <span class="n">shine</span><span class="p">.</span><span class="n">cmd</span><span class="p">.</span><span class="n">page</span> <span class="n">-Type</span> <span class="n">CNAME</span>
 <span class="nb">Resolve-DnsName</span> <span class="n">sudo</span><span class="p">.</span><span class="n">cmd</span><span class="p">.</span><span class="n">page</span> <span class="n">-Type</span> <span class="n">CNAME</span>
 </code></pre></div>
@@ -215,7 +215,7 @@ sudo.cmd.page ─────┘
 </code></pre></div>
 
 <p>用 <code>curl</code> 把五个地址测一遍：</p>
-<div class="codehilite"><pre><span></span><code><span class="nv">$domains</span> <span class="p">=</span> <span class="p">@(</span>
+<div data-lang="PowerShell" class="codehilite"><pre><span></span><code><span class="nv">$domains</span> <span class="p">=</span> <span class="p">@(</span>
     <span class="s2">"web-redirect.pages.dev"</span><span class="p">,</span>
     <span class="s2">"futseyi.loc.cc"</span><span class="p">,</span>
     <span class="s2">"futseyi.cmd.page"</span><span class="p">,</span>

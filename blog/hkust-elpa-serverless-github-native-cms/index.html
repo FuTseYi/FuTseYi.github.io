@@ -39,8 +39,8 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=0bd60fbf8486"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
-<script src="/assets/js/site.js?v=0f7b0b1106ad" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=4e5a71d12eab"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<script src="/assets/js/site.js?v=d1b4eb08485e" defer></script>
 <script src="/assets/js/atmosphere.js?v=777612ecd7bf" defer></script>
 </head>
 <body class="blog-page article-page">
@@ -285,7 +285,7 @@ T-*   HK Fast Track
 <h3 id="bug">测试与修过的两个真实 Bug</h3>
 <p>一开始觉得小项目手动点几下就行，改了几轮 UI 之后发现根本靠不住，还是把自动化测试补上了。</p>
 <p>逻辑层直接用 Node.js 内置的 Test Runner 覆盖题库数据、投稿校验、Worker 行为和导入脚本：</p>
-<div class="codehilite"><pre><span></span><code>npm<span class="w"> </span>run<span class="w"> </span>check
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>npm<span class="w"> </span>run<span class="w"> </span>check
 npm<span class="w"> </span><span class="nb">test</span>
 </code></pre></div>
 

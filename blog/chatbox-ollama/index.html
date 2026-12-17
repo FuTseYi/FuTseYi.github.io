@@ -38,8 +38,8 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=0bd60fbf8486"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
-<script src="/assets/js/site.js?v=0f7b0b1106ad" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=4e5a71d12eab"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<script src="/assets/js/site.js?v=d1b4eb08485e" defer></script>
 <script src="/assets/js/atmosphere.js?v=777612ecd7bf" defer></script>
 </head>
 <body class="blog-page article-page">
@@ -74,14 +74,14 @@
 <ol>
 <li>建一个安装目录并解压：</li>
 </ol>
-<div class="codehilite"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>/home/user/fxy-ollama
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>/home/user/fxy-ollama
 tar<span class="w"> </span>-xzvf<span class="w"> </span>ollama-linux-amd64.tgz<span class="w"> </span>-C<span class="w"> </span>/home/user/fxy-ollama
 </code></pre></div>
 
 <ol start="2">
 <li>写一份 systemd 服务配置（把 <code>User</code> 和路径替换成你自己的用户名与目录）：</li>
 </ol>
-<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/systemd/system/ollama.service<span class="w"> </span>&gt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/systemd/system/ollama.service<span class="w"> </span>&gt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
 <span class="s">[Unit]</span>
 <span class="s">Description=Ollama Server</span>
 <span class="s">After=network.target</span>
@@ -105,13 +105,13 @@ tar<span class="w"> </span>-xzvf<span class="w"> </span>ollama-linux-amd64.tgz<s
 <ol start="3">
 <li>启动并设置开机自启：</li>
 </ol>
-<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
 sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>ollama
 sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>ollama
 </code></pre></div>
 
 <p>平时常用的几个管理命令：</p>
-<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>ollama<span class="w">    </span><span class="c1"># 查看运行状态</span>
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>ollama<span class="w">    </span><span class="c1"># 查看运行状态</span>
 sudo<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>ollama<span class="w"> </span>-f<span class="w">    </span><span class="c1"># 实时看日志</span>
 sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>ollama<span class="w">      </span><span class="c1"># 停止服务</span>
 sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>ollama<span class="w">   </span><span class="c1"># 重启服务</span>
@@ -121,31 +121,31 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class=
 <ol>
 <li>如果是通过官方安装或已有 <code>ollama.service</code>，用 <code>systemctl</code> 补上远程监听和跨域环境变量：</li>
 </ol>
-<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>edit<span class="w"> </span>ollama.service
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>edit<span class="w"> </span>ollama.service
 </code></pre></div>
 
 <p>在 <code>[Service]</code> 下加上这两行保存退出：</p>
-<div class="codehilite"><pre><span></span><code><span class="k">[Service]</span>
+<div data-lang="INI" class="codehilite"><pre><span></span><code><span class="k">[Service]</span>
 <span class="na">Environment</span><span class="o">=</span><span class="s">"OLLAMA_HOST=0.0.0.0"</span>
 <span class="na">Environment</span><span class="o">=</span><span class="s">"OLLAMA_ORIGINS=*"</span>
 </code></pre></div>
 
 <p>重新加载并重启服务：</p>
-<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
 sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>ollama
 </code></pre></div>
 
 <ol start="2">
 <li>在防火墙放行 Ollama 默认的 <code>11434</code> 端口：</li>
 </ol>
-<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">11434</span>/tcp
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">11434</span>/tcp
 </code></pre></div>
 
 <ol start="3">
 <li>验证并填入 Chatbox：</li>
 </ol>
 <p>在服务器上跑 <code>ip a</code> 拿到内网 IP（例如 <code>192.168.XX.XX</code>），然后在 Windows 终端测试接口是否通：</p>
-<div class="codehilite"><pre><span></span><code>curl<span class="w"> </span>http://192.168.XX.XX:11434/api/tags
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>curl<span class="w"> </span>http://192.168.XX.XX:11434/api/tags
 </code></pre></div>
 
 <p>能返回 Ollama 的模型列表就说明通了。最后打开 Chatbox，模型提供方选 <strong>Ollama API</strong>，API 域名填 <code>http://192.168.XX.XX:11434</code> 即可。</p></article><div class="signature article-signature" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg"

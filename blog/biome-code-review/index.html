@@ -38,8 +38,8 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=0bd60fbf8486"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
-<script src="/assets/js/site.js?v=0f7b0b1106ad" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=4e5a71d12eab"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<script src="/assets/js/site.js?v=d1b4eb08485e" defer></script>
 <script src="/assets/js/atmosphere.js?v=777612ecd7bf" defer></script>
 </head>
 <body class="blog-page article-page">
@@ -71,27 +71,27 @@
 <main class="blog-container wrap" id="main"><div class="article-layout"><div class="article-main"><a class="back-link" href="/blog/"><span class="link-arrow link-arrow-left" aria-hidden="true"></span>All posts</a><div class="article-head"><span class="blog-kicker">BLOG & NOTES</span><h1>使用 Biome 进行代码检查</h1><div class="article-meta"><time class="post-date" datetime="2025-06-07">Jun 7, 2025</time><a class="post-date" href="https://github.com/FuTseYi/FuTseYi/edit/main/posts/biome-code-review/index.md" target="_blank" rel="noopener noreferrer"><em>Edit on GitHub</em></a></div><div class="post-tags"><a class="post-tag" href="/blog/tags/#tag-4e60685e05f6"># Biome</a><a class="post-tag" href="/blog/tags/#tag-4f46ab91d174"># Code Quality</a><a class="post-tag" href="/blog/tags/#tag-4fc60ef5d690"># Tooling</a></div></div><div class="article-toc-inline"><button class="article-toc-toggle" type="button" aria-expanded="false" aria-controls="article-toc-links">On this page</button><div class="article-toc-panel"><div class="article-toc-clip"><nav id="article-toc-links" aria-label="Article contents"><a href="#_1" class="toc-level-1">自动修复格式</a><a href="#_2" class="toc-level-1">查看具体差异</a><a href="#biomejson" class="toc-level-1">调整 biome.json 规则与忽略文件</a></nav></div></div></div><article class="article" data-pagefind-body><p>折腾 Astro 博客项目时跑了一遍 Biome，结果扫出一堆 <code>.astro</code> 和 <code>.svelte</code> 文件的缩进和换行不一致。顺手把平时处理格式检查、自动修复和常用配置记在这里，方便后面直接翻。</p>
 <h3 id="_1">自动修复格式</h3>
 <p>先把能自动修的格式问题直接改掉：</p>
-<div class="codehilite"><pre><span></span><code>biome<span class="w"> </span>format<span class="w"> </span>./src<span class="w"> </span>--write
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>biome<span class="w"> </span>format<span class="w"> </span>./src<span class="w"> </span>--write
 </code></pre></div>
 
 <p>如果本地不想全局装 Biome，直接用 <code>npx</code> 跑也行：</p>
-<div class="codehilite"><pre><span></span><code>npx<span class="w"> </span>@biomejs/biome<span class="w"> </span>format<span class="w"> </span>--write<span class="w"> </span>./src
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>npx<span class="w"> </span>@biomejs/biome<span class="w"> </span>format<span class="w"> </span>--write<span class="w"> </span>./src
 </code></pre></div>
 
 <h3 id="_2">查看具体差异</h3>
 <p>跑完自动格式化之后如果还有警告或报错，用 <code>check</code> 看具体哪一行不符合规则：</p>
-<div class="codehilite"><pre><span></span><code>biome<span class="w"> </span>check<span class="w"> </span>./src
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>biome<span class="w"> </span>check<span class="w"> </span>./src
 </code></pre></div>
 
 <p>输出会直接标出差异，<code>-</code> 是当前写法，<code>+</code> 是 Biome 期望的格式：</p>
-<div class="codehilite"><pre><span></span><code>×<span class="w"> </span>Formatter<span class="w"> </span>would<span class="w"> </span>have<span class="w"> </span>printed<span class="w"> </span>the<span class="w"> </span>following<span class="w"> </span>content:
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>×<span class="w"> </span>Formatter<span class="w"> </span>would<span class="w"> </span>have<span class="w"> </span>printed<span class="w"> </span>the<span class="w"> </span>following<span class="w"> </span>content:
 <span class="w">  </span><span class="m">1</span><span class="w"> </span>│<span class="w"> </span>-<span class="w"> </span>import·<span class="o">{</span>·Icon·<span class="o">}</span>·from·<span class="s2">"astro-icon/components"</span><span class="p">;</span>
 <span class="w">  </span><span class="m">2</span><span class="w"> </span>│<span class="w"> </span>+<span class="w"> </span>import·<span class="o">{</span>·Icon·<span class="o">}</span>·from·<span class="s2">"astro-icon/components"</span><span class="p">;</span>
 </code></pre></div>
 
 <h3 id="biomejson">调整 <code>biome.json</code> 规则与忽略文件</h3>
 <p>默认规则不顺手的话，在项目根目录的 <code>biome.json</code> 里按需改缩进、行宽或关闭个别检查项：</p>
-<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<div data-lang="JSON" class="codehilite"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"formatter"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"indentStyle"</span><span class="p">:</span><span class="w"> </span><span class="s2">"space"</span><span class="p">,</span><span class="w">  </span><span class="c1">// 或 "tab"</span>
 <span class="w">    </span><span class="nt">"indentWidth"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">       </span><span class="c1">// 缩进宽度</span>
@@ -109,7 +109,7 @@
 </code></pre></div>
 
 <p>不想让 Biome 动的文件直接放进 <code>files.ignore</code>：</p>
-<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<div data-lang="JSON" class="codehilite"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"files"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"ignore"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">      </span><span class="s2">"src/components/LightDarkSwitch.svelte"</span><span class="p">,</span>

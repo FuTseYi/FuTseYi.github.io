@@ -38,8 +38,8 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=0bd60fbf8486"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
-<script src="/assets/js/site.js?v=0f7b0b1106ad" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=4e5a71d12eab"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<script src="/assets/js/site.js?v=d1b4eb08485e" defer></script>
 <script src="/assets/js/atmosphere.js?v=777612ecd7bf" defer></script>
 </head>
 <body class="blog-page article-page">
@@ -74,7 +74,7 @@
 <ul>
 <li>检查系统架构：</li>
 </ul>
-<div class="codehilite"><pre><span></span><code>uname<span class="w"> </span>-m
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>uname<span class="w"> </span>-m
 </code></pre></div>
 
 <ul>
@@ -83,19 +83,19 @@
 <li>这里 Jetson 为 <code>aarch64</code></li>
 <li>查看源</li>
 </ul>
-<div class="codehilite"><pre><span></span><code>ls<span class="w"> </span>-la<span class="w"> </span>/etc/apt/sources.list.d/
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>ls<span class="w"> </span>-la<span class="w"> </span>/etc/apt/sources.list.d/
 </code></pre></div>
 
 <h3 id="_3">两种换源方式</h3>
 <h4 id="1-ros">方式 1.鱼香 ROS 一键换源</h4>
-<div class="codehilite"><pre><span></span><code>wget<span class="w"> </span>http://fishros.com/install<span class="w"> </span>-O<span class="w"> </span>fishros<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>.<span class="w"> </span>fishros
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>wget<span class="w"> </span>http://fishros.com/install<span class="w"> </span>-O<span class="w"> </span>fishros<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>.<span class="w"> </span>fishros
 </code></pre></div>
 
 <blockquote>
 <p>不要清除第三方源: 这样会把 nvidia 源配置文件给删除</p>
 </blockquote>
 <h4 id="2">方式 2.输入以下代码换源</h4>
-<div class="codehilite"><pre><span></span><code><span class="c1"># 备份原有源 </span>
+<div data-lang="Bash" class="codehilite"><pre><span></span><code><span class="c1"># 备份原有源 </span>
 sudo<span class="w"> </span>cp<span class="w"> </span>/etc/apt/sources.list<span class="w"> </span>/etc/apt/sources.list.bak<span class="w"> </span>
 <span class="c1"># 使用 sed 替换为清华镜像源（适用于 ARM） </span>
 sudo<span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s|ports.ubuntu.com/ubuntu-ports|mirrors.tuna.tsinghua.edu.cn/ubuntu-ports|g'</span><span class="w"> </span>/etc/apt/sources.list<span class="w"> </span>
@@ -106,31 +106,31 @@ sudo<span class="w"> </span>apt<span class="w"> </span>update
 <ul>
 <li>如果换源后出现问题，恢复备份：</li>
 </ul>
-<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>cp<span class="w"> </span>/etc/apt/sources.list.bak<span class="w"> </span>/etc/apt/sources.list<span class="w"> </span>
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>cp<span class="w"> </span>/etc/apt/sources.list.bak<span class="w"> </span>/etc/apt/sources.list<span class="w"> </span>
 sudo<span class="w"> </span>apt<span class="w"> </span>update
 </code></pre></div>
 
 <h2 id="jupyter-lab">Jupyter Lab 的安装与使用</h2>
 <p>步骤 1: 更新 pip3 并安装 jupyter lab</p>
-<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>-H<span class="w"> </span>pip3<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>-H<span class="w"> </span>pip3<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip
 pip3<span class="w"> </span>install<span class="w"> </span>jupyter<span class="w"> </span>jupyterlab
 sudo<span class="w"> </span>reboot
 </code></pre></div>
 
 <p>步骤 2: 生成 jupyter lab 配置文件</p>
-<div class="codehilite"><pre><span></span><code>jupyter<span class="w"> </span>lab<span class="w"> </span>--generate-config
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>jupyter<span class="w"> </span>lab<span class="w"> </span>--generate-config
 </code></pre></div>
 
 <div class="codehilite"><pre><span></span><code>会生成.jupyter文件,其文件夹下有jupyter_lab_config.py配置文件
 </code></pre></div>
 
-<div class="codehilite"><pre><span></span><code><span class="c1"># 查看jupyterlab位置</span>
+<div data-lang="Bash" class="codehilite"><pre><span></span><code><span class="c1"># 查看jupyterlab位置</span>
 which<span class="w"> </span>jupyter-lab
 <span class="c1"># 输出</span>
 /home/user/.local/bin/jupyter-lab
 </code></pre></div>
 
-<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/systemd/system/jupyter.service
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/systemd/system/jupyter.service
 <span class="c1">#添加以下</span>
 <span class="o">[</span>Unit<span class="o">]</span>
 <span class="nv">Description</span><span class="o">=</span>Jupyter<span class="w"> </span>lab
@@ -158,22 +158,22 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="
 <h2 id="_4">部署深度学习</h2>
 <h3 id="jetson-inference">构建 Jetson-inference 环境</h3>
 <p>步骤 1.下载必要的依赖库</p>
-<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>apt-get<span class="w"> </span>update
 sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>git<span class="w"> </span>cmake
 </code></pre></div>
 
 <p>步骤 2.下载项目包</p>
-<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/dusty-nv/jetson-inference.git
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/dusty-nv/jetson-inference.git
 <span class="nb">cd</span><span class="w"> </span>jetson-inference/
 git<span class="w"> </span>submodule<span class="w"> </span>update<span class="w"> </span>--init
 </code></pre></div>
 
 <p>步骤 3.下载 Python 项目包</p>
-<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>libpython3-dev<span class="w"> </span>python3-numpy
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>libpython3-dev<span class="w"> </span>python3-numpy
 </code></pre></div>
 
 <p>步骤 4.使用 CMake 进行配置</p>
-<div class="codehilite"><pre><span></span><code><span class="nb">cd</span><span class="w">  </span>jetson-inference
+<div data-lang="Bash" class="codehilite"><pre><span></span><code><span class="nb">cd</span><span class="w">  </span>jetson-inference
 mkdir<span class="w"> </span>build
 <span class="nb">cd</span><span class="w"> </span>build
 cmake<span class="w"> </span>../
@@ -181,26 +181,26 @@ cmake<span class="w"> </span>../
 
 <p>中途跳出安装 pytorch,选择跳过,后面安装 (可选)</p>
 <p>步骤 5.编译项目</p>
-<div class="codehilite"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>jetson-inference/build
+<div data-lang="Bash" class="codehilite"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>jetson-inference/build
 make
 sudo<span class="w"> </span>make<span class="w"> </span>install
 sudo<span class="w"> </span>ldconfig
 </code></pre></div>
 
 <h3 id="pytorch">安装 Pytorch 人工智能框架 (迁移学习重新训练网络)(可选)</h3>
-<div class="codehilite"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>jetson-inference/build
+<div data-lang="Bash" class="codehilite"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>jetson-inference/build
 ./install-pytorch.sh
 </code></pre></div>
 
 <h2 id="hello-ai-word">Hello AI Word 图像分类推理</h2>
 <p>开启一个终端输入</p>
-<div class="codehilite"><pre><span></span><code><span class="c1">#针对CSI摄像头</span>
+<div data-lang="Bash" class="codehilite"><pre><span></span><code><span class="c1">#针对CSI摄像头</span>
 imagenet
 <span class="c1">#or</span>
 imagenet.py
 </code></pre></div>
 
-<div class="codehilite"><pre><span></span><code><span class="c1">#针对USB摄像头</span>
+<div data-lang="Bash" class="codehilite"><pre><span></span><code><span class="c1">#针对USB摄像头</span>
 imagenet<span class="w"> </span>/dev/video0
 <span class="c1">#or</span>
 imagenet.py<span class="w"> </span>/dev/video0

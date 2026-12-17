@@ -39,8 +39,8 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=0bd60fbf8486"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
-<script src="/assets/js/site.js?v=0f7b0b1106ad" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=4e5a71d12eab"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<script src="/assets/js/site.js?v=d1b4eb08485e" defer></script>
 <script src="/assets/js/atmosphere.js?v=777612ecd7bf" defer></script>
 </head>
 <body class="blog-page article-page">
@@ -136,7 +136,7 @@ Opus 默认模型：deepseek-v4-flash
 <p>遇到 <code>Gateway returned HTTP 400</code> 一般说明请求已经发出去了、被上游拒了，优先核对 ccswitch 当前选中的 Provider、模型名、真实 API Key，或者直接新开一个会话试试（旧会话上下文偶尔会不兼容）。</p>
 <h4 id="thinking-false"><code>thinking: false</code> 不用一上来就加</h4>
 <p>有的教程会建议往 ccswitch 配置里塞：</p>
-<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<div data-lang="JSON" class="codehilite"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"thinking"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"includeCoAuthoredBy"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
 <span class="p">}</span>

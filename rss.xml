@@ -86,7 +86,7 @@ trey.ns.cloudflare.com
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;&lt;code&gt;index.html&lt;/code&gt; 当作后备页：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="cp"&gt;&amp;lt;!DOCTYPE html&amp;gt;&lt;/span&gt;
+&lt;div data-lang="HTML" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="cp"&gt;&amp;lt;!DOCTYPE html&amp;gt;&lt;/span&gt;
 &lt;span class="p"&gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;html&lt;/span&gt; &lt;span class="na"&gt;lang&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"en"&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
 &lt;span class="p"&gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;head&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
     &lt;span class="p"&gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;meta&lt;/span&gt; &lt;span class="na"&gt;charset&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"UTF-8"&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
@@ -130,7 +130,7 @@ trey.ns.cloudflare.com
 &lt;li&gt;&lt;strong&gt;关闭&lt;/strong&gt;：由父区直接发布 CNAME，走父区 DNSSEC。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;关掉这个开关，等同步完成后用 PowerShell 确认解析已经返回指向 &lt;code&gt;web-redirect.pages.dev&lt;/code&gt; 的 CNAME：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nb"&gt;Resolve-DnsName&lt;/span&gt; &lt;span class="n"&gt;futseyi&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;cmd&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;page&lt;/span&gt; &lt;span class="n"&gt;-Type&lt;/span&gt; &lt;span class="n"&gt;CNAME&lt;/span&gt;
+&lt;div data-lang="PowerShell" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nb"&gt;Resolve-DnsName&lt;/span&gt; &lt;span class="n"&gt;futseyi&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;cmd&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;page&lt;/span&gt; &lt;span class="n"&gt;-Type&lt;/span&gt; &lt;span class="n"&gt;CNAME&lt;/span&gt;
 &lt;span class="nb"&gt;Resolve-DnsName&lt;/span&gt; &lt;span class="n"&gt;shine&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;cmd&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;page&lt;/span&gt; &lt;span class="n"&gt;-Type&lt;/span&gt; &lt;span class="n"&gt;CNAME&lt;/span&gt;
 &lt;span class="nb"&gt;Resolve-DnsName&lt;/span&gt; &lt;span class="n"&gt;sudo&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;cmd&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;page&lt;/span&gt; &lt;span class="n"&gt;-Type&lt;/span&gt; &lt;span class="n"&gt;CNAME&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
@@ -145,7 +145,7 @@ sudo.cmd.page ─────┘
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;用 &lt;code&gt;curl&lt;/code&gt; 把五个地址测一遍：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nv"&gt;$domains&lt;/span&gt; &lt;span class="p"&gt;=&lt;/span&gt; &lt;span class="p"&gt;@(&lt;/span&gt;
+&lt;div data-lang="PowerShell" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nv"&gt;$domains&lt;/span&gt; &lt;span class="p"&gt;=&lt;/span&gt; &lt;span class="p"&gt;@(&lt;/span&gt;
     &lt;span class="s2"&gt;"web-redirect.pages.dev"&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
     &lt;span class="s2"&gt;"futseyi.loc.cc"&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
     &lt;span class="s2"&gt;"futseyi.cmd.page"&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
@@ -203,7 +203,7 @@ sudo.cmd.page ─────┘
 &lt;/ul&gt;</content:encoded></item><item><title>Orca 接入 DeepSeek Harness：通过 ACP 复用账号认证</title><link>https://www.futseyi.com/blog/orca-deepseek-harness-acp/</link><guid isPermaLink="true">https://www.futseyi.com/blog/orca-deepseek-harness-acp/</guid><pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate><description>本机已登录 DeepSeek Harness Desktop，想通过 ACP 接入 Orca 并直接复用已有账号认证，不额外配 API Key。过程中先后解决了 Node.js 版本不兼容和 ACP 默认路由指向 API Key 的问题。</description><content:encoded>&lt;p&gt;本机已登录 DeepSeek Harness Desktop，想通过 ACP 接入 Orca 并直接复用已有账号认证，不额外配 API Key。过程中先后解决了 Node.js 版本不兼容和 ACP 默认路由指向 API Key 的问题。&lt;/p&gt;
 &lt;h3 id="1-nodejs-24"&gt;1. 升级 Node.js 到 24&lt;/h3&gt;
 &lt;p&gt;Orca 的 Chat 模式通过 &lt;code&gt;dsh --profile acp&lt;/code&gt; 启动，只需安装 DeepSeek Harness CLI（不依赖 &lt;code&gt;dsh-tui&lt;/code&gt;）：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;npm&lt;/span&gt; &lt;span class="n"&gt;install&lt;/span&gt; &lt;span class="n"&gt;-g&lt;/span&gt; &lt;span class="nv"&gt;@deepseek&lt;/span&gt;&lt;span class="n"&gt;-ai&lt;/span&gt;&lt;span class="p"&gt;/&lt;/span&gt;&lt;span class="n"&gt;dsh&lt;/span&gt;&lt;span class="nv"&gt;@latest&lt;/span&gt;
+&lt;div data-lang="PowerShell" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;npm&lt;/span&gt; &lt;span class="n"&gt;install&lt;/span&gt; &lt;span class="n"&gt;-g&lt;/span&gt; &lt;span class="nv"&gt;@deepseek&lt;/span&gt;&lt;span class="n"&gt;-ai&lt;/span&gt;&lt;span class="p"&gt;/&lt;/span&gt;&lt;span class="n"&gt;dsh&lt;/span&gt;&lt;span class="nv"&gt;@latest&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;安装时报版本不兼容：&lt;/p&gt;
@@ -215,14 +215,14 @@ sudo.cmd.page ─────┘
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;本机未装 nvm / fnm，Node.js 原路径在 &lt;code&gt;D:\Dev\nodejs&lt;/code&gt;。直接用 &lt;code&gt;winget&lt;/code&gt; 原路径升级到 24，保留原有的 npm 目录和全局包：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;winget&lt;/span&gt; &lt;span class="n"&gt;install&lt;/span&gt; &lt;span class="p"&gt;-&lt;/span&gt;&lt;span class="n"&gt;-id&lt;/span&gt; &lt;span class="n"&gt;OpenJS&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;NodeJS&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;24&lt;/span&gt; &lt;span class="p"&gt;-&lt;/span&gt;&lt;span class="o"&gt;-exact&lt;/span&gt; &lt;span class="p"&gt;-&lt;/span&gt;&lt;span class="n"&gt;-source&lt;/span&gt; &lt;span class="n"&gt;winget&lt;/span&gt; &lt;span class="p"&gt;-&lt;/span&gt;&lt;span class="n"&gt;-location&lt;/span&gt; &lt;span class="s2"&gt;"D:\Dev\nodejs"&lt;/span&gt; &lt;span class="p"&gt;-&lt;/span&gt;&lt;span class="n"&gt;-interactive&lt;/span&gt;
+&lt;div data-lang="PowerShell" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;winget&lt;/span&gt; &lt;span class="n"&gt;install&lt;/span&gt; &lt;span class="p"&gt;-&lt;/span&gt;&lt;span class="n"&gt;-id&lt;/span&gt; &lt;span class="n"&gt;OpenJS&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;NodeJS&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;24&lt;/span&gt; &lt;span class="p"&gt;-&lt;/span&gt;&lt;span class="o"&gt;-exact&lt;/span&gt; &lt;span class="p"&gt;-&lt;/span&gt;&lt;span class="n"&gt;-source&lt;/span&gt; &lt;span class="n"&gt;winget&lt;/span&gt; &lt;span class="p"&gt;-&lt;/span&gt;&lt;span class="n"&gt;-location&lt;/span&gt; &lt;span class="s2"&gt;"D:\Dev\nodejs"&lt;/span&gt; &lt;span class="p"&gt;-&lt;/span&gt;&lt;span class="n"&gt;-interactive&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;升级后 &lt;code&gt;node -v&lt;/code&gt; 为 &lt;code&gt;v24.22.3&lt;/code&gt;，&lt;code&gt;dsh --version&lt;/code&gt; 正常。&lt;/p&gt;
 &lt;h3 id="2-orca"&gt;2. 定位 Orca 认证失败原因&lt;/h3&gt;
 &lt;p&gt;手动执行 &lt;code&gt;dsh --profile acp&lt;/code&gt; 无报错，但在 Orca 中新建 DeepSeek Harness 会话直接 &lt;code&gt;Failed&lt;/code&gt;，提示未登录或缺少认证。&lt;/p&gt;
 &lt;p&gt;分别测了 &lt;code&gt;web&lt;/code&gt; 和 &lt;code&gt;headless&lt;/code&gt; 模式：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;dsh&lt;/span&gt; &lt;span class="n"&gt;web&lt;/span&gt;
+&lt;div data-lang="PowerShell" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;dsh&lt;/span&gt; &lt;span class="n"&gt;web&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;日志显示能通过 &lt;code&gt;deepseek-account&lt;/code&gt; 正常拉取模型列表：&lt;/p&gt;
@@ -230,7 +230,7 @@ sudo.cmd.page ─────┘
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;再用 &lt;code&gt;headless&lt;/code&gt; 发起一次实际推理：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;dsh&lt;/span&gt; &lt;span class="n"&gt;headless&lt;/span&gt; &lt;span class="s2"&gt;"你好"&lt;/span&gt;
+&lt;div data-lang="PowerShell" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;dsh&lt;/span&gt; &lt;span class="n"&gt;headless&lt;/span&gt; &lt;span class="s2"&gt;"你好"&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;返回缺失凭证错误：&lt;/p&gt;
@@ -238,7 +238,7 @@ sudo.cmd.page ─────┘
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;原因是 Provider 路由不一致：&lt;code&gt;deepseek-account&lt;/code&gt; 走账号认证，&lt;code&gt;deepseek-official&lt;/code&gt; 走开放平台 API Key。导出各 profile 的实际配置确认：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="k"&gt;foreach&lt;/span&gt; &lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;$profile&lt;/span&gt; &lt;span class="k"&gt;in&lt;/span&gt; &lt;span class="p"&gt;@(&lt;/span&gt;&lt;span class="s2"&gt;"web"&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s2"&gt;"headless"&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s2"&gt;"acp"&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+&lt;div data-lang="PowerShell" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="k"&gt;foreach&lt;/span&gt; &lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;$profile&lt;/span&gt; &lt;span class="k"&gt;in&lt;/span&gt; &lt;span class="p"&gt;@(&lt;/span&gt;&lt;span class="s2"&gt;"web"&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s2"&gt;"headless"&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s2"&gt;"acp"&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
     &lt;span class="nb"&gt;Write-Host&lt;/span&gt; &lt;span class="s2"&gt;"&lt;/span&gt;&lt;span class="se"&gt;`n&lt;/span&gt;&lt;span class="s2"&gt;=== $profile ==="&lt;/span&gt; &lt;span class="n"&gt;-ForegroundColor&lt;/span&gt; &lt;span class="n"&gt;Cyan&lt;/span&gt;
     &lt;span class="n"&gt;dsh&lt;/span&gt; &lt;span class="p"&gt;-&lt;/span&gt;&lt;span class="n"&gt;-profile&lt;/span&gt; &lt;span class="nv"&gt;$profile&lt;/span&gt; &lt;span class="p"&gt;-&lt;/span&gt;&lt;span class="n"&gt;-dump-config&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt;
         &lt;span class="nb"&gt;Select-String&lt;/span&gt; &lt;span class="n"&gt;-Pattern&lt;/span&gt; &lt;span class="s2"&gt;"provider:|model:|agent-default-model"&lt;/span&gt;
@@ -246,7 +246,7 @@ sudo.cmd.page ─────┘
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;&lt;code&gt;acp&lt;/code&gt; 中有两处默认指向 &lt;code&gt;deepseek-official&lt;/code&gt;：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# agent-default-model&lt;/span&gt;
+&lt;div data-lang="YAML" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# agent-default-model&lt;/span&gt;
 &lt;span class="nt"&gt;provider&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l l-Scalar l-Scalar-Plain"&gt;deepseek-official&lt;/span&gt;
 &lt;span class="nt"&gt;model&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l l-Scalar l-Scalar-Plain"&gt;deepseek-flash&lt;/span&gt;
 
@@ -258,7 +258,7 @@ sudo.cmd.page ─────┘
 &lt;p&gt;这个问题在 Orca 仓库已有对应反馈（&lt;a href="https://github.com/stablyai/orca/issues/62094" rel="noopener noreferrer" target="_blank"&gt;stablyai/orca#62094&lt;/a&gt;）：DSH Desktop 登录后只会把 &lt;code&gt;deepseek-account&lt;/code&gt; 写进 &lt;code&gt;profiles/desktop/cordis.patch.yml&lt;/code&gt;，而 &lt;code&gt;acp&lt;/code&gt; profile 仍默认指向 &lt;code&gt;deepseek-official&lt;/code&gt;。&lt;/p&gt;
 &lt;h3 id="3-acp-profile"&gt;3. 覆盖 &lt;code&gt;acp&lt;/code&gt; Profile 配置&lt;/h3&gt;
 &lt;p&gt;DSH 在 &lt;code&gt;~/.dsh/profiles/&amp;lt;profile&amp;gt;/cordis.patch.yml&lt;/code&gt; 支持按 profile 单独覆盖配置。确认 &lt;code&gt;$env:USERPROFILE\.dsh\profiles\acp\cordis.patch.yml&lt;/code&gt; 初始为空数组 &lt;code&gt;[]&lt;/code&gt; 后，将两处 &lt;code&gt;provider&lt;/code&gt; 改为 &lt;code&gt;deepseek-account&lt;/code&gt;：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nv"&gt;$p&lt;/span&gt; &lt;span class="p"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"$env:USERPROFILE\.dsh\profiles\acp\cordis.patch.yml"&lt;/span&gt;
+&lt;div data-lang="PowerShell" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nv"&gt;$p&lt;/span&gt; &lt;span class="p"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"$env:USERPROFILE\.dsh\profiles\acp\cordis.patch.yml"&lt;/span&gt;
 
 &lt;span class="sh"&gt;@'&lt;/span&gt;
 &lt;span class="sh"&gt;- id: agent-default-model&lt;/span&gt;
@@ -277,12 +277,12 @@ sudo.cmd.page ─────┘
 
 &lt;h3 id="4"&gt;4. 验证&lt;/h3&gt;
 &lt;p&gt;再次查看 &lt;code&gt;acp&lt;/code&gt; 实际生效配置：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;dsh&lt;/span&gt; &lt;span class="p"&gt;-&lt;/span&gt;&lt;span class="n"&gt;-profile&lt;/span&gt; &lt;span class="n"&gt;acp&lt;/span&gt; &lt;span class="p"&gt;-&lt;/span&gt;&lt;span class="n"&gt;-dump-config&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt;
+&lt;div data-lang="PowerShell" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;dsh&lt;/span&gt; &lt;span class="p"&gt;-&lt;/span&gt;&lt;span class="n"&gt;-profile&lt;/span&gt; &lt;span class="n"&gt;acp&lt;/span&gt; &lt;span class="p"&gt;-&lt;/span&gt;&lt;span class="n"&gt;-dump-config&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt;
     &lt;span class="nb"&gt;Select-String&lt;/span&gt; &lt;span class="n"&gt;-Pattern&lt;/span&gt; &lt;span class="s2"&gt;"provider:|model:|agent-default-model"&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;输出已切换为 &lt;code&gt;deepseek-account&lt;/code&gt;：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# agent-default-model&lt;/span&gt;
+&lt;div data-lang="YAML" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# agent-default-model&lt;/span&gt;
 &lt;span class="nt"&gt;provider&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l l-Scalar l-Scalar-Plain"&gt;deepseek-account&lt;/span&gt;
 &lt;span class="nt"&gt;model&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l l-Scalar l-Scalar-Plain"&gt;deepseek-flash&lt;/span&gt;
 
@@ -299,12 +299,12 @@ sudo.cmd.page ─────┘
 &lt;/ul&gt;</content:encoded></item><item><title>GitHub README 透明图片出现灰底的解决方法</title><link>https://www.futseyi.com/blog/github-readme-transparent-image-background/</link><guid isPermaLink="true">https://www.futseyi.com/blog/github-readme-transparent-image-background/</guid><pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate><description>整理 README 里的组织 Logo 时碰到一个很怪的现象：图片本身是透明背景的，在网站和本地编辑器预览里都完全正常，唯独传到 GitHub 页面上多了一层灰底。</description><content:encoded>&lt;p&gt;整理 README 里的组织 Logo 时碰到一个很怪的现象：图片本身是透明背景的，在网站和本地编辑器预览里都完全正常，唯独传到 GitHub 页面上多了一层灰底。&lt;/p&gt;
 &lt;p&gt;一开始我以为是图片代理缓存或者文件导出有问题，对比了一圈原图和网页渲染结果，发现文件本身没毛病，问题出在 README 最终生成的 &lt;code&gt;&amp;lt;img&amp;gt;&lt;/code&gt; 标签上。&lt;/p&gt;
 &lt;p&gt;我的 README 是脚本从网站内容自动生成的，里面给每个 Logo 同时写了宽高：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;img&lt;/span&gt; &lt;span class="na"&gt;src&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"logo.svg"&lt;/span&gt; &lt;span class="na"&gt;alt&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;""&lt;/span&gt; &lt;span class="na"&gt;width&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"32"&lt;/span&gt; &lt;span class="na"&gt;height&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"32"&lt;/span&gt; &lt;span class="na"&gt;align&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"middle"&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+&lt;div data-lang="HTML" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;img&lt;/span&gt; &lt;span class="na"&gt;src&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"logo.svg"&lt;/span&gt; &lt;span class="na"&gt;alt&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;""&lt;/span&gt; &lt;span class="na"&gt;width&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"32"&lt;/span&gt; &lt;span class="na"&gt;height&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"32"&lt;/span&gt; &lt;span class="na"&gt;align&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"middle"&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;去查了一下，&lt;a href="https://github.com/orgs/community/discussions/192847" rel="noopener noreferrer" target="_blank"&gt;GitHub Community 里正好有人反馈过同样的问题&lt;/a&gt;：GitHub 渲染 Markdown 里的 &lt;code&gt;&amp;lt;img&amp;gt;&lt;/code&gt; 时，如果同时声明了 &lt;code&gt;width&lt;/code&gt; 和 &lt;code&gt;height&lt;/code&gt;，透明图就会被垫上一层灰色背景，删掉其中一个属性就能绕过去。&lt;/p&gt;
 &lt;p&gt;所以我只改了生成脚本，保留 &lt;code&gt;width&lt;/code&gt;，把 &lt;code&gt;height&lt;/code&gt; 去掉：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="gd"&gt;- &amp;lt;img src="https://www.futseyi.com/blog/github-readme-transparent-image-background/logo.svg" alt="" width="32" height="32" align="middle"&amp;gt;&lt;/span&gt;
+&lt;div data-lang="Diff" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="gd"&gt;- &amp;lt;img src="https://www.futseyi.com/blog/github-readme-transparent-image-background/logo.svg" alt="" width="32" height="32" align="middle"&amp;gt;&lt;/span&gt;
 &lt;span class="gi"&gt;+ &amp;lt;img src="https://www.futseyi.com/blog/github-readme-transparent-image-background/logo.svg" alt="" width="32" align="middle"&amp;gt;&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
@@ -525,7 +525,7 @@ T-*   HK Fast Track
 &lt;h3 id="bug"&gt;测试与修过的两个真实 Bug&lt;/h3&gt;
 &lt;p&gt;一开始觉得小项目手动点几下就行，改了几轮 UI 之后发现根本靠不住，还是把自动化测试补上了。&lt;/p&gt;
 &lt;p&gt;逻辑层直接用 Node.js 内置的 Test Runner 覆盖题库数据、投稿校验、Worker 行为和导入脚本：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;npm&lt;span class="w"&gt; &lt;/span&gt;run&lt;span class="w"&gt; &lt;/span&gt;check
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;npm&lt;span class="w"&gt; &lt;/span&gt;run&lt;span class="w"&gt; &lt;/span&gt;check
 npm&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;test&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
@@ -670,7 +670,7 @@ Vercel / Pages      → 静态发布
 &lt;/ul&gt;
 &lt;h3 id="git"&gt;别把活跃 Git 仓库放进网盘同步目录&lt;/h3&gt;
 &lt;p&gt;之前我把用 Git 管理的个人归档仓库塞进了百度网盘同步空间。执行：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;git&lt;span class="w"&gt; &lt;/span&gt;pull&lt;span class="w"&gt; &lt;/span&gt;--tags&lt;span class="w"&gt; &lt;/span&gt;origin&lt;span class="w"&gt; &lt;/span&gt;main
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;git&lt;span class="w"&gt; &lt;/span&gt;pull&lt;span class="w"&gt; &lt;/span&gt;--tags&lt;span class="w"&gt; &lt;/span&gt;origin&lt;span class="w"&gt; &lt;/span&gt;main
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;结果直接报错：&lt;/p&gt;
@@ -953,7 +953,7 @@ Opus 默认模型：deepseek-v4-flash
 &lt;p&gt;遇到 &lt;code&gt;Gateway returned HTTP 400&lt;/code&gt; 一般说明请求已经发出去了、被上游拒了，优先核对 ccswitch 当前选中的 Provider、模型名、真实 API Key，或者直接新开一个会话试试（旧会话上下文偶尔会不兼容）。&lt;/p&gt;
 &lt;h4 id="thinking-false"&gt;&lt;code&gt;thinking: false&lt;/code&gt; 不用一上来就加&lt;/h4&gt;
 &lt;p&gt;有的教程会建议往 ccswitch 配置里塞：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;{&lt;/span&gt;
+&lt;div data-lang="JSON" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;{&lt;/span&gt;
 &lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"thinking"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kc"&gt;false&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
 &lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"includeCoAuthoredBy"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kc"&gt;false&lt;/span&gt;
 &lt;span class="p"&gt;}&lt;/span&gt;
@@ -1165,7 +1165,7 @@ status_code = 200
 &lt;/div&gt;&lt;p&gt;同样在开启两步验证后，到 Google 的 &lt;a href="https://myaccount.google.com/apppasswords" rel="noopener noreferrer" target="_blank"&gt;应用专用密码页面&lt;/a&gt; 生成一串密码填进 &lt;code&gt;SMTP_PASS&lt;/code&gt;。&lt;/p&gt;
 &lt;p&gt;&lt;img alt="2025-10-12_21-43-49.png" src="https://www.futseyi.com/blog/waline-email-notifications/assets/20251012214354595.jpg" loading="lazy" decoding="async"  width="1138" height="945" /&gt;&lt;/p&gt;
 &lt;h3 id="_1"&gt;环境变量参考&lt;/h3&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# iCloud（587 端口 + STARTTLS）&lt;/span&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# iCloud（587 端口 + STARTTLS）&lt;/span&gt;
 &lt;span class="nv"&gt;SMTP_HOST&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;smtp.mail.me.com
 &lt;span class="nv"&gt;SMTP_PORT&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;587&lt;/span&gt;
 &lt;span class="nv"&gt;SMTP_SECURE&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="nb"&gt;false&lt;/span&gt;
@@ -1208,7 +1208,7 @@ status_code = 200
 &lt;h3 id="_2"&gt;把配置从组件里抽出来&lt;/h3&gt;
 &lt;p&gt;最早的写法是把 &lt;code&gt;SERVER_URL&lt;/code&gt;、语言、表情包、&lt;code&gt;placeholder&lt;/code&gt; 全硬编码在 &lt;code&gt;Waline.astro&lt;/code&gt; 和内联 &lt;code&gt;&amp;lt;script&amp;gt;&lt;/code&gt; 里，改一项配置得翻好几个地方，不同页面想开关某个功能也不好覆盖。&lt;/p&gt;
 &lt;p&gt;重构后先在 &lt;code&gt;src/types/config.ts&lt;/code&gt; 定义类型：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;// src/types/config.ts&lt;/span&gt;
+&lt;div data-lang="TypeScript" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;// src/types/config.ts&lt;/span&gt;
 &lt;span class="k"&gt;export&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kr"&gt;type&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;WalineConfig&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;
 &lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nx"&gt;serverURL&lt;/span&gt;&lt;span class="o"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;string&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
 &lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nx"&gt;lang&lt;/span&gt;&lt;span class="o"&gt;?:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"en"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;|&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"zh"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;|&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"zh-CN"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;|&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"zh-TW"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;|&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"jp"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;|&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"jp-JP"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
@@ -1235,7 +1235,7 @@ status_code = 200
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;然后把所有全局选项集中放到 &lt;code&gt;src/config.ts&lt;/code&gt;：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;// src/config.ts&lt;/span&gt;
+&lt;div data-lang="TypeScript" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;// src/config.ts&lt;/span&gt;
 &lt;span class="k"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kr"&gt;type&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;WalineConfig&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kr"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"./types/config"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
 
 &lt;span class="k"&gt;export&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kd"&gt;const&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;walineConfig&lt;/span&gt;&lt;span class="o"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;WalineConfig&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;
@@ -1270,7 +1270,7 @@ status_code = 200
 
 &lt;h3 id="props"&gt;组件封装与 Props 覆盖&lt;/h3&gt;
 &lt;p&gt;&lt;code&gt;src/components/Waline.astro&lt;/code&gt; 负责读取全局配置、允许页面通过 Props 局部覆盖、按站点语言自动映射 Waline 语言，然后把配置序列化挂到 DOM 的 &lt;code&gt;data-config&lt;/code&gt; 上传给客户端脚本：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&amp;lt;!-- src/components/Waline.astro --&amp;gt;
+&lt;div data-lang="astro" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&amp;lt;!-- src/components/Waline.astro --&amp;gt;
 ---
 import { siteConfig, walineConfig } from "@/config";
 import type { WalineConfig } from "@/types/config";
@@ -1322,14 +1322,14 @@ const walineClientConfig = JSON.stringify({
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;这样在页面里调用就很简单，全局默认直接写 &lt;code&gt;&amp;lt;Waline /&amp;gt;&lt;/code&gt;，个别页面想改路径或关掉反应按钮时直接传 Props 覆盖：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&amp;lt;Waline /&amp;gt;
+&lt;div data-lang="astro" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&amp;lt;Waline /&amp;gt;
 &amp;lt;Waline path="/about" reaction={false} /&amp;gt;
 &amp;lt;Waline comment={entry.data.disableComments ? false : true} /&amp;gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h3 id="astro"&gt;客户端初始化与 Astro 页面切换&lt;/h3&gt;
 &lt;p&gt;客户端脚本从 &lt;code&gt;#waline&lt;/code&gt; 的 &lt;code&gt;data-config&lt;/code&gt; 读出配置并调用 &lt;code&gt;@waline/client&lt;/code&gt; 的 &lt;code&gt;init&lt;/code&gt;。因为博客开了 Astro ViewTransitions，除了首次加载，还需要在 &lt;code&gt;astro:after-swap&lt;/code&gt; 事件里重新初始化：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="k"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;init&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kr"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"https://unpkg.com/@waline/client@v3/dist/waline.js"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+&lt;div data-lang="TypeScript" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="k"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;init&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kr"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"https://unpkg.com/@waline/client@v3/dist/waline.js"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
 
 &lt;span class="kd"&gt;function&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;initWaline&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;
 &lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="kd"&gt;const&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;currentPath&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;window&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;location&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;pathname&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
@@ -1387,13 +1387,13 @@ const walineClientConfig = JSON.stringify({
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;另外要在 &lt;code&gt;src/layouts/Layout.astro&lt;/code&gt; 的 &lt;code&gt;&amp;lt;head&amp;gt;&lt;/code&gt; 里引入 Waline 的基础样式：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&amp;lt;link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css" /&amp;gt;
+&lt;div data-lang="astro" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&amp;lt;link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css" /&amp;gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h3 id="_3"&gt;踩过的几个坑和改法&lt;/h3&gt;
 &lt;h4 id="1-placeholder"&gt;1. 登录或退出后自定义 placeholder 被重置&lt;/h4&gt;
 &lt;p&gt;Waline 头部输入框（昵称、邮箱、网站）的自定义 placeholder 在用户登录或退出登录时会因为 DOM 重绘被刷回默认文案。最后直接用 &lt;code&gt;MutationObserver&lt;/code&gt; 监听 &lt;code&gt;#waline&lt;/code&gt; 容器变化，DOM 一重绘就重新写一遍：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kd"&gt;const&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;applyPlaceholders&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;=&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;
+&lt;div data-lang="TypeScript" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kd"&gt;const&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;applyPlaceholders&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;=&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;
 &lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="k"&gt;if&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="o"&gt;!&lt;/span&gt;&lt;span class="nx"&gt;config&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;placeholderConfig&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;return&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
 
 &lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="kd"&gt;const&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;inputs&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;
@@ -1426,7 +1426,7 @@ const walineClientConfig = JSON.stringify({
 &lt;p&gt;这是调样式时折腾最久的一个问题。原本表情包弹窗用的是 &lt;code&gt;position: absolute&lt;/code&gt;，在手机上直接飘到屏幕外面，微博/阿鲁斯/B 站几个选项卡完全点不到；但改成 &lt;code&gt;position: relative&lt;/code&gt; 之后，桌面端又冒出新毛病——点关闭后弹窗收不回去，评论框一直被撑着，刷新页面才能恢复。&lt;/p&gt;
 &lt;p&gt;开 DevTools 扒了一下 DOM 才搞明白原因：Waline 控制弹窗显隐靠的是增删 &lt;code&gt;.display&lt;/code&gt; 类名，隐藏时并没有设 &lt;code&gt;display: none&lt;/code&gt;，只是去掉 &lt;code&gt;.display&lt;/code&gt; 并清空里面的图片，容器和按钮还留在文档流里。一旦改成 &lt;code&gt;position: relative&lt;/code&gt;，哪怕内容清空了也照样占位。&lt;/p&gt;
 &lt;p&gt;知道机制后改法就很干脆，直接按 &lt;code&gt;.display&lt;/code&gt; 状态写 10 行 CSS，桌面端和移动端一起解决：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c"&gt;/* 隐藏未激活的弹出层 */&lt;/span&gt;
+&lt;div data-lang="CSS" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c"&gt;/* 隐藏未激活的弹出层 */&lt;/span&gt;
 &lt;span class="p"&gt;#&lt;/span&gt;&lt;span class="nn"&gt;waline&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nc"&gt;wl-emoji-popup&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="nd"&gt;not&lt;/span&gt;&lt;span class="o"&gt;(&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nc"&gt;display&lt;/span&gt;&lt;span class="o"&gt;),&lt;/span&gt;
 &lt;span class="p"&gt;#&lt;/span&gt;&lt;span class="nn"&gt;waline&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nc"&gt;wl-gif-popup&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="nd"&gt;not&lt;/span&gt;&lt;span class="o"&gt;(&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nc"&gt;display&lt;/span&gt;&lt;span class="o"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;
 &lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="k"&gt;display&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kc"&gt;none&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="cp"&gt;!important&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
@@ -1445,7 +1445,7 @@ const walineClientConfig = JSON.stringify({
 
 &lt;h4 id="3"&gt;3. 移动端文章统计栏太挤&lt;/h4&gt;
 &lt;p&gt;文章顶部同时放了字数、阅读时间、Waline 浏览量和评论数，手机竖屏下排成一行很挤。用 Tailwind 的 &lt;code&gt;flex-wrap&lt;/code&gt;、&lt;code&gt;gap-3 md:gap-5&lt;/code&gt;，再给 &lt;code&gt;views&lt;/code&gt; 和 &lt;code&gt;comments&lt;/code&gt; 文字套上 &lt;code&gt;hidden sm:inline&lt;/code&gt;，小屏只留图标和数字，640px 以上再把文字展开：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&amp;lt;!-- src/pages/posts/[...slug].astro --&amp;gt;
+&lt;div data-lang="astro" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&amp;lt;!-- src/pages/posts/[...slug].astro --&amp;gt;
 &amp;lt;div class="flex flex-row flex-wrap text-black/30 dark:text-white/30 gap-3 md:gap-5 mb-3 transition onload-animation"&amp;gt;
   &amp;lt;!-- 字数统计 --&amp;gt;
   &amp;lt;div class="flex flex-row items-center"&amp;gt;
@@ -1493,7 +1493,7 @@ const walineClientConfig = JSON.stringify({
 
 &lt;h3 id="_4"&gt;样式与暗色模式定制&lt;/h3&gt;
 &lt;p&gt;Waline 暴露了不少 CSS 变量，我直接接上了博客原本的 &lt;code&gt;--primary&lt;/code&gt;、&lt;code&gt;--page-bg&lt;/code&gt; 和基于 &lt;code&gt;--hue&lt;/code&gt; 的 OKLCH 配色，背景设为透明，暗色模式跟着 &lt;code&gt;:root.dark&lt;/code&gt; 自动切：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;#&lt;/span&gt;&lt;span class="nn"&gt;waline&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;
+&lt;div data-lang="CSS" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;#&lt;/span&gt;&lt;span class="nn"&gt;waline&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;
 &lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nv"&gt;--waline-theme-color&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;var&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;--primary&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;
 &lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nv"&gt;--waline-active-color&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;var&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;--primary&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;
 &lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nv"&gt;--waline-bgcolor&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kc"&gt;transparent&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
@@ -1515,7 +1515,7 @@ const walineClientConfig = JSON.stringify({
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;文章底部的 Reaction 按钮也顺手换成了空心/实心两套爱心图标，点亮时加了一段轻量的弹跳动画：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;#&lt;/span&gt;&lt;span class="nn"&gt;waline&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nc"&gt;wl-reaction-item&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;img&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;
+&lt;div data-lang="CSS" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;#&lt;/span&gt;&lt;span class="nn"&gt;waline&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nc"&gt;wl-reaction-item&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;img&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;
 &lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="k"&gt;content&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;url&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s1"&gt;'https://api.iconify.design/material-symbols-light:heart-check-outline-rounded.svg'&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;
 &lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="k"&gt;filter&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;invert&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mi"&gt;25&lt;/span&gt;&lt;span class="kt"&gt;%&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;
 &lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="k"&gt;transition&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kc"&gt;all&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;0.3&lt;/span&gt;&lt;span class="kt"&gt;s&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;cubic-bezier&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mf"&gt;0.4&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;0.2&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;1&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;
@@ -1551,7 +1551,7 @@ const walineClientConfig = JSON.stringify({
 &lt;p&gt;vscode 官网：&lt;a href="https://code.visualstudio.com/" rel="noopener noreferrer" target="_blank"&gt;https://code.visualstudio.com/&lt;/a&gt;&lt;/p&gt;
 &lt;h2 id="_1"&gt;推荐设置&lt;/h2&gt;
 &lt;p&gt;下面是我的 &lt;code&gt;settings.json&lt;/code&gt; 其中的一些基础配置&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="o"&gt;{&lt;/span&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="o"&gt;{&lt;/span&gt;
 &lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="s2"&gt;"files.autoSave"&lt;/span&gt;:&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"afterDelay"&lt;/span&gt;,
 &lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="s2"&gt;"files.autoGuessEncoding"&lt;/span&gt;:&lt;span class="w"&gt; &lt;/span&gt;true,
 &lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="s2"&gt;"workbench.list.smoothScrolling"&lt;/span&gt;:&lt;span class="w"&gt; &lt;/span&gt;true,
@@ -1740,13 +1740,13 @@ sudo ip addr add 192.168.137.3/24 dev eth0&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;我使用 docker 挂载 file 文件夹中的 code、data、rknn&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;docker&lt;/span&gt; &lt;span class="n"&gt;attach&lt;/span&gt; &lt;span class="n"&gt;yolov7&lt;/span&gt;
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;docker&lt;/span&gt; &lt;span class="n"&gt;attach&lt;/span&gt; &lt;span class="n"&gt;yolov7&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;blockquote&gt;
 &lt;p&gt;训练&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 开始&lt;/span&gt;
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 开始&lt;/span&gt;
 &lt;span class="n"&gt;python&lt;/span&gt; &lt;span class="n"&gt;train&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;py&lt;/span&gt; &lt;span class="o"&gt;--&lt;/span&gt;&lt;span class="n"&gt;data&lt;/span&gt; &lt;span class="n"&gt;data&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;VisDrone&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;yaml&lt;/span&gt; &lt;span class="o"&gt;--&lt;/span&gt;&lt;span class="n"&gt;name&lt;/span&gt; &lt;span class="n"&gt;yolov7&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;vis2019&lt;/span&gt;
 
 &lt;span class="c1"&gt;# 恢复&lt;/span&gt;
@@ -1756,7 +1756,7 @@ sudo ip addr add 192.168.137.3/24 dev eth0&lt;/p&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h3 id="bestpt-onnx"&gt;best.pt 转换为 onnx 模型&lt;/h3&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;python&lt;/span&gt; &lt;span class="n"&gt;export&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;py&lt;/span&gt; &lt;span class="o"&gt;--&lt;/span&gt;&lt;span class="n"&gt;rknpu&lt;/span&gt; &lt;span class="n"&gt;rk3588&lt;/span&gt; &lt;span class="o"&gt;--&lt;/span&gt;&lt;span class="n"&gt;weight&lt;/span&gt; &lt;span class="o"&gt;./&lt;/span&gt;&lt;span class="n"&gt;runs&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;train&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;yolov7&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;vis2019&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;weights&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;best&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;pt&lt;/span&gt; &lt;span class="c1"&gt;# ./当前目录&lt;/span&gt;
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;python&lt;/span&gt; &lt;span class="n"&gt;export&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;py&lt;/span&gt; &lt;span class="o"&gt;--&lt;/span&gt;&lt;span class="n"&gt;rknpu&lt;/span&gt; &lt;span class="n"&gt;rk3588&lt;/span&gt; &lt;span class="o"&gt;--&lt;/span&gt;&lt;span class="n"&gt;weight&lt;/span&gt; &lt;span class="o"&gt;./&lt;/span&gt;&lt;span class="n"&gt;runs&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;train&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;yolov7&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;vis2019&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;weights&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;best&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;pt&lt;/span&gt; &lt;span class="c1"&gt;# ./当前目录&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h3 id="onnx-rknn-rknn-toolkit"&gt;onnx 转 rknn 模型 (安装 rknn-toolkit 工具)&lt;/h3&gt;
@@ -1764,7 +1764,7 @@ sudo ip addr add 192.168.137.3/24 dev eth0&lt;/p&gt;
 &lt;p&gt;请注意,要在此项目上运行新的 onnx 转 rknn 的模型,需要特定的 toolkit 版本 -&amp;gt;1.5.2
 &lt;a href="https://github.com/airockchip/rknn-toolkit2/tree/v1.5.2" rel="noopener noreferrer" target="_blank"&gt;GitHub - airockchip/rknn-toolkit2 at v1.5.2&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# python&lt;/span&gt;
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# python&lt;/span&gt;
 &lt;span class="n"&gt;conda&lt;/span&gt; &lt;span class="n"&gt;activate&lt;/span&gt; &lt;span class="n"&gt;rknntoolkit&lt;/span&gt;
 
 &lt;span class="n"&gt;pip&lt;/span&gt; &lt;span class="n"&gt;install&lt;/span&gt; &lt;span class="n"&gt;rknn_toolkit2&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="mf"&gt;1.5.2&lt;/span&gt;&lt;span class="o"&gt;+&lt;/span&gt;&lt;span class="n"&gt;b642f30c&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;cp36&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;cp36m&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;linux_x86_64&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;whl&lt;/span&gt;
@@ -1773,11 +1773,11 @@ sudo ip addr add 192.168.137.3/24 dev eth0&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;在 file/rknn/rknn_model_zoo/examples/yolov7/python 中运行代码进行 onnx -&amp;gt; rknn&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;python&lt;/span&gt; &lt;span class="n"&gt;convert&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;py&lt;/span&gt; &lt;span class="o"&gt;../&lt;/span&gt;&lt;span class="n"&gt;model&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;best&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;onnx&lt;/span&gt; &lt;span class="n"&gt;rk3588&lt;/span&gt;
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;python&lt;/span&gt; &lt;span class="n"&gt;convert&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;py&lt;/span&gt; &lt;span class="o"&gt;../&lt;/span&gt;&lt;span class="n"&gt;model&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;best&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;onnx&lt;/span&gt; &lt;span class="n"&gt;rk3588&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h2 id="_4"&gt;板端操作&lt;/h2&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;#烧入镜像后修改 orangepi 初始密码并通过 orange-config 设置串口 0/1&lt;/span&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;#烧入镜像后修改 orangepi 初始密码并通过 orange-config 设置串口 0/1&lt;/span&gt;
 
 sudo&lt;span class="w"&gt; &lt;/span&gt;passwd&lt;span class="w"&gt; &lt;/span&gt;orangepi&lt;span class="w"&gt;  &lt;/span&gt;改成&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;423&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="c1"&gt;#修改的是orangepi这个账户密码&lt;/span&gt;
 
@@ -1811,7 +1811,7 @@ postprocess.cc&lt;span class="w"&gt; &lt;/span&gt;是&lt;span class="w"&gt; &lt;
 &lt;blockquote&gt;
 &lt;p&gt;基础修改&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;将转换好的模型拷贝至部署代码的model/RK3588的文件夹中，同时参照model文件夹中的文本编写类别信息
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;将转换好的模型拷贝至部署代码的model/RK3588的文件夹中，同时参照model文件夹中的文本编写类别信息
 
 修改include/postprocess.h中OBJ_CLASS_NUM（类别数）&lt;span class="w"&gt; &lt;/span&gt;
 
@@ -1828,11 +1828,11 @@ postprocess.cc&lt;span class="w"&gt; &lt;/span&gt;是&lt;span class="w"&gt; &lt;
 &lt;blockquote&gt;
 &lt;p&gt;修改模型后记得重新编译&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;./build-linux_RK3588.sh
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;./build-linux_RK3588.sh
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h2 id="_6"&gt;手动启动&lt;/h2&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;./start.sh
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;./start.sh
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</content:encoded></item><item><title>YOLO11 在 RK3588 上的部署与多线程优化</title><link>https://www.futseyi.com/blog/yolo-v11-rk3588-deployment/</link><guid isPermaLink="true">https://www.futseyi.com/blog/yolo-v11-rk3588-deployment/</guid><pubDate>Sat, 26 Jul 2025 00:00:00 +0000</pubDate><description>YOLO11 在 RK3588 上的部署与多线程优化</description><content:encoded>&lt;p&gt;&lt;img alt="rk3588s" src="https://www.futseyi.com/blog/yolo-v11-rk3588-deployment/assets/rk3588s.jpg" loading="lazy" decoding="async"  width="4024" height="3018" /&gt;&lt;/p&gt;
 &lt;p&gt;参考项目&lt;a href="https://github.com/leafqycc/rknn-multi-threaded" rel="noopener noreferrer" target="_blank"&gt;https://github.com/leafqycc/rknn-multi-threaded&lt;/a&gt;&lt;/p&gt;
 &lt;h2 id="_1"&gt;环境部署&lt;/h2&gt;
@@ -1841,7 +1841,7 @@ postprocess.cc&lt;span class="w"&gt; &lt;/span&gt;是&lt;span class="w"&gt; &lt;
 &lt;blockquote&gt;
 &lt;p&gt;安装 Anaconda&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nb"&gt;cd&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;~
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nb"&gt;cd&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;~
 wget&lt;span class="w"&gt; &lt;/span&gt;--user-agent&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;"Mozilla"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;https://mirrors.tuna.tsinghua.edu.cn/anaconda/archive/Anaconda3-2024.10-1-Linux-aarch64.sh
 sh&lt;span class="w"&gt; &lt;/span&gt;Anaconda3-2024.10-1-Linux-aarch64.sh
 &lt;span class="c1"&gt;# 如果不能使用conda命令，在环境变量最后加上&lt;/span&gt;
@@ -1853,13 +1853,13 @@ nano&lt;span class="w"&gt; &lt;/span&gt;~/.bashrc
 &lt;blockquote&gt;
 &lt;p&gt;创建 yolo11 环境并激活&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;conda&lt;span class="w"&gt; &lt;/span&gt;create&lt;span class="w"&gt; &lt;/span&gt;-y&lt;span class="w"&gt; &lt;/span&gt;-n&lt;span class="w"&gt; &lt;/span&gt;yolo11&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;python&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;3&lt;/span&gt;.10
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;conda&lt;span class="w"&gt; &lt;/span&gt;create&lt;span class="w"&gt; &lt;/span&gt;-y&lt;span class="w"&gt; &lt;/span&gt;-n&lt;span class="w"&gt; &lt;/span&gt;yolo11&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;python&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;3&lt;/span&gt;.10
 conda&lt;span class="w"&gt; &lt;/span&gt;activate&lt;span class="w"&gt; &lt;/span&gt;yolo11
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h2 id="_2"&gt;模型选择&lt;/h2&gt;
 &lt;h3 id="onnx"&gt;板端下载官方预转换的 ONNX 模型&lt;/h3&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# yolo11n&lt;/span&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# yolo11n&lt;/span&gt;
 wget&lt;span class="w"&gt; &lt;/span&gt;https://ftrg.zbox.filez.com/v2/delivery/data/95f00b0fc900458ba134f8b180b3f7a1/examples/yolo11/yolo11n.onnx
 &lt;span class="c1"&gt;# yolo11s&lt;/span&gt;
 wget&lt;span class="w"&gt; &lt;/span&gt;https://ftrg.zbox.filez.com/v2/delivery/data/95f00b0fc900458ba134f8b180b3f7a1/examples/yolo11/yolo11s.onnx
@@ -1870,11 +1870,11 @@ wget&lt;span class="w"&gt; &lt;/span&gt;https://ftrg.zbox.filez.com/v2/delivery/
 &lt;h3 id="_3"&gt;使用服务器训练好的模型&lt;/h3&gt;
 &lt;h2 id="_4"&gt;模型部署&lt;/h2&gt;
 &lt;h3 id="cmake"&gt;板端升级 Cmake 版本&lt;/h3&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;conda&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;-c&lt;span class="w"&gt; &lt;/span&gt;conda-forge&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;cmake&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;3&lt;/span&gt;.25.*
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;conda&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;-c&lt;span class="w"&gt; &lt;/span&gt;conda-forge&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;cmake&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;3&lt;/span&gt;.25.*
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h3 id="rknn-toolkit230"&gt;板端安装 rknn-toolkit（2.3.0 版本）&lt;/h3&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;git&lt;span class="w"&gt; &lt;/span&gt;clone&lt;span class="w"&gt; &lt;/span&gt;--branch&lt;span class="w"&gt; &lt;/span&gt;v2.3.0&lt;span class="w"&gt; &lt;/span&gt;https://github.com/airockchip/rknn-toolkit2.git
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;git&lt;span class="w"&gt; &lt;/span&gt;clone&lt;span class="w"&gt; &lt;/span&gt;--branch&lt;span class="w"&gt; &lt;/span&gt;v2.3.0&lt;span class="w"&gt; &lt;/span&gt;https://github.com/airockchip/rknn-toolkit2.git
 &lt;span class="nb"&gt;cd&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;rknn-toolkit2/packages/arm64
 
 conda&lt;span class="w"&gt; &lt;/span&gt;activate&lt;span class="w"&gt; &lt;/span&gt;yolo11
@@ -1894,31 +1894,31 @@ sudo&lt;span class="w"&gt; &lt;/span&gt;cp&lt;span class="w"&gt; &lt;/span&gt;*&
 &lt;blockquote&gt;
 &lt;p&gt;注意！务必检查安装的 torch 版本是否等于 1.13.1，版本不对会报错&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 若版本不对，使用下面命令重新安装torch&lt;/span&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 若版本不对，使用下面命令重新安装torch&lt;/span&gt;
 pip&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;torch&lt;/span&gt;&lt;span class="o"&gt;==&lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt;.13.1&lt;span class="w"&gt; &lt;/span&gt;-i&lt;span class="w"&gt; &lt;/span&gt;https://pypi.tuna.tsinghua.edu.cn/simple
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h3 id="model"&gt;板端克隆官方 Model 仓库&lt;/h3&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;git&lt;span class="w"&gt; &lt;/span&gt;clone&lt;span class="w"&gt; &lt;/span&gt;https://github.com/airockchip/rknn_model_zoo.git
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;git&lt;span class="w"&gt; &lt;/span&gt;clone&lt;span class="w"&gt; &lt;/span&gt;https://github.com/airockchip/rknn_model_zoo.git
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h3 id="onnx-rknn"&gt;板端 ONNX 转 RKNN 模型&lt;/h3&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 将ONNX模型放在rknn_model_zoo/examples/yolo11/model&lt;/span&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 将ONNX模型放在rknn_model_zoo/examples/yolo11/model&lt;/span&gt;
 &lt;span class="nb"&gt;cd&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;rknn_model_zoo/examples/yolo11/python
 python&lt;span class="w"&gt; &lt;/span&gt;convert.py&lt;span class="w"&gt; &lt;/span&gt;../model/best.onnx&lt;span class="w"&gt; &lt;/span&gt;rk3588&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c1"&gt;# model文件夹会得到yolo11.rknn&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h3 id="_5"&gt;板端运行示例代码&lt;/h3&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;python&lt;span class="w"&gt; &lt;/span&gt;yolo11.py&lt;span class="w"&gt; &lt;/span&gt;--model_path&lt;span class="w"&gt; &lt;/span&gt;../model/yolo11.rknn&lt;span class="w"&gt; &lt;/span&gt;--target&lt;span class="w"&gt; &lt;/span&gt;rk3588&lt;span class="w"&gt; &lt;/span&gt;--img_show
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;python&lt;span class="w"&gt; &lt;/span&gt;yolo11.py&lt;span class="w"&gt; &lt;/span&gt;--model_path&lt;span class="w"&gt; &lt;/span&gt;../model/yolo11.rknn&lt;span class="w"&gt; &lt;/span&gt;--target&lt;span class="w"&gt; &lt;/span&gt;rk3588&lt;span class="w"&gt; &lt;/span&gt;--img_show
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h2 id="_6"&gt;其他&lt;/h2&gt;
 &lt;h3 id="npu"&gt;查看 NPU 驱动版本&lt;/h3&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;cat&lt;span class="w"&gt; &lt;/span&gt;/sys/kernel/debug/rknpu/driver_version
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;cat&lt;span class="w"&gt; &lt;/span&gt;/sys/kernel/debug/rknpu/driver_version
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h3 id="npu_1"&gt;查看实时 NPU 占用&lt;/h3&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;watch&lt;span class="w"&gt; &lt;/span&gt;-n&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"cat /sys/kernel/debug/rknpu/load"&lt;/span&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;watch&lt;span class="w"&gt; &lt;/span&gt;-n&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"cat /sys/kernel/debug/rknpu/load"&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</content:encoded></item><item><title>Zotero 配置备份与恢复：Tara 插件</title><link>https://www.futseyi.com/blog/zotero-tara-backup-restore/</link><guid isPermaLink="true">https://www.futseyi.com/blog/zotero-tara-backup-restore/</guid><pubDate>Mon, 21 Jul 2025 00:00:00 +0000</pubDate><description>Zotero 配置备份与恢复：Tara 插件</description><content:encoded>&lt;p&gt;&lt;img alt="logo" src="https://www.futseyi.com/blog/zotero-tara-backup-restore/assets/logo.png" loading="lazy" decoding="async"  width="676" height="676" /&gt;&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;原文 &lt;a href="https://zotero-chinese.com/user-guide/plugins/tara" rel="noopener noreferrer" target="_blank"&gt;蒲公英 | Zotero 中文社区&lt;/a&gt;&lt;/p&gt;
@@ -2066,36 +2066,36 @@ python&lt;span class="w"&gt; &lt;/span&gt;convert.py&lt;span class="w"&gt; &lt;/
 &lt;p&gt;按顺序执行&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h2 id="_2"&gt;更改主机名&lt;/h2&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;hostnamectl&lt;span class="w"&gt; &lt;/span&gt;set-hostname&lt;span class="w"&gt; &lt;/span&gt;localhost
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;hostnamectl&lt;span class="w"&gt; &lt;/span&gt;set-hostname&lt;span class="w"&gt; &lt;/span&gt;localhost
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h2 id="_3"&gt;换国内系统源（开源脚本）&lt;/h2&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;bash&lt;span class="w"&gt; &lt;/span&gt;&amp;lt;&lt;span class="o"&gt;(&lt;/span&gt;curl&lt;span class="w"&gt; &lt;/span&gt;-sSL&lt;span class="w"&gt; &lt;/span&gt;https://gitee.com/SuperManito/LinuxMirrors/raw/main/ChangeMirrors.sh&lt;span class="o"&gt;)&lt;/span&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;bash&lt;span class="w"&gt; &lt;/span&gt;&amp;lt;&lt;span class="o"&gt;(&lt;/span&gt;curl&lt;span class="w"&gt; &lt;/span&gt;-sSL&lt;span class="w"&gt; &lt;/span&gt;https://gitee.com/SuperManito/LinuxMirrors/raw/main/ChangeMirrors.sh&lt;span class="o"&gt;)&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h2 id="_4"&gt;更新系统常用包&lt;/h2&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;apt&lt;span class="w"&gt; &lt;/span&gt;update&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;apt&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;-y&lt;span class="w"&gt; &lt;/span&gt;curl&lt;span class="w"&gt; &lt;/span&gt;wget&lt;span class="w"&gt; &lt;/span&gt;git&lt;span class="w"&gt; &lt;/span&gt;zip&lt;span class="w"&gt; &lt;/span&gt;tar&lt;span class="w"&gt; &lt;/span&gt;lsof&lt;span class="w"&gt; &lt;/span&gt;vim&lt;span class="w"&gt; &lt;/span&gt;sudo
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;apt&lt;span class="w"&gt; &lt;/span&gt;update&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;apt&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;-y&lt;span class="w"&gt; &lt;/span&gt;curl&lt;span class="w"&gt; &lt;/span&gt;wget&lt;span class="w"&gt; &lt;/span&gt;git&lt;span class="w"&gt; &lt;/span&gt;zip&lt;span class="w"&gt; &lt;/span&gt;tar&lt;span class="w"&gt; &lt;/span&gt;lsof&lt;span class="w"&gt; &lt;/span&gt;vim&lt;span class="w"&gt; &lt;/span&gt;sudo
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h2 id="bbr"&gt;启用 BBR&lt;/h2&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;modprobe&lt;span class="w"&gt; &lt;/span&gt;tcp_bbr&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;echo&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"net.ipv4.tcp_congestion_control = bbr"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;|&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;tee&lt;span class="w"&gt; &lt;/span&gt;-a&lt;span class="w"&gt; &lt;/span&gt;/etc/sysctl.conf&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;sysctl&lt;span class="w"&gt; &lt;/span&gt;-p
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;modprobe&lt;span class="w"&gt; &lt;/span&gt;tcp_bbr&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;echo&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"net.ipv4.tcp_congestion_control = bbr"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;|&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;tee&lt;span class="w"&gt; &lt;/span&gt;-a&lt;span class="w"&gt; &lt;/span&gt;/etc/sysctl.conf&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;sysctl&lt;span class="w"&gt; &lt;/span&gt;-p
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h2 id="_5"&gt;启用虚拟内存&lt;/h2&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;fallocate&lt;span class="w"&gt; &lt;/span&gt;-l&lt;span class="w"&gt; &lt;/span&gt;2G&lt;span class="w"&gt; &lt;/span&gt;/swapfile&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;chmod&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;700&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;/swapfile&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;mkswap&lt;span class="w"&gt; &lt;/span&gt;/swapfile&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;swapon&lt;span class="w"&gt; &lt;/span&gt;/swapfile&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;echo&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'/swapfile none swap sw 0 0'&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;|&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;tee&lt;span class="w"&gt; &lt;/span&gt;-a&lt;span class="w"&gt; &lt;/span&gt;/etc/fstab
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;fallocate&lt;span class="w"&gt; &lt;/span&gt;-l&lt;span class="w"&gt; &lt;/span&gt;2G&lt;span class="w"&gt; &lt;/span&gt;/swapfile&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;chmod&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;700&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;/swapfile&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;mkswap&lt;span class="w"&gt; &lt;/span&gt;/swapfile&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;swapon&lt;span class="w"&gt; &lt;/span&gt;/swapfile&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;echo&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'/swapfile none swap sw 0 0'&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;|&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;tee&lt;span class="w"&gt; &lt;/span&gt;-a&lt;span class="w"&gt; &lt;/span&gt;/etc/fstab
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h2 id="docker"&gt;使用国内镜像安装 docker（开源脚本）&lt;/h2&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;bash&lt;span class="w"&gt; &lt;/span&gt;&amp;lt;&lt;span class="o"&gt;(&lt;/span&gt;curl&lt;span class="w"&gt; &lt;/span&gt;-sSL&lt;span class="w"&gt; &lt;/span&gt;https://gitee.com/SuperManito/LinuxMirrors/raw/main/DockerInstallation.sh&lt;span class="o"&gt;)&lt;/span&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;bash&lt;span class="w"&gt; &lt;/span&gt;&amp;lt;&lt;span class="o"&gt;(&lt;/span&gt;curl&lt;span class="w"&gt; &lt;/span&gt;-sSL&lt;span class="w"&gt; &lt;/span&gt;https://gitee.com/SuperManito/LinuxMirrors/raw/main/DockerInstallation.sh&lt;span class="o"&gt;)&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h2 id="ssh"&gt;加强 SSH 防护&lt;/h2&gt;
 &lt;p&gt;修改 SSH 配置文件&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;vim&lt;span class="w"&gt; &lt;/span&gt;/etc/ssh/sshd_config
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;vim&lt;span class="w"&gt; &lt;/span&gt;/etc/ssh/sshd_config
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;找到对应的配置然后修改&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 修改SSH服务端口&lt;/span&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 修改SSH服务端口&lt;/span&gt;
 Port&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;2222&lt;/span&gt;
 
 &lt;span class="c1"&gt;# 禁止使用空密码登录&lt;/span&gt;
@@ -2103,15 +2103,15 @@ PermitEmptyPasswords&lt;span class="w"&gt; &lt;/span&gt;no
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;重启 SSH 服务&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;systemctl&lt;span class="w"&gt; &lt;/span&gt;restart&lt;span class="w"&gt; &lt;/span&gt;ssh
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;systemctl&lt;span class="w"&gt; &lt;/span&gt;restart&lt;span class="w"&gt; &lt;/span&gt;ssh
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h2 id="web-caddy"&gt;安装 web 服务（caddy）&lt;/h2&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;apt&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;-yq&lt;span class="w"&gt; &lt;/span&gt;debian-keyring&lt;span class="w"&gt; &lt;/span&gt;debian-archive-keyring&lt;span class="w"&gt; &lt;/span&gt;apt-transport-https&lt;span class="w"&gt; &lt;/span&gt;curl&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;curl&lt;span class="w"&gt; &lt;/span&gt;-1sLf&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'https://dl.cloudsmith.io/public/caddy/stable/gpg.key'&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;|&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;gpg&lt;span class="w"&gt; &lt;/span&gt;--dearmor&lt;span class="w"&gt; &lt;/span&gt;-o&lt;span class="w"&gt; &lt;/span&gt;/usr/share/keyrings/caddy-stable-archive-keyring.gpg&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;curl&lt;span class="w"&gt; &lt;/span&gt;-1sLf&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt'&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;|&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;tee&lt;span class="w"&gt; &lt;/span&gt;/etc/apt/sources.list.d/caddy-stable.list&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;apt&lt;span class="w"&gt; &lt;/span&gt;update&lt;span class="w"&gt; &lt;/span&gt;-q&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;apt&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;-yq&lt;span class="w"&gt; &lt;/span&gt;caddy
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;apt&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;-yq&lt;span class="w"&gt; &lt;/span&gt;debian-keyring&lt;span class="w"&gt; &lt;/span&gt;debian-archive-keyring&lt;span class="w"&gt; &lt;/span&gt;apt-transport-https&lt;span class="w"&gt; &lt;/span&gt;curl&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;curl&lt;span class="w"&gt; &lt;/span&gt;-1sLf&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'https://dl.cloudsmith.io/public/caddy/stable/gpg.key'&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;|&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;gpg&lt;span class="w"&gt; &lt;/span&gt;--dearmor&lt;span class="w"&gt; &lt;/span&gt;-o&lt;span class="w"&gt; &lt;/span&gt;/usr/share/keyrings/caddy-stable-archive-keyring.gpg&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;curl&lt;span class="w"&gt; &lt;/span&gt;-1sLf&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt'&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;|&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;tee&lt;span class="w"&gt; &lt;/span&gt;/etc/apt/sources.list.d/caddy-stable.list&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;apt&lt;span class="w"&gt; &lt;/span&gt;update&lt;span class="w"&gt; &lt;/span&gt;-q&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;apt&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;-yq&lt;span class="w"&gt; &lt;/span&gt;caddy
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h2 id="_6"&gt;更改系统语言为中文&lt;/h2&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;nano&lt;span class="w"&gt; &lt;/span&gt;/etc/locale.gen
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;nano&lt;span class="w"&gt; &lt;/span&gt;/etc/locale.gen
 &lt;span class="c1"&gt;# zh_CN.UTF-8 UTF-8       // 取消这行注释&lt;/span&gt;
 
 sudo&lt;span class="w"&gt; &lt;/span&gt;locale-gen
@@ -2120,12 +2120,12 @@ sudo&lt;span class="w"&gt; &lt;/span&gt;localectl&lt;span class="w"&gt; &lt;/spa
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h2 id="_7"&gt;配置系统时区为上海&lt;/h2&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;ln&lt;span class="w"&gt; &lt;/span&gt;-sf&lt;span class="w"&gt; &lt;/span&gt;/usr/share/zoneinfo/Asia/Shanghai&lt;span class="w"&gt; &lt;/span&gt;/etc/localtime
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;ln&lt;span class="w"&gt; &lt;/span&gt;-sf&lt;span class="w"&gt; &lt;/span&gt;/usr/share/zoneinfo/Asia/Shanghai&lt;span class="w"&gt; &lt;/span&gt;/etc/localtime
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h2 id="docker-caddy"&gt;然后就可以使用 docker 愉快的部署各种服务了（脚本已自动配置国内镜像源），然后配合 caddy 反代各种服务&lt;/h2&gt;
 &lt;h2 id="_8"&gt;其他参考&lt;/h2&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 鱼香 ros 一键安装&lt;/span&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 鱼香 ros 一键安装&lt;/span&gt;
 wget&lt;span class="w"&gt; &lt;/span&gt;http://fishros.com/install&lt;span class="w"&gt; &lt;/span&gt;-O&lt;span class="w"&gt; &lt;/span&gt;fishros&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;.&lt;span class="w"&gt; &lt;/span&gt;fishros
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
@@ -2158,7 +2158,7 @@ BBR 优化；
 ~~每天来一把 sudo apt upgrade -y。~~&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h2 id="_9"&gt;实验室备份&lt;/h2&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;apt
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;apt
 &lt;span class="nb"&gt;cd&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;/etc/apt
 cp&lt;span class="w"&gt; &lt;/span&gt;/etc/apt/sources.list&lt;span class="w"&gt; &lt;/span&gt;/etc/apt/sources.list.bak
 gedit&lt;span class="w"&gt; &lt;/span&gt;sources.list
@@ -2209,7 +2209,7 @@ $&lt;span class="w"&gt; &lt;/span&gt;pip&lt;span class="w"&gt; &lt;/span&gt;inst
 &lt;p&gt;最常用的为 VGG16 和 VGG19，VGG16 的数据集 ImageNet 需安装「scipy」&lt;/p&gt;
 &lt;p&gt;model_pretrained.py&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torchvision&lt;/span&gt;  
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torchvision&lt;/span&gt;  
 
 &lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;nn&lt;/span&gt;  
 
@@ -2275,7 +2275,7 @@ $&lt;span class="w"&gt; &lt;/span&gt;pip&lt;span class="w"&gt; &lt;/span&gt;inst
 &lt;p&gt;训练好的模型需要进行保存，以备后续加载使用&lt;/p&gt;
 &lt;p&gt;model_save.py&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
 
 &lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torchvision&lt;/span&gt;  
 
@@ -2332,7 +2332,7 @@ $&lt;span class="w"&gt; &lt;/span&gt;pip&lt;span class="w"&gt; &lt;/span&gt;inst
 &lt;p&gt;自定义模型保存后加载，记得要 「导入」&lt;/p&gt;
 &lt;p&gt;model_load.py&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
 
 &lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torchvision&lt;/span&gt;  
 
@@ -2391,7 +2391,7 @@ $&lt;span class="w"&gt; &lt;/span&gt;pip&lt;span class="w"&gt; &lt;/span&gt;inst
 &lt;blockquote&gt;
 &lt;p&gt;train.py&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torchvision&lt;/span&gt;  
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torchvision&lt;/span&gt;  
 
 &lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch.utils.data&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;DataLoader&lt;/span&gt;  
 
@@ -2581,7 +2581,7 @@ $&lt;span class="w"&gt; &lt;/span&gt;pip&lt;span class="w"&gt; &lt;/span&gt;inst
 &lt;blockquote&gt;
 &lt;p&gt;model.py&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
 
 &lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;nn&lt;/span&gt;  
 
@@ -2649,7 +2649,7 @@ $&lt;span class="w"&gt; &lt;/span&gt;pip&lt;span class="w"&gt; &lt;/span&gt;inst
 &lt;blockquote&gt;
 &lt;p&gt;argmax() 函数.py&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
 
 
 
@@ -2683,7 +2683,7 @@ $&lt;span class="w"&gt; &lt;/span&gt;pip&lt;span class="w"&gt; &lt;/span&gt;inst
 &lt;blockquote&gt;
 &lt;p&gt;train_gpu_1.py&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
 
 &lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torchvision&lt;/span&gt;  
 
@@ -2773,7 +2773,7 @@ $&lt;span class="w"&gt; &lt;/span&gt;pip&lt;span class="w"&gt; &lt;/span&gt;inst
 &lt;blockquote&gt;
 &lt;p&gt;train_gpu_2.py&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
 
 &lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torchvision&lt;/span&gt;  
 
@@ -2877,7 +2877,7 @@ $&lt;span class="w"&gt; &lt;/span&gt;pip&lt;span class="w"&gt; &lt;/span&gt;inst
 &lt;p&gt;本节加载模型，选择导入 model 文件中模型的方式，不再复制代码&lt;/p&gt;
 &lt;p&gt;test.py&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
 
 &lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torchvision&lt;/span&gt;  
 
@@ -2953,7 +2953,7 @@ $&lt;span class="w"&gt; &lt;/span&gt;pip&lt;span class="w"&gt; &lt;/span&gt;inst
 &lt;img alt="fca95ba8f46ae627d659f12c0db2e616 tljk4sl0 z5swsr" src="https://www.futseyi.com/blog/pytorch-quickstart-neural-networks/assets/fca95ba8f46ae627d659f12c0db2e616-tljk4sl0-z5swsr.webp" loading="lazy" decoding="async"  width="692" height="351" /&gt;&lt;/p&gt;
 &lt;p&gt;nn_module.py&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
 
 &lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;nn&lt;/span&gt;  
 
@@ -3000,7 +3000,7 @@ $&lt;span class="w"&gt; &lt;/span&gt;pip&lt;span class="w"&gt; &lt;/span&gt;inst
 &lt;img alt="2025-07-17_10-19-29.png" src="https://www.futseyi.com/blog/pytorch-quickstart-neural-networks/assets/20250717101933745.png" loading="lazy" decoding="async"  width="236" height="84" /&gt;&lt;/p&gt;
 &lt;p&gt;nn_conv.py&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
 
 &lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch.nn.functional&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;as&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;F&lt;/span&gt;  
 
@@ -3067,7 +3067,7 @@ $&lt;span class="w"&gt; &lt;/span&gt;pip&lt;span class="w"&gt; &lt;/span&gt;inst
 &lt;p&gt;nn_conv2d.py&lt;/p&gt;
 &lt;p&gt;以下正式讲解卷积层的使用&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
 
 &lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torchvision&lt;/span&gt;  
 
@@ -3172,7 +3172,7 @@ $&lt;span class="w"&gt; &lt;/span&gt;pip&lt;span class="w"&gt; &lt;/span&gt;inst
 &lt;blockquote&gt;
 &lt;p&gt;nn_maxpool.py&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
 
 &lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torchvision&lt;/span&gt;  
 
@@ -3298,7 +3298,7 @@ $&lt;span class="w"&gt; &lt;/span&gt;pip&lt;span class="w"&gt; &lt;/span&gt;inst
 &lt;p&gt;非线性激活函数有很多，如比较常见 &lt;strong&gt;「ReLU」&lt;/strong&gt; 和 &lt;strong&gt;「Sigmoid」&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;nn_relu.py&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
 
 &lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torchvision&lt;/span&gt;  
 
@@ -3436,7 +3436,7 @@ $&lt;span class="w"&gt; &lt;/span&gt;pip&lt;span class="w"&gt; &lt;/span&gt;inst
 &lt;img alt="91c6d5f2a22884cd2ac3f956ff27ae5d k9wvj 79 ztqv3o" src="https://www.futseyi.com/blog/pytorch-quickstart-neural-networks/assets/91c6d5f2a22884cd2ac3f956ff27ae5d-k9wvj-79-ztqv3o.webp" loading="lazy" decoding="async"  width="1246" height="697" /&gt;&lt;/p&gt;
 &lt;p&gt;nn_linear.py&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
 
 &lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torchvision&lt;/span&gt;  
 
@@ -3521,7 +3521,7 @@ $&lt;span class="w"&gt; &lt;/span&gt;pip&lt;span class="w"&gt; &lt;/span&gt;inst
 &lt;img alt="2025-07-18_15-41-43.png" src="https://www.futseyi.com/blog/pytorch-quickstart-neural-networks/assets/20250718154312620.png" loading="lazy" decoding="async"  width="449" height="480" /&gt;&lt;/p&gt;
 &lt;p&gt;使用 sequential 统一管理中间层&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
 
 &lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;nn&lt;/span&gt;  
 
@@ -3599,7 +3599,7 @@ $&lt;span class="w"&gt; &lt;/span&gt;pip&lt;span class="w"&gt; &lt;/span&gt;inst
 &lt;p&gt;损失函数（Loss Function）用于衡量模型的「预测输出」与「实际标签」之间的差异或者误差&lt;/p&gt;
 &lt;p&gt;损失越小越好，根据 loss 调整参数，以减小损失 &lt;img alt="304e06e4fc68fac4eaf17f5d86f68a49 d nkg qp z2fic4r" src="https://www.futseyi.com/blog/pytorch-quickstart-neural-networks/assets/304e06e4fc68fac4eaf17f5d86f68a49-d-nkg-qp-z2fic4r.webp" loading="lazy" decoding="async"  width="977" height="222" /&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 计算output和target之差的「绝对值」&lt;/span&gt;
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 计算output和target之差的「绝对值」&lt;/span&gt;
 
 &lt;span class="n"&gt;nn&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;L1Loss&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;
 
@@ -3609,7 +3609,7 @@ $&lt;span class="w"&gt; &lt;/span&gt;pip&lt;span class="w"&gt; &lt;/span&gt;inst
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;&lt;img alt="0da9a7533ef2b36e39e3606f9a5225d9 byr0pmmp zt78v1" src="https://www.futseyi.com/blog/pytorch-quickstart-neural-networks/assets/0da9a7533ef2b36e39e3606f9a5225d9-byr0pmmp-zt78v1.webp" loading="lazy" decoding="async"  width="729" height="120" /&gt;&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 交叉熵损失函数（Cross-Entropy Loss Function）是在分类问题中经常使用的一种损失函数&lt;/span&gt;
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 交叉熵损失函数（Cross-Entropy Loss Function）是在分类问题中经常使用的一种损失函数&lt;/span&gt;
 
 &lt;span class="c1"&gt;# 当分类预测正确时，损失要比较小，即\`-x[class]\`相比右边的项应较大&lt;/span&gt;
 
@@ -3620,7 +3620,7 @@ $&lt;span class="w"&gt; &lt;/span&gt;pip&lt;span class="w"&gt; &lt;/span&gt;inst
 &lt;blockquote&gt;
 &lt;p&gt;nn_loss.py&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
 
 &lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch.nn&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;L1Loss&lt;/span&gt;  
 
@@ -3683,7 +3683,7 @@ $&lt;span class="w"&gt; &lt;/span&gt;pip&lt;span class="w"&gt; &lt;/span&gt;inst
 &lt;p&gt;反向传播：计算估计值与实际值之间的误差，并将误差从「输出层」向「隐藏层」反向传播，直至「输入层」&lt;/p&gt;
 &lt;p&gt;nn_loss_network.py&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torchvision&lt;/span&gt;  
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torchvision&lt;/span&gt;  
 
 &lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;nn&lt;/span&gt;  
 
@@ -3774,7 +3774,7 @@ $&lt;span class="w"&gt; &lt;/span&gt;pip&lt;span class="w"&gt; &lt;/span&gt;inst
 &lt;blockquote&gt;
 &lt;p&gt;nn_optim.py&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;  
 
 &lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torchvision&lt;/span&gt;  
 
@@ -3899,7 +3899,7 @@ $&lt;span class="w"&gt; &lt;/span&gt;pip&lt;span class="w"&gt; &lt;/span&gt;inst
 &lt;blockquote&gt;
 &lt;p&gt;read_data.py&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch.utils.data&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;Dataset&lt;/span&gt;  
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch.utils.data&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;Dataset&lt;/span&gt;  
 
 &lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;PIL&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;Image&lt;/span&gt;  
 
@@ -3995,7 +3995,7 @@ $&lt;span class="w"&gt; &lt;/span&gt;pip&lt;span class="w"&gt; &lt;/span&gt;inst
 &lt;p&gt;我们不知道一个神经网络执行具体细节是什么，要人工调试十分困难&lt;/p&gt;
 &lt;p&gt;TensorBoard 可以将程序的执行步骤都显示出来，对训练的参数（如损失值）统计并以图展现&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 在「pytorch」环境中安装（记得关闭梯子）&lt;/span&gt;
+&lt;div data-lang="Shell" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 在「pytorch」环境中安装（记得关闭梯子）&lt;/span&gt;
 
 pip&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;tensorboard
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
@@ -4022,7 +4022,7 @@ pip&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&g
 &lt;blockquote&gt;
 &lt;p&gt;test_tb.py&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch.utils.tensorboard&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;SummaryWriter&lt;/span&gt;  
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch.utils.tensorboard&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;SummaryWriter&lt;/span&gt;  
 
 
 
@@ -4044,7 +4044,7 @@ pip&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&g
 &lt;blockquote&gt;
 &lt;p&gt;查看日志的命令&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# logdir=事件文件所在的 文件夹名&lt;/span&gt;
+&lt;div data-lang="Shell" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# logdir=事件文件所在的 文件夹名&lt;/span&gt;
 
 tensorboard&lt;span class="w"&gt; &lt;/span&gt;--logdir&lt;span class="o"&gt;=&lt;/span&gt;logs
 
@@ -4056,7 +4056,7 @@ tensorboard&lt;span class="w"&gt; &lt;/span&gt;--logdir&lt;span class="o"&gt;=&l
 &lt;blockquote&gt;
 &lt;p&gt;tensorboard.py&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch.utils.tensorboard&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;SummaryWriter&lt;/span&gt;  
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch.utils.tensorboard&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;SummaryWriter&lt;/span&gt;  
 
 &lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;PIL&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;Image&lt;/span&gt;  
 
@@ -4109,7 +4109,7 @@ tensorboard&lt;span class="w"&gt; &lt;/span&gt;--logdir&lt;span class="o"&gt;=&l
 Tensor 类型中的很多属性我们都需要在神经网络中用到，如反向传播、梯度等&lt;/p&gt;
 &lt;p&gt;test_tf.py&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;PIL&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;Image&lt;/span&gt;  
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;PIL&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;Image&lt;/span&gt;  
 
 &lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch.utils.tensorboard&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;SummaryWriter&lt;/span&gt;  
 
@@ -4156,7 +4156,7 @@ Tensor 类型中的很多属性我们都需要在神经网络中用到，如反�
 &lt;blockquote&gt;
 &lt;p&gt;补充: 使用 opencv 读取图片&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;cv2&lt;/span&gt;
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;cv2&lt;/span&gt;
 
 &lt;span class="n"&gt;cv_img&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;cv2&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;imread&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;img_path&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
 
@@ -4169,7 +4169,7 @@ Tensor 类型中的很多属性我们都需要在神经网络中用到，如反�
 &lt;p&gt;call.py
 展示 Python 中 &lt;strong&gt;call&lt;/strong&gt; 的用法&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# __call__ 让对象可以直接当函数使用&lt;/span&gt;
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# __call__ 让对象可以直接当函数使用&lt;/span&gt;
 
 &lt;span class="c1"&gt;# 测试&lt;/span&gt;
 
@@ -4199,7 +4199,7 @@ Tensor 类型中的很多属性我们都需要在神经网络中用到，如反�
 &lt;p&gt;useful_tf.py
 展示 transforms 的一些功能&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;PIL&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;Image&lt;/span&gt;  
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;PIL&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;Image&lt;/span&gt;  
 
 &lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch.utils.tensorboard&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;SummaryWriter&lt;/span&gt;  
 
@@ -4298,7 +4298,7 @@ Tensor 类型中的很多属性我们都需要在神经网络中用到，如反�
 &lt;p&gt;dataset_tf.py
 展示 transform 与数据集使用&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torchvision&lt;/span&gt;  
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torchvision&lt;/span&gt;  
 
 &lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch.utils.tensorboard&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;SummaryWriter&lt;/span&gt;  
 
@@ -4373,7 +4373,7 @@ Tensor 类型中的很多属性我们都需要在神经网络中用到，如反�
 &lt;blockquote&gt;
 &lt;p&gt;查看 logs 日志&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;tensorboard&lt;/span&gt; &lt;span class="o"&gt;--&lt;/span&gt;&lt;span class="n"&gt;logdir&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;"logs"&lt;/span&gt;
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;tensorboard&lt;/span&gt; &lt;span class="o"&gt;--&lt;/span&gt;&lt;span class="n"&gt;logdir&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;"logs"&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h3 id="dataloader"&gt;DataLoader&lt;/h3&gt;
@@ -4384,7 +4384,7 @@ Tensor 类型中的很多属性我们都需要在神经网络中用到，如反�
 &lt;blockquote&gt;
 &lt;p&gt;dataloader.py&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torchvision&lt;/span&gt;  
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torchvision&lt;/span&gt;  
 
 &lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch.utils.data&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;DataLoader&lt;/span&gt;  
 
@@ -4474,7 +4474,7 @@ Tensor 类型中的很多属性我们都需要在神经网络中用到，如反�
 &lt;p&gt;Anaconda 集成的 conda 就能够解决这个问题&lt;/p&gt;
 &lt;p&gt;它可以创造出两个屋子相互隔离，一个屋子放 0.4 版本，一个屋子放 1.0 版本。&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 启动Anaconda Prompt后，我们首先使用conda指令创建一个屋子，叫做pytorch&lt;/span&gt;
+&lt;div data-lang="Shell" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 启动Anaconda Prompt后，我们首先使用conda指令创建一个屋子，叫做pytorch&lt;/span&gt;
 
 conda&lt;span class="w"&gt; &lt;/span&gt;create&lt;span class="w"&gt; &lt;/span&gt;-n&lt;span class="w"&gt; &lt;/span&gt;pytorch&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;python&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;3&lt;/span&gt;.6
 
@@ -4519,7 +4519,7 @@ pip&lt;span class="w"&gt; &lt;/span&gt;list
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;/div&gt;&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# GPU版&lt;/span&gt;
+&lt;/div&gt;&lt;div data-lang="Shell" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# GPU版&lt;/span&gt;
 
 pip3&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;torch&lt;span class="w"&gt; &lt;/span&gt;torchvision&lt;span class="w"&gt; &lt;/span&gt;torchaudio&lt;span class="w"&gt; &lt;/span&gt;--index-url&lt;span class="w"&gt; &lt;/span&gt;https://download.pytorch.org/whl/cu118
 
@@ -4527,7 +4527,7 @@ pip3&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&
 pip3&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;torch&lt;span class="w"&gt; &lt;/span&gt;torchvision&lt;span class="w"&gt; &lt;/span&gt;torchaudio
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 测试PyTorch&lt;/span&gt;
+&lt;div data-lang="Shell" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 测试PyTorch&lt;/span&gt;
 
 &lt;span class="c1"&gt;#1(pytorch) C:\Users\user&lt;/span&gt;
 pip&lt;span class="w"&gt; &lt;/span&gt;list
@@ -4550,20 +4550,20 @@ True
 &lt;p&gt;安装当前最新版 PyCharm 专业版 &lt;a href="https://www.jetbrains.com/pycharm/download" rel="noopener noreferrer" target="_blank"&gt;https://www.jetbrains.com/pycharm/download&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;新建项目 ： &lt;strong&gt;「自定义环境」&lt;/strong&gt; -&amp;gt; &lt;strong&gt;「选择现有」&lt;/strong&gt; -&amp;gt; &lt;strong&gt;「Conda」&lt;/strong&gt; -&amp;gt; &lt;strong&gt;「conda.exe 路径」&lt;/strong&gt; -&amp;gt; 选择创建的 pytorch &lt;img alt="ec4f70a98895d5f0642cc2fae8daa4d8 b9qski00 zi9v6n" src="https://www.futseyi.com/blog/pytorch-quickstart-configuration/assets/ec4f70a98895d5f0642cc2fae8daa4d8-b9qski00-zi9v6n.webp" loading="lazy" decoding="async"  width="970" height="341" /&gt;&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# Python 控制台 可以输入指令检测是否成功导入Conda的环境&lt;/span&gt;
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# Python 控制台 可以输入指令检测是否成功导入Conda的环境&lt;/span&gt;
 
 &lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;
 
 &lt;span class="n"&gt;torch&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;cuda&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;is_available&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# PyCharm 终端 不显示当前环境「pytorch」&lt;/span&gt;
+&lt;div data-lang="Shell" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# PyCharm 终端 不显示当前环境「pytorch」&lt;/span&gt;
 
 解决办法：「设置」-&amp;gt;「工具&lt;span class="w"&gt; &lt;/span&gt;-&lt;span class="w"&gt; &lt;/span&gt;终端」-&amp;gt;&lt;span class="w"&gt; &lt;/span&gt;把&lt;span class="w"&gt; &lt;/span&gt;「Shell&lt;span class="w"&gt; &lt;/span&gt;路径」&lt;span class="w"&gt; &lt;/span&gt;修改为&lt;span class="w"&gt; &lt;/span&gt;「cmd.exe」
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h3 id="jupyter"&gt;Jupyter&lt;/h3&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 进入「pytorch」环境&lt;/span&gt;
+&lt;div data-lang="Shell" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 进入「pytorch」环境&lt;/span&gt;
 
 conda&lt;span class="w"&gt; &lt;/span&gt;activate&lt;span class="w"&gt; &lt;/span&gt;pytorch
 
@@ -4577,7 +4577,7 @@ jupyter&lt;span class="w"&gt; &lt;/span&gt;notebook
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;新建项目： &lt;strong&gt;「New」&lt;/strong&gt; -&amp;gt; &lt;strong&gt;「conda 的 pytorch 环境」&lt;/strong&gt; &lt;img alt="9bf24f5476c31d440f2eba6062a0a6a7 cfdzniky zkwoyu" src="https://www.futseyi.com/blog/pytorch-quickstart-configuration/assets/9bf24f5476c31d440f2eba6062a0a6a7-cfdzniky-zkwoyu.webp" loading="lazy" decoding="async"  width="709" height="230" /&gt;&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# Jupyter Notebook 测试&lt;/span&gt;
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# Jupyter Notebook 测试&lt;/span&gt;
 
 &lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;
 
@@ -4587,7 +4587,7 @@ jupyter&lt;span class="w"&gt; &lt;/span&gt;notebook
 &lt;blockquote&gt;
 &lt;p&gt;针对于 ssh 服务器的情况下&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;#服务器上启动 Jupyter Notebook(指定了端口)&lt;/span&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;#服务器上启动 Jupyter Notebook(指定了端口)&lt;/span&gt;
 &lt;span class="c1"&gt;##--no-browser是 Jupyter Notebook 等命令行工具的一个启动参数，含义是启动服务器时不自动在本地主机打开浏览器&lt;/span&gt;
 jupyter&lt;span class="w"&gt; &lt;/span&gt;notebook&lt;span class="w"&gt; &lt;/span&gt;--no-browser&lt;span class="w"&gt; &lt;/span&gt;--port&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;8888&lt;/span&gt;
 
@@ -4623,7 +4623,7 @@ http://localhost:8888/?token&lt;span class="o"&gt;=&lt;/span&gt;xxxxxx
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;/div&gt;&lt;p&gt;&lt;img alt="cc733d193c182b310918d7b3efcf799f m 3ok7u1 idkmk" src="https://www.futseyi.com/blog/pytorch-quickstart-configuration/assets/cc733d193c182b310918d7b3efcf799f-m-3ok7u1-idkmk.webp" loading="lazy" decoding="async"  width="1775" height="780" /&gt;&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 导入 torch&lt;/span&gt;
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 导入 torch&lt;/span&gt;
 
 &lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;torch&lt;/span&gt;
 
@@ -4644,7 +4644,7 @@ http://localhost:8888/?token&lt;span class="o"&gt;=&lt;/span&gt;xxxxxx
 &lt;p&gt;&lt;img alt="f6242db10c858c9372e22ca9a5add226 wcu7 iz8 1mzkrf" src="https://www.futseyi.com/blog/pytorch-quickstart-configuration/assets/f6242db10c858c9372e22ca9a5add226-wcu7-iz8-1mzkrf.webp" loading="lazy" decoding="async"  width="1605" height="749" /&gt;&lt;/p&gt;</content:encoded></item><item><title>通过局域网主机共享代理：以 Jetson 为例</title><link>https://www.futseyi.com/blog/lan-vpn-proxy-for-devices/</link><guid isPermaLink="true">https://www.futseyi.com/blog/lan-vpn-proxy-for-devices/</guid><pubDate>Thu, 10 Jul 2025 00:00:00 +0000</pubDate><description>Jetson 这类开发板默认不会继承同一局域网下 Windows 主机的代理规则，装包、拉代码或者连外网服务都很麻烦。直接把主机的代理端口开放给局域网、再给 Jetson 配好指向，就能共用同一套代理。</description><content:encoded>&lt;p&gt;Jetson 这类开发板默认不会继承同一局域网下 Windows 主机的代理规则，装包、拉代码或者连外网服务都很麻烦。直接把主机的代理端口开放给局域网、再给 Jetson 配好指向，就能共用同一套代理。&lt;/p&gt;
 &lt;h3 id="_1"&gt;主机端代理设置&lt;/h3&gt;
 &lt;p&gt;先在 Windows 主机查一下当前的局域网 IP（注意 DHCP 环境下可能会变）：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;ipconfig
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;ipconfig
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;记录主机的 IPv4 地址和代理端口，比如我这边是：&lt;/p&gt;
@@ -4654,7 +4654,7 @@ http://localhost:8888/?token&lt;span class="o"&gt;=&lt;/span&gt;xxxxxx
 &lt;/ul&gt;
 &lt;h4 id="_2"&gt;确认代理允许局域网访问&lt;/h4&gt;
 &lt;p&gt;在 PowerShell 里查端口监听情况：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;netstat&lt;/span&gt; &lt;span class="n"&gt;-ano&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt; &lt;span class="n"&gt;findstr&lt;/span&gt; &lt;span class="s2"&gt;"10809"&lt;/span&gt;
+&lt;div data-lang="PowerShell" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;netstat&lt;/span&gt; &lt;span class="n"&gt;-ano&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt; &lt;span class="n"&gt;findstr&lt;/span&gt; &lt;span class="s2"&gt;"10809"&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;如果输出里是 &lt;code&gt;0.0.0.0:10809&lt;/code&gt; 或 &lt;code&gt;192.168.3.68:10809&lt;/code&gt;，说明已经对局域网开放；如果只有 &lt;code&gt;127.0.0.1:10809&lt;/code&gt;，说明只监听本机，需要改代理配置：&lt;/p&gt;
@@ -4665,14 +4665,14 @@ http://localhost:8888/?token&lt;span class="o"&gt;=&lt;/span&gt;xxxxxx
 &lt;p&gt;&lt;img alt="2025-07-08_20-29-09.png" src="https://www.futseyi.com/blog/lan-vpn-proxy-for-devices/assets/20250708202937664.png" loading="lazy" decoding="async"  width="852" height="541" /&gt;&lt;/p&gt;
 &lt;h4 id="jetson-ip"&gt;用防火墙只放行 Jetson 的 IP&lt;/h4&gt;
 &lt;p&gt;端口对局域网敞开后，可以在 Windows 防火墙里限制只放行 Jetson 的 IP（假设为 &lt;code&gt;192.168.3.170&lt;/code&gt;）访问 &lt;code&gt;10808&lt;/code&gt; 和 &lt;code&gt;10809&lt;/code&gt;。以管理员权限打开 PowerShell 执行：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c"&gt;# 允许 Jetson (192.168.3.170) 访问 HTTP 代理端口 10809&lt;/span&gt;
+&lt;div data-lang="PowerShell" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c"&gt;# 允许 Jetson (192.168.3.170) 访问 HTTP 代理端口 10809&lt;/span&gt;
 &lt;span class="nb"&gt;New-NetFirewallRule&lt;/span&gt; &lt;span class="n"&gt;-DisplayName&lt;/span&gt; &lt;span class="s2"&gt;"Allow_Jetson_HTTP"&lt;/span&gt; &lt;span class="n"&gt;-Direction&lt;/span&gt; &lt;span class="n"&gt;Inbound&lt;/span&gt; &lt;span class="n"&gt;-LocalPort&lt;/span&gt; &lt;span class="n"&gt;10809&lt;/span&gt; &lt;span class="n"&gt;-Protocol&lt;/span&gt; &lt;span class="n"&gt;TCP&lt;/span&gt; &lt;span class="n"&gt;-RemoteAddress&lt;/span&gt; &lt;span class="n"&gt;192&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;168&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;3&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;170&lt;/span&gt; &lt;span class="n"&gt;-Action&lt;/span&gt; &lt;span class="n"&gt;Allow&lt;/span&gt;
 &lt;span class="c"&gt;# 允许 Jetson 访问 SOCKS5 代理端口 10808&lt;/span&gt;
 &lt;span class="nb"&gt;New-NetFirewallRule&lt;/span&gt; &lt;span class="n"&gt;-DisplayName&lt;/span&gt; &lt;span class="s2"&gt;"Allow_Jetson_SOCKS5"&lt;/span&gt; &lt;span class="n"&gt;-Direction&lt;/span&gt; &lt;span class="n"&gt;Inbound&lt;/span&gt; &lt;span class="n"&gt;-LocalPort&lt;/span&gt; &lt;span class="n"&gt;10808&lt;/span&gt; &lt;span class="n"&gt;-Protocol&lt;/span&gt; &lt;span class="n"&gt;TCP&lt;/span&gt; &lt;span class="n"&gt;-RemoteAddress&lt;/span&gt; &lt;span class="n"&gt;192&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;168&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;3&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;170&lt;/span&gt; &lt;span class="n"&gt;-Action&lt;/span&gt; &lt;span class="n"&gt;Allow&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;检查规则有没有建好：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nb"&gt;Get-NetFirewallRule&lt;/span&gt; &lt;span class="n"&gt;-DisplayName&lt;/span&gt; &lt;span class="s2"&gt;"Allow_Jetson_*"&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt; &lt;span class="nb"&gt;Format-Table&lt;/span&gt; &lt;span class="n"&gt;DisplayName&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="n"&gt;Enabled&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="n"&gt;Action&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="n"&gt;Direction&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="n"&gt;RemoteAddress&lt;/span&gt;
+&lt;div data-lang="PowerShell" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nb"&gt;Get-NetFirewallRule&lt;/span&gt; &lt;span class="n"&gt;-DisplayName&lt;/span&gt; &lt;span class="s2"&gt;"Allow_Jetson_*"&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt; &lt;span class="nb"&gt;Format-Table&lt;/span&gt; &lt;span class="n"&gt;DisplayName&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="n"&gt;Enabled&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="n"&gt;Action&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="n"&gt;Direction&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="n"&gt;RemoteAddress&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;正常会输出：&lt;/p&gt;
@@ -4688,7 +4688,7 @@ Allow_Jetson_HTTP     True Allow  Inbound   192.168.3.170
 &lt;li&gt;&lt;strong&gt;图形界面&lt;/strong&gt;：进 Ubuntu 的“设置 → 网络 → 网络代理”，切到“手动”，把 HTTP/HTTPS 代理填成 &lt;code&gt;192.168.3.68:10809&lt;/code&gt;。这种方式只管浏览器等桌面程序，终端不会跟着走。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;全局环境变量&lt;/strong&gt;：想让 &lt;code&gt;apt&lt;/code&gt;、&lt;code&gt;curl&lt;/code&gt; 等终端命令统一走代理，用管理员权限编辑 &lt;code&gt;/etc/environment&lt;/code&gt;，加上：&lt;/li&gt;
 &lt;/ul&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nv"&gt;http_proxy&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;"http://192.168.3.68:10809"&lt;/span&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nv"&gt;http_proxy&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;"http://192.168.3.68:10809"&lt;/span&gt;
 &lt;span class="nv"&gt;https_proxy&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;"http://192.168.3.68:10809"&lt;/span&gt;
 &lt;span class="nv"&gt;no_proxy&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;"localhost,127.0.0.1"&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
@@ -4696,12 +4696,12 @@ Allow_Jetson_HTTP     True Allow  Inbound   192.168.3.170
 &lt;p&gt;光执行 &lt;code&gt;source /etc/environment&lt;/code&gt; 有时候不会同步到所有已打开的会话，改完直接重启一次 Jetson 最省事。&lt;/p&gt;
 &lt;h4 id="2-git"&gt;2. 终端临时代理与 Git 代理&lt;/h4&gt;
 &lt;p&gt;不想改全局，只在当前终端会话生效：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nb"&gt;export&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;http_proxy&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;http://192.168.3.68:10809
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nb"&gt;export&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;http_proxy&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;http://192.168.3.68:10809
 &lt;span class="nb"&gt;export&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;https_proxy&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;http://192.168.3.68:10809
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;单独给 Git 配代理和取消代理：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;git&lt;span class="w"&gt; &lt;/span&gt;config&lt;span class="w"&gt; &lt;/span&gt;--global&lt;span class="w"&gt; &lt;/span&gt;http.proxy&lt;span class="w"&gt; &lt;/span&gt;http://192.168.3.68:10809
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;git&lt;span class="w"&gt; &lt;/span&gt;config&lt;span class="w"&gt; &lt;/span&gt;--global&lt;span class="w"&gt; &lt;/span&gt;http.proxy&lt;span class="w"&gt; &lt;/span&gt;http://192.168.3.68:10809
 git&lt;span class="w"&gt; &lt;/span&gt;config&lt;span class="w"&gt; &lt;/span&gt;--global&lt;span class="w"&gt; &lt;/span&gt;https.proxy&lt;span class="w"&gt; &lt;/span&gt;http://192.168.3.68:10809
 
 &lt;span class="c1"&gt;# 取消代理&lt;/span&gt;
@@ -4711,11 +4711,11 @@ git&lt;span class="w"&gt; &lt;/span&gt;config&lt;span class="w"&gt; &lt;/span&gt
 
 &lt;h3 id="_3"&gt;验证是否生效&lt;/h3&gt;
 &lt;p&gt;在 Jetson 终端显式指定代理测一下连通性，返回 &lt;code&gt;HTTP/2 200&lt;/code&gt; 就说明主机端口通了：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;curl&lt;span class="w"&gt; &lt;/span&gt;-x&lt;span class="w"&gt; &lt;/span&gt;http://192.168.3.68:10809&lt;span class="w"&gt; &lt;/span&gt;-I&lt;span class="w"&gt; &lt;/span&gt;https://www.google.com
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;curl&lt;span class="w"&gt; &lt;/span&gt;-x&lt;span class="w"&gt; &lt;/span&gt;http://192.168.3.68:10809&lt;span class="w"&gt; &lt;/span&gt;-I&lt;span class="w"&gt; &lt;/span&gt;https://www.google.com
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;再不加 &lt;code&gt;-x&lt;/code&gt; 直接测全局环境变量有没有生效：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;curl&lt;span class="w"&gt; &lt;/span&gt;-v&lt;span class="w"&gt; &lt;/span&gt;http://www.google.com
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;curl&lt;span class="w"&gt; &lt;/span&gt;-v&lt;span class="w"&gt; &lt;/span&gt;http://www.google.com
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;输出里能看到 &lt;code&gt;Connecting to 192.168.3.68:10809...&lt;/code&gt; 就说明终端已经自动走上主机代理了。&lt;/p&gt;</content:encoded></item><item><title>Jetson Orin Nano 系统烧录指南</title><link>https://www.futseyi.com/blog/jetson-orin-nano-flashing/</link><guid isPermaLink="true">https://www.futseyi.com/blog/jetson-orin-nano-flashing/</guid><pubDate>Wed, 09 Jul 2025 00:00:00 +0000</pubDate><description>Jetson 系列产品烧录系统的方法一般有两种，</description><content:encoded>&lt;h2 id="_1"&gt;前言&lt;/h2&gt;
@@ -4731,7 +4731,7 @@ git&lt;span class="w"&gt; &lt;/span&gt;config&lt;span class="w"&gt; &lt;/span&gt
 &lt;/blockquote&gt;
 &lt;h2 id="_2"&gt;环境搭建过程&lt;/h2&gt;
 &lt;h3 id="ubuntu"&gt;在安装有 Ubuntu 系统的电脑主机上安装应用库&lt;/h3&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;apt-get&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;qemu-user-static&lt;span class="w"&gt; &lt;/span&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;apt-get&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;qemu-user-static&lt;span class="w"&gt; &lt;/span&gt;
 sudo&lt;span class="w"&gt; &lt;/span&gt;apt-get&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;python&lt;span class="w"&gt; &lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
@@ -4770,7 +4770,7 @@ sudo&lt;span class="w"&gt; &lt;/span&gt;apt-get&lt;span class="w"&gt; &lt;/span&
 1. 解压包&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="m"&gt;1&lt;/span&gt;.&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;cd&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;jeston
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="m"&gt;1&lt;/span&gt;.&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;cd&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;jeston
 &lt;span class="m"&gt;2&lt;/span&gt;.&lt;span class="w"&gt; &lt;/span&gt;tar&lt;span class="w"&gt; &lt;/span&gt;xf&lt;span class="w"&gt; &lt;/span&gt;Jetson_Linux_R35.3.1_aarch64.tbz2
 &lt;span class="m"&gt;3&lt;/span&gt;.&lt;span class="w"&gt; &lt;/span&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;tar&lt;span class="w"&gt; &lt;/span&gt;xpf&lt;span class="w"&gt; &lt;/span&gt;Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64.tbz2&lt;span class="w"&gt; &lt;/span&gt;-C&lt;span class="w"&gt; &lt;/span&gt;Linux_for_Tegra/rootfs/&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c1"&gt;#解压到Linux_for_Tegra/rootfs/中&lt;/span&gt;
 &lt;span class="m"&gt;4&lt;/span&gt;.&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;cd&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;Linux_for_Tegra/
@@ -4781,13 +4781,13 @@ sudo&lt;span class="w"&gt; &lt;/span&gt;apt-get&lt;span class="w"&gt; &lt;/span&
 &lt;ol start="2"&gt;
 &lt;li&gt;开始烧录&lt;/li&gt;
 &lt;/ol&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;cd&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;Linux_for_Tegra
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;cd&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;Linux_for_Tegra
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;查看&lt;strong&gt;Quick Start&lt;/strong&gt;的第六点,选择烧入的方式 (NVMe,USB,SD)&lt;/p&gt;
 &lt;p&gt;&lt;img alt="2025-07-10_10-36-13.png" src="https://www.futseyi.com/blog/jetson-orin-nano-flashing/assets/20250710103616045.png" loading="lazy" decoding="async"  width="1920" height="911" /&gt;&lt;/p&gt;
 &lt;p&gt;这里 Jetson orin Nano 是板载了固态 NVMe,故使用第一条命令&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;./tools/kernel_flash/l4t_initrd_flash.sh&lt;span class="w"&gt; &lt;/span&gt;--external-device&lt;span class="w"&gt; &lt;/span&gt;nvme0n1p1&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="se"&gt;\ &lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;-c&lt;span class="w"&gt; &lt;/span&gt;tools/kernel_flash/flash_l4t_external.xml&lt;span class="w"&gt; &lt;/span&gt;-p&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"-c bootloader/t186ref/cfg/flash_t234_qspi.xml"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="se"&gt;\ &lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;--showlogs&lt;span class="w"&gt; &lt;/span&gt;--network&lt;span class="w"&gt; &lt;/span&gt;usb0&lt;span class="w"&gt; &lt;/span&gt;jetson-orin-nano-devkit&lt;span class="w"&gt; &lt;/span&gt;internal
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;./tools/kernel_flash/l4t_initrd_flash.sh&lt;span class="w"&gt; &lt;/span&gt;--external-device&lt;span class="w"&gt; &lt;/span&gt;nvme0n1p1&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="se"&gt;\ &lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;-c&lt;span class="w"&gt; &lt;/span&gt;tools/kernel_flash/flash_l4t_external.xml&lt;span class="w"&gt; &lt;/span&gt;-p&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"-c bootloader/t186ref/cfg/flash_t234_qspi.xml"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="se"&gt;\ &lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;--showlogs&lt;span class="w"&gt; &lt;/span&gt;--network&lt;span class="w"&gt; &lt;/span&gt;usb0&lt;span class="w"&gt; &lt;/span&gt;jetson-orin-nano-devkit&lt;span class="w"&gt; &lt;/span&gt;internal
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;blockquote&gt;
@@ -4840,7 +4840,7 @@ src/postprocess.cc 的 LABEL_NALE_TXT_PATH（类别信息文本的地
 &lt;ul&gt;
 &lt;li&gt;检查系统架构：&lt;/li&gt;
 &lt;/ul&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;uname&lt;span class="w"&gt; &lt;/span&gt;-m
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;uname&lt;span class="w"&gt; &lt;/span&gt;-m
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;ul&gt;
@@ -4849,19 +4849,19 @@ src/postprocess.cc 的 LABEL_NALE_TXT_PATH（类别信息文本的地
 &lt;li&gt;这里 Jetson 为 &lt;code&gt;aarch64&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;查看源&lt;/li&gt;
 &lt;/ul&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;ls&lt;span class="w"&gt; &lt;/span&gt;-la&lt;span class="w"&gt; &lt;/span&gt;/etc/apt/sources.list.d/
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;ls&lt;span class="w"&gt; &lt;/span&gt;-la&lt;span class="w"&gt; &lt;/span&gt;/etc/apt/sources.list.d/
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h3 id="_3"&gt;两种换源方式&lt;/h3&gt;
 &lt;h4 id="1-ros"&gt;方式 1.鱼香 ROS 一键换源&lt;/h4&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;wget&lt;span class="w"&gt; &lt;/span&gt;http://fishros.com/install&lt;span class="w"&gt; &lt;/span&gt;-O&lt;span class="w"&gt; &lt;/span&gt;fishros&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;.&lt;span class="w"&gt; &lt;/span&gt;fishros
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;wget&lt;span class="w"&gt; &lt;/span&gt;http://fishros.com/install&lt;span class="w"&gt; &lt;/span&gt;-O&lt;span class="w"&gt; &lt;/span&gt;fishros&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;.&lt;span class="w"&gt; &lt;/span&gt;fishros
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;blockquote&gt;
 &lt;p&gt;不要清除第三方源: 这样会把 nvidia 源配置文件给删除&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h4 id="2"&gt;方式 2.输入以下代码换源&lt;/h4&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 备份原有源 &lt;/span&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 备份原有源 &lt;/span&gt;
 sudo&lt;span class="w"&gt; &lt;/span&gt;cp&lt;span class="w"&gt; &lt;/span&gt;/etc/apt/sources.list&lt;span class="w"&gt; &lt;/span&gt;/etc/apt/sources.list.bak&lt;span class="w"&gt; &lt;/span&gt;
 &lt;span class="c1"&gt;# 使用 sed 替换为清华镜像源（适用于 ARM） &lt;/span&gt;
 sudo&lt;span class="w"&gt; &lt;/span&gt;sed&lt;span class="w"&gt; &lt;/span&gt;-i&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'s|ports.ubuntu.com/ubuntu-ports|mirrors.tuna.tsinghua.edu.cn/ubuntu-ports|g'&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;/etc/apt/sources.list&lt;span class="w"&gt; &lt;/span&gt;
@@ -4872,31 +4872,31 @@ sudo&lt;span class="w"&gt; &lt;/span&gt;apt&lt;span class="w"&gt; &lt;/span&gt;u
 &lt;ul&gt;
 &lt;li&gt;如果换源后出现问题，恢复备份：&lt;/li&gt;
 &lt;/ul&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;cp&lt;span class="w"&gt; &lt;/span&gt;/etc/apt/sources.list.bak&lt;span class="w"&gt; &lt;/span&gt;/etc/apt/sources.list&lt;span class="w"&gt; &lt;/span&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;cp&lt;span class="w"&gt; &lt;/span&gt;/etc/apt/sources.list.bak&lt;span class="w"&gt; &lt;/span&gt;/etc/apt/sources.list&lt;span class="w"&gt; &lt;/span&gt;
 sudo&lt;span class="w"&gt; &lt;/span&gt;apt&lt;span class="w"&gt; &lt;/span&gt;update
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h2 id="jupyter-lab"&gt;Jupyter Lab 的安装与使用&lt;/h2&gt;
 &lt;p&gt;步骤 1: 更新 pip3 并安装 jupyter lab&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;-H&lt;span class="w"&gt; &lt;/span&gt;pip3&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;--upgrade&lt;span class="w"&gt; &lt;/span&gt;pip
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;-H&lt;span class="w"&gt; &lt;/span&gt;pip3&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;--upgrade&lt;span class="w"&gt; &lt;/span&gt;pip
 pip3&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;jupyter&lt;span class="w"&gt; &lt;/span&gt;jupyterlab
 sudo&lt;span class="w"&gt; &lt;/span&gt;reboot
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;步骤 2: 生成 jupyter lab 配置文件&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;jupyter&lt;span class="w"&gt; &lt;/span&gt;lab&lt;span class="w"&gt; &lt;/span&gt;--generate-config
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;jupyter&lt;span class="w"&gt; &lt;/span&gt;lab&lt;span class="w"&gt; &lt;/span&gt;--generate-config
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;会生成.jupyter文件,其文件夹下有jupyter_lab_config.py配置文件
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 查看jupyterlab位置&lt;/span&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 查看jupyterlab位置&lt;/span&gt;
 which&lt;span class="w"&gt; &lt;/span&gt;jupyter-lab
 &lt;span class="c1"&gt;# 输出&lt;/span&gt;
 /home/user/.local/bin/jupyter-lab
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;nano&lt;span class="w"&gt; &lt;/span&gt;/etc/systemd/system/jupyter.service
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;nano&lt;span class="w"&gt; &lt;/span&gt;/etc/systemd/system/jupyter.service
 &lt;span class="c1"&gt;#添加以下&lt;/span&gt;
 &lt;span class="o"&gt;[&lt;/span&gt;Unit&lt;span class="o"&gt;]&lt;/span&gt;
 &lt;span class="nv"&gt;Description&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;Jupyter&lt;span class="w"&gt; &lt;/span&gt;lab
@@ -4924,22 +4924,22 @@ sudo&lt;span class="w"&gt; &lt;/span&gt;systemctl&lt;span class="w"&gt; &lt;/spa
 &lt;h2 id="_4"&gt;部署深度学习&lt;/h2&gt;
 &lt;h3 id="jetson-inference"&gt;构建 Jetson-inference 环境&lt;/h3&gt;
 &lt;p&gt;步骤 1.下载必要的依赖库&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;apt-get&lt;span class="w"&gt; &lt;/span&gt;update
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;apt-get&lt;span class="w"&gt; &lt;/span&gt;update
 sudo&lt;span class="w"&gt; &lt;/span&gt;apt-get&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;git&lt;span class="w"&gt; &lt;/span&gt;cmake
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;步骤 2.下载项目包&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;git&lt;span class="w"&gt; &lt;/span&gt;clone&lt;span class="w"&gt; &lt;/span&gt;https://github.com/dusty-nv/jetson-inference.git
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;git&lt;span class="w"&gt; &lt;/span&gt;clone&lt;span class="w"&gt; &lt;/span&gt;https://github.com/dusty-nv/jetson-inference.git
 &lt;span class="nb"&gt;cd&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;jetson-inference/
 git&lt;span class="w"&gt; &lt;/span&gt;submodule&lt;span class="w"&gt; &lt;/span&gt;update&lt;span class="w"&gt; &lt;/span&gt;--init
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;步骤 3.下载 Python 项目包&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;apt-get&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;libpython3-dev&lt;span class="w"&gt; &lt;/span&gt;python3-numpy
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;apt-get&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;libpython3-dev&lt;span class="w"&gt; &lt;/span&gt;python3-numpy
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;步骤 4.使用 CMake 进行配置&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nb"&gt;cd&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;jetson-inference
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nb"&gt;cd&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;jetson-inference
 mkdir&lt;span class="w"&gt; &lt;/span&gt;build
 &lt;span class="nb"&gt;cd&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;build
 cmake&lt;span class="w"&gt; &lt;/span&gt;../
@@ -4947,26 +4947,26 @@ cmake&lt;span class="w"&gt; &lt;/span&gt;../
 
 &lt;p&gt;中途跳出安装 pytorch,选择跳过,后面安装 (可选)&lt;/p&gt;
 &lt;p&gt;步骤 5.编译项目&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nb"&gt;cd&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;jetson-inference/build
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nb"&gt;cd&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;jetson-inference/build
 make
 sudo&lt;span class="w"&gt; &lt;/span&gt;make&lt;span class="w"&gt; &lt;/span&gt;install
 sudo&lt;span class="w"&gt; &lt;/span&gt;ldconfig
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h3 id="pytorch"&gt;安装 Pytorch 人工智能框架 (迁移学习重新训练网络)(可选)&lt;/h3&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nb"&gt;cd&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;jetson-inference/build
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nb"&gt;cd&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;jetson-inference/build
 ./install-pytorch.sh
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h2 id="hello-ai-word"&gt;Hello AI Word 图像分类推理&lt;/h2&gt;
 &lt;p&gt;开启一个终端输入&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;#针对CSI摄像头&lt;/span&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;#针对CSI摄像头&lt;/span&gt;
 imagenet
 &lt;span class="c1"&gt;#or&lt;/span&gt;
 imagenet.py
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;#针对USB摄像头&lt;/span&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;#针对USB摄像头&lt;/span&gt;
 imagenet&lt;span class="w"&gt; &lt;/span&gt;/dev/video0
 &lt;span class="c1"&gt;#or&lt;/span&gt;
 imagenet.py&lt;span class="w"&gt; &lt;/span&gt;/dev/video0
@@ -5875,7 +5875,7 @@ imagenet.py&lt;span class="w"&gt; &lt;/span&gt;/dev/video0
 &lt;/ol&gt;
 &lt;p&gt;MCP 做的事情其实不玄乎：把“模型怎么发现工具、怎么读数据、怎么收结果”定成一套通用协议，少写重复的胶水代码，也方便给不同 AI 应用挂载同一批外部能力。&lt;/p&gt;</content:encoded></item><item><title>Qwen2.5-VL 的 vLLM 部署与图像分析</title><link>https://www.futseyi.com/blog/qwen25-vl-vllm-deployment/</link><guid isPermaLink="true">https://www.futseyi.com/blog/qwen25-vl-vllm-deployment/</guid><pubDate>Sun, 15 Jun 2025 00:00:00 +0000</pubDate><description>1.首先安装所需依赖</description><content:encoded>&lt;h2 id="_1"&gt;环境搭建工作&lt;/h2&gt;
 &lt;h3 id="conda"&gt;使用 Conda 创建环境&lt;/h3&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;conda&lt;span class="w"&gt; &lt;/span&gt;create&lt;span class="w"&gt; &lt;/span&gt;-n&lt;span class="w"&gt; &lt;/span&gt;qwen&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;python&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;3&lt;/span&gt;.11&lt;span class="w"&gt; &lt;/span&gt;-y
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;conda&lt;span class="w"&gt; &lt;/span&gt;create&lt;span class="w"&gt; &lt;/span&gt;-n&lt;span class="w"&gt; &lt;/span&gt;qwen&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;python&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;3&lt;/span&gt;.11&lt;span class="w"&gt; &lt;/span&gt;-y
 
 conda&lt;span class="w"&gt; &lt;/span&gt;activate&lt;span class="w"&gt; &lt;/span&gt;qwen
 
@@ -5886,7 +5886,7 @@ sudo&lt;span class="w"&gt; &lt;/span&gt;apt&lt;span class="w"&gt; &lt;/span&gt;u
 &lt;blockquote&gt;
 &lt;p&gt;&lt;strong&gt;1.首先安装所需依赖&lt;/strong&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;pip&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"vllm&amp;gt;0.7.2"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"transformers&amp;gt;=4.49.0"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;accelerate&lt;span class="w"&gt; &lt;/span&gt;qwen-vl-utils&lt;span class="w"&gt; &lt;/span&gt;modelscope
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;pip&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"vllm&amp;gt;0.7.2"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"transformers&amp;gt;=4.49.0"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;accelerate&lt;span class="w"&gt; &lt;/span&gt;qwen-vl-utils&lt;span class="w"&gt; &lt;/span&gt;modelscope
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;blockquote&gt;
@@ -5897,14 +5897,14 @@ sudo&lt;span class="w"&gt; &lt;/span&gt;apt&lt;span class="w"&gt; &lt;/span&gt;u
 &lt;strong&gt;modelscope&lt;/strong&gt; 用于下载或管理预训练模型。&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;因为网络问题,可以走国内代理&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;pip&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;-i&lt;span class="w"&gt; &lt;/span&gt;https://pypi.tuna.tsinghua.edu.cn/simple&lt;span class="w"&gt;   &lt;/span&gt;&lt;span class="s2"&gt;"vllm&amp;gt;0.7.2"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"transformers&amp;gt;=4.49.0"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;accelerate&lt;span class="w"&gt; &lt;/span&gt;qwen-vl-utils&lt;span class="w"&gt; &lt;/span&gt;modelscope
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;pip&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;-i&lt;span class="w"&gt; &lt;/span&gt;https://pypi.tuna.tsinghua.edu.cn/simple&lt;span class="w"&gt;   &lt;/span&gt;&lt;span class="s2"&gt;"vllm&amp;gt;0.7.2"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"transformers&amp;gt;=4.49.0"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;accelerate&lt;span class="w"&gt; &lt;/span&gt;qwen-vl-utils&lt;span class="w"&gt; &lt;/span&gt;modelscope
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;blockquote&gt;
 &lt;p&gt;&lt;strong&gt;2.这里我是用的是 Qwen2.5-VL-7B-Instruct-AWQ(量化过的模型)&lt;/strong&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;我的电脑配置是 (4090,24g 显存,实测此模型基本占满显存)&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;modelscope&lt;span class="w"&gt; &lt;/span&gt;download&lt;span class="w"&gt; &lt;/span&gt;--model&lt;span class="w"&gt; &lt;/span&gt;Qwen/Qwen2.5-VL-7B-Instruct-AWQ&lt;span class="w"&gt; &lt;/span&gt;--local_dir&lt;span class="w"&gt; &lt;/span&gt;/home/user/qwen
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;modelscope&lt;span class="w"&gt; &lt;/span&gt;download&lt;span class="w"&gt; &lt;/span&gt;--model&lt;span class="w"&gt; &lt;/span&gt;Qwen/Qwen2.5-VL-7B-Instruct-AWQ&lt;span class="w"&gt; &lt;/span&gt;--local_dir&lt;span class="w"&gt; &lt;/span&gt;/home/user/qwen
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;注意 local_dir 后面换成自己的目录 (/home/user/qwen)&lt;/p&gt;
@@ -5912,7 +5912,7 @@ sudo&lt;span class="w"&gt; &lt;/span&gt;apt&lt;span class="w"&gt; &lt;/span&gt;u
 &lt;p&gt;&lt;strong&gt;3.使用 vllm 框架启动模型服务&lt;/strong&gt;
 可以通过 nividia-smi,查看是不是成功开启服务&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;vllm&lt;span class="w"&gt; &lt;/span&gt;serve&lt;span class="w"&gt; &lt;/span&gt;/home/user/qwen&lt;span class="w"&gt; &lt;/span&gt;--port&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;8001&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;--host&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;0&lt;/span&gt;.0.0.0&lt;span class="w"&gt; &lt;/span&gt;--dtype&lt;span class="w"&gt; &lt;/span&gt;bfloat16&lt;span class="w"&gt; &lt;/span&gt;--limit-mm-per-prompt&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;image&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;5&lt;/span&gt;,video&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;5&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;--max-model-len&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;8001&lt;/span&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;vllm&lt;span class="w"&gt; &lt;/span&gt;serve&lt;span class="w"&gt; &lt;/span&gt;/home/user/qwen&lt;span class="w"&gt; &lt;/span&gt;--port&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;8001&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;--host&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;0&lt;/span&gt;.0.0.0&lt;span class="w"&gt; &lt;/span&gt;--dtype&lt;span class="w"&gt; &lt;/span&gt;bfloat16&lt;span class="w"&gt; &lt;/span&gt;--limit-mm-per-prompt&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;image&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;5&lt;/span&gt;,video&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;5&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;--max-model-len&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;8001&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;注意端口不要与你现有的冲突&lt;/p&gt;
@@ -5921,7 +5921,7 @@ sudo&lt;span class="w"&gt; &lt;/span&gt;apt&lt;span class="w"&gt; &lt;/span&gt;u
 &lt;blockquote&gt;
 &lt;p&gt;&lt;strong&gt;1.可以使用本地 usb 摄像头配合 opencv 手动截图单独存放在 captures 文件夹下,供后续大模型调用分析&lt;/strong&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="ch"&gt;#!/usr/bin/env python3&lt;/span&gt;
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="ch"&gt;#!/usr/bin/env python3&lt;/span&gt;
 &lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;cv2&lt;/span&gt;
 &lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;os&lt;/span&gt;
 &lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;time&lt;/span&gt;
@@ -5980,7 +5980,7 @@ sudo&lt;span class="w"&gt; &lt;/span&gt;apt&lt;span class="w"&gt; &lt;/span&gt;u
 &lt;blockquote&gt;
 &lt;p&gt;&lt;strong&gt;2.让大模型逐一读取 captures 内所有图像&lt;/strong&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;openai&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;OpenAI&lt;/span&gt;
+&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;openai&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;OpenAI&lt;/span&gt;
 &lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;base64&lt;/span&gt;
 &lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;os&lt;/span&gt;
 &lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;shutil&lt;/span&gt;
@@ -6140,14 +6140,14 @@ sudo&lt;span class="w"&gt; &lt;/span&gt;apt&lt;span class="w"&gt; &lt;/span&gt;u
 &lt;ol&gt;
 &lt;li&gt;建一个安装目录并解压：&lt;/li&gt;
 &lt;/ol&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;mkdir&lt;span class="w"&gt; &lt;/span&gt;-p&lt;span class="w"&gt; &lt;/span&gt;/home/user/fxy-ollama
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;mkdir&lt;span class="w"&gt; &lt;/span&gt;-p&lt;span class="w"&gt; &lt;/span&gt;/home/user/fxy-ollama
 tar&lt;span class="w"&gt; &lt;/span&gt;-xzvf&lt;span class="w"&gt; &lt;/span&gt;ollama-linux-amd64.tgz&lt;span class="w"&gt; &lt;/span&gt;-C&lt;span class="w"&gt; &lt;/span&gt;/home/user/fxy-ollama
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;ol start="2"&gt;
 &lt;li&gt;写一份 systemd 服务配置（把 &lt;code&gt;User&lt;/code&gt; 和路径替换成你自己的用户名与目录）：&lt;/li&gt;
 &lt;/ol&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;tee&lt;span class="w"&gt; &lt;/span&gt;/etc/systemd/system/ollama.service&lt;span class="w"&gt; &lt;/span&gt;&amp;gt;&lt;span class="w"&gt; &lt;/span&gt;/dev/null&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;&amp;lt;&amp;lt;EOF&lt;/span&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;tee&lt;span class="w"&gt; &lt;/span&gt;/etc/systemd/system/ollama.service&lt;span class="w"&gt; &lt;/span&gt;&amp;gt;&lt;span class="w"&gt; &lt;/span&gt;/dev/null&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;&amp;lt;&amp;lt;EOF&lt;/span&gt;
 &lt;span class="s"&gt;[Unit]&lt;/span&gt;
 &lt;span class="s"&gt;Description=Ollama Server&lt;/span&gt;
 &lt;span class="s"&gt;After=network.target&lt;/span&gt;
@@ -6171,13 +6171,13 @@ tar&lt;span class="w"&gt; &lt;/span&gt;-xzvf&lt;span class="w"&gt; &lt;/span&gt;
 &lt;ol start="3"&gt;
 &lt;li&gt;启动并设置开机自启：&lt;/li&gt;
 &lt;/ol&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;systemctl&lt;span class="w"&gt; &lt;/span&gt;daemon-reload
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;systemctl&lt;span class="w"&gt; &lt;/span&gt;daemon-reload
 sudo&lt;span class="w"&gt; &lt;/span&gt;systemctl&lt;span class="w"&gt; &lt;/span&gt;start&lt;span class="w"&gt; &lt;/span&gt;ollama
 sudo&lt;span class="w"&gt; &lt;/span&gt;systemctl&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;enable&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;ollama
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;平时常用的几个管理命令：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;systemctl&lt;span class="w"&gt; &lt;/span&gt;status&lt;span class="w"&gt; &lt;/span&gt;ollama&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="c1"&gt;# 查看运行状态&lt;/span&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;systemctl&lt;span class="w"&gt; &lt;/span&gt;status&lt;span class="w"&gt; &lt;/span&gt;ollama&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="c1"&gt;# 查看运行状态&lt;/span&gt;
 sudo&lt;span class="w"&gt; &lt;/span&gt;journalctl&lt;span class="w"&gt; &lt;/span&gt;-u&lt;span class="w"&gt; &lt;/span&gt;ollama&lt;span class="w"&gt; &lt;/span&gt;-f&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="c1"&gt;# 实时看日志&lt;/span&gt;
 sudo&lt;span class="w"&gt; &lt;/span&gt;systemctl&lt;span class="w"&gt; &lt;/span&gt;stop&lt;span class="w"&gt; &lt;/span&gt;ollama&lt;span class="w"&gt;      &lt;/span&gt;&lt;span class="c1"&gt;# 停止服务&lt;/span&gt;
 sudo&lt;span class="w"&gt; &lt;/span&gt;systemctl&lt;span class="w"&gt; &lt;/span&gt;restart&lt;span class="w"&gt; &lt;/span&gt;ollama&lt;span class="w"&gt;   &lt;/span&gt;&lt;span class="c1"&gt;# 重启服务&lt;/span&gt;
@@ -6187,57 +6187,57 @@ sudo&lt;span class="w"&gt; &lt;/span&gt;systemctl&lt;span class="w"&gt; &lt;/spa
 &lt;ol&gt;
 &lt;li&gt;如果是通过官方安装或已有 &lt;code&gt;ollama.service&lt;/code&gt;，用 &lt;code&gt;systemctl&lt;/code&gt; 补上远程监听和跨域环境变量：&lt;/li&gt;
 &lt;/ol&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;systemctl&lt;span class="w"&gt; &lt;/span&gt;edit&lt;span class="w"&gt; &lt;/span&gt;ollama.service
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;systemctl&lt;span class="w"&gt; &lt;/span&gt;edit&lt;span class="w"&gt; &lt;/span&gt;ollama.service
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;在 &lt;code&gt;[Service]&lt;/code&gt; 下加上这两行保存退出：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="k"&gt;[Service]&lt;/span&gt;
+&lt;div data-lang="INI" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="k"&gt;[Service]&lt;/span&gt;
 &lt;span class="na"&gt;Environment&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"OLLAMA_HOST=0.0.0.0"&lt;/span&gt;
 &lt;span class="na"&gt;Environment&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"OLLAMA_ORIGINS=*"&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;重新加载并重启服务：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;systemctl&lt;span class="w"&gt; &lt;/span&gt;daemon-reload
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;systemctl&lt;span class="w"&gt; &lt;/span&gt;daemon-reload
 sudo&lt;span class="w"&gt; &lt;/span&gt;systemctl&lt;span class="w"&gt; &lt;/span&gt;restart&lt;span class="w"&gt; &lt;/span&gt;ollama
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;ol start="2"&gt;
 &lt;li&gt;在防火墙放行 Ollama 默认的 &lt;code&gt;11434&lt;/code&gt; 端口：&lt;/li&gt;
 &lt;/ol&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;ufw&lt;span class="w"&gt; &lt;/span&gt;allow&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;11434&lt;/span&gt;/tcp
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;ufw&lt;span class="w"&gt; &lt;/span&gt;allow&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;11434&lt;/span&gt;/tcp
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;ol start="3"&gt;
 &lt;li&gt;验证并填入 Chatbox：&lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;在服务器上跑 &lt;code&gt;ip a&lt;/code&gt; 拿到内网 IP（例如 &lt;code&gt;192.168.XX.XX&lt;/code&gt;），然后在 Windows 终端测试接口是否通：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;curl&lt;span class="w"&gt; &lt;/span&gt;http://192.168.XX.XX:11434/api/tags
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;curl&lt;span class="w"&gt; &lt;/span&gt;http://192.168.XX.XX:11434/api/tags
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;能返回 Ollama 的模型列表就说明通了。最后打开 Chatbox，模型提供方选 &lt;strong&gt;Ollama API&lt;/strong&gt;，API 域名填 &lt;code&gt;http://192.168.XX.XX:11434&lt;/code&gt; 即可。&lt;/p&gt;</content:encoded></item><item><title>使用 Biome 进行代码检查</title><link>https://www.futseyi.com/blog/biome-code-review/</link><guid isPermaLink="true">https://www.futseyi.com/blog/biome-code-review/</guid><pubDate>Sat, 07 Jun 2025 00:00:00 +0000</pubDate><description>折腾 Astro 博客项目时跑了一遍 Biome，结果扫出一堆 .astro 和 .svelte 文件的缩进和换行不一致。顺手把平时处理格式检查、自动修复和常用配置记在这里，方便后面直接翻。</description><content:encoded>&lt;p&gt;折腾 Astro 博客项目时跑了一遍 Biome，结果扫出一堆 &lt;code&gt;.astro&lt;/code&gt; 和 &lt;code&gt;.svelte&lt;/code&gt; 文件的缩进和换行不一致。顺手把平时处理格式检查、自动修复和常用配置记在这里，方便后面直接翻。&lt;/p&gt;
 &lt;h3 id="_1"&gt;自动修复格式&lt;/h3&gt;
 &lt;p&gt;先把能自动修的格式问题直接改掉：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;biome&lt;span class="w"&gt; &lt;/span&gt;format&lt;span class="w"&gt; &lt;/span&gt;./src&lt;span class="w"&gt; &lt;/span&gt;--write
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;biome&lt;span class="w"&gt; &lt;/span&gt;format&lt;span class="w"&gt; &lt;/span&gt;./src&lt;span class="w"&gt; &lt;/span&gt;--write
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;如果本地不想全局装 Biome，直接用 &lt;code&gt;npx&lt;/code&gt; 跑也行：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;npx&lt;span class="w"&gt; &lt;/span&gt;@biomejs/biome&lt;span class="w"&gt; &lt;/span&gt;format&lt;span class="w"&gt; &lt;/span&gt;--write&lt;span class="w"&gt; &lt;/span&gt;./src
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;npx&lt;span class="w"&gt; &lt;/span&gt;@biomejs/biome&lt;span class="w"&gt; &lt;/span&gt;format&lt;span class="w"&gt; &lt;/span&gt;--write&lt;span class="w"&gt; &lt;/span&gt;./src
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h3 id="_2"&gt;查看具体差异&lt;/h3&gt;
 &lt;p&gt;跑完自动格式化之后如果还有警告或报错，用 &lt;code&gt;check&lt;/code&gt; 看具体哪一行不符合规则：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;biome&lt;span class="w"&gt; &lt;/span&gt;check&lt;span class="w"&gt; &lt;/span&gt;./src
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;biome&lt;span class="w"&gt; &lt;/span&gt;check&lt;span class="w"&gt; &lt;/span&gt;./src
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;输出会直接标出差异，&lt;code&gt;-&lt;/code&gt; 是当前写法，&lt;code&gt;+&lt;/code&gt; 是 Biome 期望的格式：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;×&lt;span class="w"&gt; &lt;/span&gt;Formatter&lt;span class="w"&gt; &lt;/span&gt;would&lt;span class="w"&gt; &lt;/span&gt;have&lt;span class="w"&gt; &lt;/span&gt;printed&lt;span class="w"&gt; &lt;/span&gt;the&lt;span class="w"&gt; &lt;/span&gt;following&lt;span class="w"&gt; &lt;/span&gt;content:
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;×&lt;span class="w"&gt; &lt;/span&gt;Formatter&lt;span class="w"&gt; &lt;/span&gt;would&lt;span class="w"&gt; &lt;/span&gt;have&lt;span class="w"&gt; &lt;/span&gt;printed&lt;span class="w"&gt; &lt;/span&gt;the&lt;span class="w"&gt; &lt;/span&gt;following&lt;span class="w"&gt; &lt;/span&gt;content:
 &lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;│&lt;span class="w"&gt; &lt;/span&gt;-&lt;span class="w"&gt; &lt;/span&gt;import·&lt;span class="o"&gt;{&lt;/span&gt;·Icon·&lt;span class="o"&gt;}&lt;/span&gt;·from·&lt;span class="s2"&gt;"astro-icon/components"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
 &lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="m"&gt;2&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;│&lt;span class="w"&gt; &lt;/span&gt;+&lt;span class="w"&gt; &lt;/span&gt;import·&lt;span class="o"&gt;{&lt;/span&gt;·Icon·&lt;span class="o"&gt;}&lt;/span&gt;·from·&lt;span class="s2"&gt;"astro-icon/components"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h3 id="biomejson"&gt;调整 &lt;code&gt;biome.json&lt;/code&gt; 规则与忽略文件&lt;/h3&gt;
 &lt;p&gt;默认规则不顺手的话，在项目根目录的 &lt;code&gt;biome.json&lt;/code&gt; 里按需改缩进、行宽或关闭个别检查项：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;{&lt;/span&gt;
+&lt;div data-lang="JSON" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;{&lt;/span&gt;
 &lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"formatter"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;
 &lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="nt"&gt;"indentStyle"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"space"&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="c1"&gt;// 或 "tab"&lt;/span&gt;
 &lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="nt"&gt;"indentWidth"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;2&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt;       &lt;/span&gt;&lt;span class="c1"&gt;// 缩进宽度&lt;/span&gt;
@@ -6255,7 +6255,7 @@ sudo&lt;span class="w"&gt; &lt;/span&gt;systemctl&lt;span class="w"&gt; &lt;/spa
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;不想让 Biome 动的文件直接放进 &lt;code&gt;files.ignore&lt;/code&gt;：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;{&lt;/span&gt;
+&lt;div data-lang="JSON" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;{&lt;/span&gt;
 &lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nt"&gt;"files"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;
 &lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="nt"&gt;"ignore"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;
 &lt;span class="w"&gt;      &lt;/span&gt;&lt;span class="s2"&gt;"src/components/LightDarkSwitch.svelte"&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;

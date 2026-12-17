@@ -38,8 +38,8 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=0bd60fbf8486"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
-<script src="/assets/js/site.js?v=0f7b0b1106ad" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=4e5a71d12eab"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<script src="/assets/js/site.js?v=d1b4eb08485e" defer></script>
 <script src="/assets/js/atmosphere.js?v=777612ecd7bf" defer></script>
 </head>
 <body class="blog-page article-page">
@@ -89,7 +89,7 @@
 <h3 id="_2">把配置从组件里抽出来</h3>
 <p>最早的写法是把 <code>SERVER_URL</code>、语言、表情包、<code>placeholder</code> 全硬编码在 <code>Waline.astro</code> 和内联 <code>&lt;script&gt;</code> 里，改一项配置得翻好几个地方，不同页面想开关某个功能也不好覆盖。</p>
 <p>重构后先在 <code>src/types/config.ts</code> 定义类型：</p>
-<div class="codehilite"><pre><span></span><code><span class="c1">// src/types/config.ts</span>
+<div data-lang="TypeScript" class="codehilite"><pre><span></span><code><span class="c1">// src/types/config.ts</span>
 <span class="k">export</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">WalineConfig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">serverURL</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
 <span class="w">  </span><span class="nx">lang</span><span class="o">?:</span><span class="w"> </span><span class="s2">"en"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"zh"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"zh-CN"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"zh-TW"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"jp"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"jp-JP"</span><span class="p">;</span>
@@ -116,7 +116,7 @@
 </code></pre></div>
 
 <p>然后把所有全局选项集中放到 <code>src/config.ts</code>：</p>
-<div class="codehilite"><pre><span></span><code><span class="c1">// src/config.ts</span>
+<div data-lang="TypeScript" class="codehilite"><pre><span></span><code><span class="c1">// src/config.ts</span>
 <span class="k">import</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">WalineConfig</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"./types/config"</span><span class="p">;</span>
 
 <span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">walineConfig</span><span class="o">:</span><span class="w"> </span><span class="kt">WalineConfig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
@@ -151,7 +151,7 @@
 
 <h3 id="props">组件封装与 Props 覆盖</h3>
 <p><code>src/components/Waline.astro</code> 负责读取全局配置、允许页面通过 Props 局部覆盖、按站点语言自动映射 Waline 语言，然后把配置序列化挂到 DOM 的 <code>data-config</code> 上传给客户端脚本：</p>
-<div class="codehilite"><pre><span></span><code>&lt;!-- src/components/Waline.astro --&gt;
+<div data-lang="astro" class="codehilite"><pre><span></span><code>&lt;!-- src/components/Waline.astro --&gt;
 ---
 import { siteConfig, walineConfig } from "@/config";
 import type { WalineConfig } from "@/types/config";
@@ -203,14 +203,14 @@ const walineClientConfig = JSON.stringify({
 </code></pre></div>
 
 <p>这样在页面里调用就很简单，全局默认直接写 <code>&lt;Waline /&gt;</code>，个别页面想改路径或关掉反应按钮时直接传 Props 覆盖：</p>
-<div class="codehilite"><pre><span></span><code>&lt;Waline /&gt;
+<div data-lang="astro" class="codehilite"><pre><span></span><code>&lt;Waline /&gt;
 &lt;Waline path="/about" reaction={false} /&gt;
 &lt;Waline comment={entry.data.disableComments ? false : true} /&gt;
 </code></pre></div>
 
 <h3 id="astro">客户端初始化与 Astro 页面切换</h3>
 <p>客户端脚本从 <code>#waline</code> 的 <code>data-config</code> 读出配置并调用 <code>@waline/client</code> 的 <code>init</code>。因为博客开了 Astro ViewTransitions，除了首次加载，还需要在 <code>astro:after-swap</code> 事件里重新初始化：</p>
-<div class="codehilite"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">init</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"https://unpkg.com/@waline/client@v3/dist/waline.js"</span><span class="p">;</span>
+<div data-lang="TypeScript" class="codehilite"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">init</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"https://unpkg.com/@waline/client@v3/dist/waline.js"</span><span class="p">;</span>
 
 <span class="kd">function</span><span class="w"> </span><span class="nx">initWaline</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">currentPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">location</span><span class="p">.</span><span class="nx">pathname</span><span class="p">;</span>
@@ -268,13 +268,13 @@ const walineClientConfig = JSON.stringify({
 </code></pre></div>
 
 <p>另外要在 <code>src/layouts/Layout.astro</code> 的 <code>&lt;head&gt;</code> 里引入 Waline 的基础样式：</p>
-<div class="codehilite"><pre><span></span><code>&lt;link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css" /&gt;
+<div data-lang="astro" class="codehilite"><pre><span></span><code>&lt;link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css" /&gt;
 </code></pre></div>
 
 <h3 id="_3">踩过的几个坑和改法</h3>
 <h4 id="1-placeholder">1. 登录或退出后自定义 placeholder 被重置</h4>
 <p>Waline 头部输入框（昵称、邮箱、网站）的自定义 placeholder 在用户登录或退出登录时会因为 DOM 重绘被刷回默认文案。最后直接用 <code>MutationObserver</code> 监听 <code>#waline</code> 容器变化，DOM 一重绘就重新写一遍：</p>
-<div class="codehilite"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">applyPlaceholders</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<div data-lang="TypeScript" class="codehilite"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">applyPlaceholders</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">config</span><span class="p">.</span><span class="nx">placeholderConfig</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
 
 <span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">inputs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
@@ -307,7 +307,7 @@ const walineClientConfig = JSON.stringify({
 <p>这是调样式时折腾最久的一个问题。原本表情包弹窗用的是 <code>position: absolute</code>，在手机上直接飘到屏幕外面，微博/阿鲁斯/B 站几个选项卡完全点不到；但改成 <code>position: relative</code> 之后，桌面端又冒出新毛病——点关闭后弹窗收不回去，评论框一直被撑着，刷新页面才能恢复。</p>
 <p>开 DevTools 扒了一下 DOM 才搞明白原因：Waline 控制弹窗显隐靠的是增删 <code>.display</code> 类名，隐藏时并没有设 <code>display: none</code>，只是去掉 <code>.display</code> 并清空里面的图片，容器和按钮还留在文档流里。一旦改成 <code>position: relative</code>，哪怕内容清空了也照样占位。</p>
 <p>知道机制后改法就很干脆，直接按 <code>.display</code> 状态写 10 行 CSS，桌面端和移动端一起解决：</p>
-<div class="codehilite"><pre><span></span><code><span class="c">/* 隐藏未激活的弹出层 */</span>
+<div data-lang="CSS" class="codehilite"><pre><span></span><code><span class="c">/* 隐藏未激活的弹出层 */</span>
 <span class="p">#</span><span class="nn">waline</span><span class="w"> </span><span class="p">.</span><span class="nc">wl-emoji-popup</span><span class="p">:</span><span class="nd">not</span><span class="o">(</span><span class="p">.</span><span class="nc">display</span><span class="o">),</span>
 <span class="p">#</span><span class="nn">waline</span><span class="w"> </span><span class="p">.</span><span class="nc">wl-gif-popup</span><span class="p">:</span><span class="nd">not</span><span class="o">(</span><span class="p">.</span><span class="nc">display</span><span class="o">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="w"> </span><span class="cp">!important</span><span class="p">;</span>
@@ -326,7 +326,7 @@ const walineClientConfig = JSON.stringify({
 
 <h4 id="3">3. 移动端文章统计栏太挤</h4>
 <p>文章顶部同时放了字数、阅读时间、Waline 浏览量和评论数，手机竖屏下排成一行很挤。用 Tailwind 的 <code>flex-wrap</code>、<code>gap-3 md:gap-5</code>，再给 <code>views</code> 和 <code>comments</code> 文字套上 <code>hidden sm:inline</code>，小屏只留图标和数字，640px 以上再把文字展开：</p>
-<div class="codehilite"><pre><span></span><code>&lt;!-- src/pages/posts/[...slug].astro --&gt;
+<div data-lang="astro" class="codehilite"><pre><span></span><code>&lt;!-- src/pages/posts/[...slug].astro --&gt;
 &lt;div class="flex flex-row flex-wrap text-black/30 dark:text-white/30 gap-3 md:gap-5 mb-3 transition onload-animation"&gt;
   &lt;!-- 字数统计 --&gt;
   &lt;div class="flex flex-row items-center"&gt;
@@ -374,7 +374,7 @@ const walineClientConfig = JSON.stringify({
 
 <h3 id="_4">样式与暗色模式定制</h3>
 <p>Waline 暴露了不少 CSS 变量，我直接接上了博客原本的 <code>--primary</code>、<code>--page-bg</code> 和基于 <code>--hue</code> 的 OKLCH 配色，背景设为透明，暗色模式跟着 <code>:root.dark</code> 自动切：</p>
-<div class="codehilite"><pre><span></span><code><span class="p">#</span><span class="nn">waline</span><span class="w"> </span><span class="p">{</span>
+<div data-lang="CSS" class="codehilite"><pre><span></span><code><span class="p">#</span><span class="nn">waline</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nv">--waline-theme-color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--primary</span><span class="p">);</span>
 <span class="w">  </span><span class="nv">--waline-active-color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--primary</span><span class="p">);</span>
 <span class="w">  </span><span class="nv">--waline-bgcolor</span><span class="p">:</span><span class="w"> </span><span class="kc">transparent</span><span class="p">;</span>
@@ -396,7 +396,7 @@ const walineClientConfig = JSON.stringify({
 </code></pre></div>
 
 <p>文章底部的 Reaction 按钮也顺手换成了空心/实心两套爱心图标，点亮时加了一段轻量的弹跳动画：</p>
-<div class="codehilite"><pre><span></span><code><span class="p">#</span><span class="nn">waline</span><span class="w"> </span><span class="p">.</span><span class="nc">wl-reaction-item</span><span class="w"> </span><span class="nt">img</span><span class="w"> </span><span class="p">{</span>
+<div data-lang="CSS" class="codehilite"><pre><span></span><code><span class="p">#</span><span class="nn">waline</span><span class="w"> </span><span class="p">.</span><span class="nc">wl-reaction-item</span><span class="w"> </span><span class="nt">img</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="k">content</span><span class="p">:</span><span class="w"> </span><span class="nb">url</span><span class="p">(</span><span class="s1">'https://api.iconify.design/material-symbols-light:heart-check-outline-rounded.svg'</span><span class="p">);</span>
 <span class="w">  </span><span class="k">filter</span><span class="p">:</span><span class="w"> </span><span class="nb">invert</span><span class="p">(</span><span class="mi">25</span><span class="kt">%</span><span class="p">);</span>
 <span class="w">  </span><span class="k">transition</span><span class="p">:</span><span class="w"> </span><span class="kc">all</span><span class="w"> </span><span class="mf">0.3</span><span class="kt">s</span><span class="w"> </span><span class="nb">cubic-bezier</span><span class="p">(</span><span class="mf">0.4</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>

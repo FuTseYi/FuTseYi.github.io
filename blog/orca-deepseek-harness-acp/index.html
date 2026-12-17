@@ -39,8 +39,8 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=0bd60fbf8486"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
-<script src="/assets/js/site.js?v=0f7b0b1106ad" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=4e5a71d12eab"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<script src="/assets/js/site.js?v=d1b4eb08485e" defer></script>
 <script src="/assets/js/atmosphere.js?v=777612ecd7bf" defer></script>
 </head>
 <body class="blog-page article-page">
@@ -72,7 +72,7 @@
 <main class="blog-container wrap" id="main"><div class="article-layout"><div class="article-main"><a class="back-link" href="/blog/"><span class="link-arrow link-arrow-left" aria-hidden="true"></span>All posts</a><div class="article-head"><span class="blog-kicker">BLOG & NOTES</span><h1>Orca 接入 DeepSeek Harness：通过 ACP 复用账号认证</h1><div class="article-meta"><time class="post-date" datetime="2026-12-12">Dec 12, 2026</time><a class="post-date" href="https://github.com/FuTseYi/FuTseYi/edit/main/posts/orca-deepseek-harness-acp/index.md" target="_blank" rel="noopener noreferrer"><em>Edit on GitHub</em></a></div><div class="post-tags"><a class="post-tag" href="/blog/tags/#tag-5683005e34a2"># Orca</a><a class="post-tag" href="/blog/tags/#tag-2b8939917b6a"># DeepSeek</a><a class="post-tag" href="/blog/tags/#tag-2601cb8163fd"># ACP</a><a class="post-tag" href="/blog/tags/#tag-285ec850c11d"># Troubleshooting</a></div></div><div class="article-toc-inline"><button class="article-toc-toggle" type="button" aria-expanded="false" aria-controls="article-toc-links">On this page</button><div class="article-toc-panel"><div class="article-toc-clip"><nav id="article-toc-links" aria-label="Article contents"><a href="#1-nodejs-24" class="toc-level-1">1. 升级 Node.js 到 24</a><a href="#2-orca" class="toc-level-1">2. 定位 Orca 认证失败原因</a><a href="#3-acp-profile" class="toc-level-1">3. 覆盖 acp Profile 配置</a><a href="#4" class="toc-level-1">4. 验证</a></nav></div></div></div><article class="article" data-pagefind-body><p>本机已登录 DeepSeek Harness Desktop，想通过 ACP 接入 Orca 并直接复用已有账号认证，不额外配 API Key。过程中先后解决了 Node.js 版本不兼容和 ACP 默认路由指向 API Key 的问题。</p>
 <h3 id="1-nodejs-24">1. 升级 Node.js 到 24</h3>
 <p>Orca 的 Chat 模式通过 <code>dsh --profile acp</code> 启动，只需安装 DeepSeek Harness CLI（不依赖 <code>dsh-tui</code>）：</p>
-<div class="codehilite"><pre><span></span><code><span class="n">npm</span> <span class="n">install</span> <span class="n">-g</span> <span class="nv">@deepseek</span><span class="n">-ai</span><span class="p">/</span><span class="n">dsh</span><span class="nv">@latest</span>
+<div data-lang="PowerShell" class="codehilite"><pre><span></span><code><span class="n">npm</span> <span class="n">install</span> <span class="n">-g</span> <span class="nv">@deepseek</span><span class="n">-ai</span><span class="p">/</span><span class="n">dsh</span><span class="nv">@latest</span>
 </code></pre></div>
 
 <p>安装时报版本不兼容：</p>
@@ -84,14 +84,14 @@
 </code></pre></div>
 
 <p>本机未装 nvm / fnm，Node.js 原路径在 <code>D:\Dev\nodejs</code>。直接用 <code>winget</code> 原路径升级到 24，保留原有的 npm 目录和全局包：</p>
-<div class="codehilite"><pre><span></span><code><span class="n">winget</span> <span class="n">install</span> <span class="p">-</span><span class="n">-id</span> <span class="n">OpenJS</span><span class="p">.</span><span class="n">NodeJS</span><span class="p">.</span><span class="n">24</span> <span class="p">-</span><span class="o">-exact</span> <span class="p">-</span><span class="n">-source</span> <span class="n">winget</span> <span class="p">-</span><span class="n">-location</span> <span class="s2">"D:\Dev\nodejs"</span> <span class="p">-</span><span class="n">-interactive</span>
+<div data-lang="PowerShell" class="codehilite"><pre><span></span><code><span class="n">winget</span> <span class="n">install</span> <span class="p">-</span><span class="n">-id</span> <span class="n">OpenJS</span><span class="p">.</span><span class="n">NodeJS</span><span class="p">.</span><span class="n">24</span> <span class="p">-</span><span class="o">-exact</span> <span class="p">-</span><span class="n">-source</span> <span class="n">winget</span> <span class="p">-</span><span class="n">-location</span> <span class="s2">"D:\Dev\nodejs"</span> <span class="p">-</span><span class="n">-interactive</span>
 </code></pre></div>
 
 <p>升级后 <code>node -v</code> 为 <code>v24.22.3</code>，<code>dsh --version</code> 正常。</p>
 <h3 id="2-orca">2. 定位 Orca 认证失败原因</h3>
 <p>手动执行 <code>dsh --profile acp</code> 无报错，但在 Orca 中新建 DeepSeek Harness 会话直接 <code>Failed</code>，提示未登录或缺少认证。</p>
 <p>分别测了 <code>web</code> 和 <code>headless</code> 模式：</p>
-<div class="codehilite"><pre><span></span><code><span class="n">dsh</span> <span class="n">web</span>
+<div data-lang="PowerShell" class="codehilite"><pre><span></span><code><span class="n">dsh</span> <span class="n">web</span>
 </code></pre></div>
 
 <p>日志显示能通过 <code>deepseek-account</code> 正常拉取模型列表：</p>
@@ -99,7 +99,7 @@
 </code></pre></div>
 
 <p>再用 <code>headless</code> 发起一次实际推理：</p>
-<div class="codehilite"><pre><span></span><code><span class="n">dsh</span> <span class="n">headless</span> <span class="s2">"你好"</span>
+<div data-lang="PowerShell" class="codehilite"><pre><span></span><code><span class="n">dsh</span> <span class="n">headless</span> <span class="s2">"你好"</span>
 </code></pre></div>
 
 <p>返回缺失凭证错误：</p>
@@ -107,7 +107,7 @@
 </code></pre></div>
 
 <p>原因是 Provider 路由不一致：<code>deepseek-account</code> 走账号认证，<code>deepseek-official</code> 走开放平台 API Key。导出各 profile 的实际配置确认：</p>
-<div class="codehilite"><pre><span></span><code><span class="k">foreach</span> <span class="p">(</span><span class="nv">$profile</span> <span class="k">in</span> <span class="p">@(</span><span class="s2">"web"</span><span class="p">,</span> <span class="s2">"headless"</span><span class="p">,</span> <span class="s2">"acp"</span><span class="p">))</span> <span class="p">{</span>
+<div data-lang="PowerShell" class="codehilite"><pre><span></span><code><span class="k">foreach</span> <span class="p">(</span><span class="nv">$profile</span> <span class="k">in</span> <span class="p">@(</span><span class="s2">"web"</span><span class="p">,</span> <span class="s2">"headless"</span><span class="p">,</span> <span class="s2">"acp"</span><span class="p">))</span> <span class="p">{</span>
     <span class="nb">Write-Host</span> <span class="s2">"</span><span class="se">`n</span><span class="s2">=== $profile ==="</span> <span class="n">-ForegroundColor</span> <span class="n">Cyan</span>
     <span class="n">dsh</span> <span class="p">-</span><span class="n">-profile</span> <span class="nv">$profile</span> <span class="p">-</span><span class="n">-dump-config</span> <span class="p">|</span>
         <span class="nb">Select-String</span> <span class="n">-Pattern</span> <span class="s2">"provider:|model:|agent-default-model"</span>
@@ -115,7 +115,7 @@
 </code></pre></div>
 
 <p><code>acp</code> 中有两处默认指向 <code>deepseek-official</code>：</p>
-<div class="codehilite"><pre><span></span><code><span class="c1"># agent-default-model</span>
+<div data-lang="YAML" class="codehilite"><pre><span></span><code><span class="c1"># agent-default-model</span>
 <span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">deepseek-official</span>
 <span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">deepseek-flash</span>
 
@@ -127,7 +127,7 @@
 <p>这个问题在 Orca 仓库已有对应反馈（<a href="https://github.com/stablyai/orca/issues/62094" rel="noopener noreferrer" target="_blank">stablyai/orca#62094</a>）：DSH Desktop 登录后只会把 <code>deepseek-account</code> 写进 <code>profiles/desktop/cordis.patch.yml</code>，而 <code>acp</code> profile 仍默认指向 <code>deepseek-official</code>。</p>
 <h3 id="3-acp-profile">3. 覆盖 <code>acp</code> Profile 配置</h3>
 <p>DSH 在 <code>~/.dsh/profiles/&lt;profile&gt;/cordis.patch.yml</code> 支持按 profile 单独覆盖配置。确认 <code>$env:USERPROFILE\.dsh\profiles\acp\cordis.patch.yml</code> 初始为空数组 <code>[]</code> 后，将两处 <code>provider</code> 改为 <code>deepseek-account</code>：</p>
-<div class="codehilite"><pre><span></span><code><span class="nv">$p</span> <span class="p">=</span> <span class="s2">"$env:USERPROFILE\.dsh\profiles\acp\cordis.patch.yml"</span>
+<div data-lang="PowerShell" class="codehilite"><pre><span></span><code><span class="nv">$p</span> <span class="p">=</span> <span class="s2">"$env:USERPROFILE\.dsh\profiles\acp\cordis.patch.yml"</span>
 
 <span class="sh">@'</span>
 <span class="sh">- id: agent-default-model</span>
@@ -146,12 +146,12 @@
 
 <h3 id="4">4. 验证</h3>
 <p>再次查看 <code>acp</code> 实际生效配置：</p>
-<div class="codehilite"><pre><span></span><code><span class="n">dsh</span> <span class="p">-</span><span class="n">-profile</span> <span class="n">acp</span> <span class="p">-</span><span class="n">-dump-config</span> <span class="p">|</span>
+<div data-lang="PowerShell" class="codehilite"><pre><span></span><code><span class="n">dsh</span> <span class="p">-</span><span class="n">-profile</span> <span class="n">acp</span> <span class="p">-</span><span class="n">-dump-config</span> <span class="p">|</span>
     <span class="nb">Select-String</span> <span class="n">-Pattern</span> <span class="s2">"provider:|model:|agent-default-model"</span>
 </code></pre></div>
 
 <p>输出已切换为 <code>deepseek-account</code>：</p>
-<div class="codehilite"><pre><span></span><code><span class="c1"># agent-default-model</span>
+<div data-lang="YAML" class="codehilite"><pre><span></span><code><span class="c1"># agent-default-model</span>
 <span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">deepseek-account</span>
 <span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">deepseek-flash</span>
 

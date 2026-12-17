@@ -38,8 +38,8 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=0bd60fbf8486"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
-<script src="/assets/js/site.js?v=0f7b0b1106ad" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=4e5a71d12eab"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<script src="/assets/js/site.js?v=d1b4eb08485e" defer></script>
 <script src="/assets/js/atmosphere.js?v=777612ecd7bf" defer></script>
 </head>
 <body class="blog-page article-page">
@@ -90,7 +90,7 @@
 <blockquote>
 <p>read_data.py</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>  
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>  
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>  
 
@@ -186,7 +186,7 @@
 <p>我们不知道一个神经网络执行具体细节是什么，要人工调试十分困难</p>
 <p>TensorBoard 可以将程序的执行步骤都显示出来，对训练的参数（如损失值）统计并以图展现</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="c1"># 在「pytorch」环境中安装（记得关闭梯子）</span>
+<div data-lang="Shell" class="codehilite"><pre><span></span><code><span class="c1"># 在「pytorch」环境中安装（记得关闭梯子）</span>
 
 pip<span class="w"> </span>install<span class="w"> </span>tensorboard
 </code></pre></div>
@@ -213,7 +213,7 @@ pip<span class="w"> </span>install<span class="w"> </span>tensorboard
 <blockquote>
 <p>test_tb.py</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.tensorboard</span><span class="w"> </span><span class="kn">import</span> <span class="n">SummaryWriter</span>  
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.tensorboard</span><span class="w"> </span><span class="kn">import</span> <span class="n">SummaryWriter</span>  
 
 
 
@@ -235,7 +235,7 @@ pip<span class="w"> </span>install<span class="w"> </span>tensorboard
 <blockquote>
 <p>查看日志的命令</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="c1"># logdir=事件文件所在的 文件夹名</span>
+<div data-lang="Shell" class="codehilite"><pre><span></span><code><span class="c1"># logdir=事件文件所在的 文件夹名</span>
 
 tensorboard<span class="w"> </span>--logdir<span class="o">=</span>logs
 
@@ -247,7 +247,7 @@ tensorboard<span class="w"> </span>--logdir<span class="o">=</span>logs<span cla
 <blockquote>
 <p>tensorboard.py</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.tensorboard</span><span class="w"> </span><span class="kn">import</span> <span class="n">SummaryWriter</span>  
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.tensorboard</span><span class="w"> </span><span class="kn">import</span> <span class="n">SummaryWriter</span>  
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>  
 
@@ -300,7 +300,7 @@ tensorboard<span class="w"> </span>--logdir<span class="o">=</span>logs<span cla
 Tensor 类型中的很多属性我们都需要在神经网络中用到，如反向传播、梯度等</p>
 <p>test_tf.py</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>  
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>  
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.tensorboard</span><span class="w"> </span><span class="kn">import</span> <span class="n">SummaryWriter</span>  
 
@@ -347,7 +347,7 @@ Tensor 类型中的很多属性我们都需要在神经网络中用到，如反�
 <blockquote>
 <p>补充: 使用 opencv 读取图片</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
 
 <span class="n">cv_img</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="n">img_path</span><span class="p">)</span>
 
@@ -360,7 +360,7 @@ Tensor 类型中的很多属性我们都需要在神经网络中用到，如反�
 <p>call.py
 展示 Python 中 <strong>call</strong> 的用法</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="c1"># __call__ 让对象可以直接当函数使用</span>
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="c1"># __call__ 让对象可以直接当函数使用</span>
 
 <span class="c1"># 测试</span>
 
@@ -390,7 +390,7 @@ Tensor 类型中的很多属性我们都需要在神经网络中用到，如反�
 <p>useful_tf.py
 展示 transforms 的一些功能</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>  
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>  
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.tensorboard</span><span class="w"> </span><span class="kn">import</span> <span class="n">SummaryWriter</span>  
 
@@ -489,7 +489,7 @@ Tensor 类型中的很多属性我们都需要在神经网络中用到，如反�
 <p>dataset_tf.py
 展示 transform 与数据集使用</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torchvision</span>  
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torchvision</span>  
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.tensorboard</span><span class="w"> </span><span class="kn">import</span> <span class="n">SummaryWriter</span>  
 
@@ -564,7 +564,7 @@ Tensor 类型中的很多属性我们都需要在神经网络中用到，如反�
 <blockquote>
 <p>查看 logs 日志</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="n">tensorboard</span> <span class="o">--</span><span class="n">logdir</span><span class="o">=</span><span class="s2">"logs"</span>
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="n">tensorboard</span> <span class="o">--</span><span class="n">logdir</span><span class="o">=</span><span class="s2">"logs"</span>
 </code></pre></div>
 
 <h3 id="dataloader">DataLoader</h3>
@@ -575,7 +575,7 @@ Tensor 类型中的很多属性我们都需要在神经网络中用到，如反�
 <blockquote>
 <p>dataloader.py</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torchvision</span>  
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torchvision</span>  
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataLoader</span>  
 

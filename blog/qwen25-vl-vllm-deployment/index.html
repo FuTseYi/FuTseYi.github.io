@@ -38,8 +38,8 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=0bd60fbf8486"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
-<script src="/assets/js/site.js?v=0f7b0b1106ad" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=4e5a71d12eab"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<script src="/assets/js/site.js?v=d1b4eb08485e" defer></script>
 <script src="/assets/js/atmosphere.js?v=777612ecd7bf" defer></script>
 </head>
 <body class="blog-page article-page">
@@ -70,7 +70,7 @@
 </header>
 <main class="blog-container wrap" id="main"><div class="article-layout"><div class="article-main"><a class="back-link" href="/blog/"><span class="link-arrow link-arrow-left" aria-hidden="true"></span>All posts</a><div class="article-head"><span class="blog-kicker">BLOG & NOTES</span><h1>Qwen2.5-VL 的 vLLM 部署与图像分析</h1><div class="article-meta"><time class="post-date" datetime="2025-06-15">Jun 15, 2025</time><a class="post-date" href="https://github.com/FuTseYi/FuTseYi/edit/main/posts/qwen25-vl-vllm-deployment/index.md" target="_blank" rel="noopener noreferrer"><em>Edit on GitHub</em></a></div><div class="post-tags"><a class="post-tag" href="/blog/tags/#tag-0dfe99a60581"># Qwen2.5-VL</a><a class="post-tag" href="/blog/tags/#tag-49e2a9ee92e9"># vLLM</a><a class="post-tag" href="/blog/tags/#tag-652f6b9f2417"># Vision-Language Models</a></div></div><div class="article-toc-inline"><button class="article-toc-toggle" type="button" aria-expanded="false" aria-controls="article-toc-links">On this page</button><div class="article-toc-panel"><div class="article-toc-clip"><nav id="article-toc-links" aria-label="Article contents"><a href="#_1" class="toc-level-1">环境搭建工作</a><a href="#conda" class="toc-level-2">使用 Conda 创建环境</a><a href="#_2" class="toc-level-2">模型下载</a><a href="#_3" class="toc-level-1">模型正式测试与调用</a><a href="#openai-python-sdk" class="toc-level-2">使用 OpenAI Python SDK 调用</a></nav></div></div></div><article class="article" data-pagefind-body><h2 id="_1">环境搭建工作</h2>
 <h3 id="conda">使用 Conda 创建环境</h3>
-<div class="codehilite"><pre><span></span><code>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>qwen<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.11<span class="w"> </span>-y
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>qwen<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.11<span class="w"> </span>-y
 
 conda<span class="w"> </span>activate<span class="w"> </span>qwen
 
@@ -81,7 +81,7 @@ sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </
 <blockquote>
 <p><strong>1.首先安装所需依赖</strong></p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"vllm&gt;0.7.2"</span><span class="w"> </span><span class="s2">"transformers&gt;=4.49.0"</span><span class="w"> </span>accelerate<span class="w"> </span>qwen-vl-utils<span class="w"> </span>modelscope
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"vllm&gt;0.7.2"</span><span class="w"> </span><span class="s2">"transformers&gt;=4.49.0"</span><span class="w"> </span>accelerate<span class="w"> </span>qwen-vl-utils<span class="w"> </span>modelscope
 </code></pre></div>
 
 <blockquote>
@@ -92,14 +92,14 @@ sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </
 <strong>modelscope</strong> 用于下载或管理预训练模型。</p>
 </blockquote>
 <p>因为网络问题,可以走国内代理</p>
-<div class="codehilite"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>-i<span class="w"> </span>https://pypi.tuna.tsinghua.edu.cn/simple<span class="w">   </span><span class="s2">"vllm&gt;0.7.2"</span><span class="w"> </span><span class="s2">"transformers&gt;=4.49.0"</span><span class="w"> </span>accelerate<span class="w"> </span>qwen-vl-utils<span class="w"> </span>modelscope
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>-i<span class="w"> </span>https://pypi.tuna.tsinghua.edu.cn/simple<span class="w">   </span><span class="s2">"vllm&gt;0.7.2"</span><span class="w"> </span><span class="s2">"transformers&gt;=4.49.0"</span><span class="w"> </span>accelerate<span class="w"> </span>qwen-vl-utils<span class="w"> </span>modelscope
 </code></pre></div>
 
 <blockquote>
 <p><strong>2.这里我是用的是 Qwen2.5-VL-7B-Instruct-AWQ(量化过的模型)</strong></p>
 </blockquote>
 <p>我的电脑配置是 (4090,24g 显存,实测此模型基本占满显存)</p>
-<div class="codehilite"><pre><span></span><code>modelscope<span class="w"> </span>download<span class="w"> </span>--model<span class="w"> </span>Qwen/Qwen2.5-VL-7B-Instruct-AWQ<span class="w"> </span>--local_dir<span class="w"> </span>/home/user/qwen
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>modelscope<span class="w"> </span>download<span class="w"> </span>--model<span class="w"> </span>Qwen/Qwen2.5-VL-7B-Instruct-AWQ<span class="w"> </span>--local_dir<span class="w"> </span>/home/user/qwen
 </code></pre></div>
 
 <p>注意 local_dir 后面换成自己的目录 (/home/user/qwen)</p>
@@ -107,7 +107,7 @@ sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </
 <p><strong>3.使用 vllm 框架启动模型服务</strong>
 可以通过 nividia-smi,查看是不是成功开启服务</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code>vllm<span class="w"> </span>serve<span class="w"> </span>/home/user/qwen<span class="w"> </span>--port<span class="w"> </span><span class="m">8001</span><span class="w"> </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--dtype<span class="w"> </span>bfloat16<span class="w"> </span>--limit-mm-per-prompt<span class="w"> </span><span class="nv">image</span><span class="o">=</span><span class="m">5</span>,video<span class="o">=</span><span class="m">5</span><span class="w"> </span>--max-model-len<span class="w"> </span><span class="m">8001</span>
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>vllm<span class="w"> </span>serve<span class="w"> </span>/home/user/qwen<span class="w"> </span>--port<span class="w"> </span><span class="m">8001</span><span class="w"> </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--dtype<span class="w"> </span>bfloat16<span class="w"> </span>--limit-mm-per-prompt<span class="w"> </span><span class="nv">image</span><span class="o">=</span><span class="m">5</span>,video<span class="o">=</span><span class="m">5</span><span class="w"> </span>--max-model-len<span class="w"> </span><span class="m">8001</span>
 </code></pre></div>
 
 <p>注意端口不要与你现有的冲突</p>
@@ -116,7 +116,7 @@ sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </
 <blockquote>
 <p><strong>1.可以使用本地 usb 摄像头配合 opencv 手动截图单独存放在 captures 文件夹下,供后续大模型调用分析</strong></p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
@@ -175,7 +175,7 @@ sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </
 <blockquote>
 <p><strong>2.让大模型逐一读取 captures 内所有图像</strong></p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openai</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenAI</span>
+<div data-lang="Python" class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openai</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenAI</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">base64</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>

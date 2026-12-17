@@ -39,8 +39,8 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=0bd60fbf8486"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
-<script src="/assets/js/site.js?v=0f7b0b1106ad" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=4e5a71d12eab"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<script src="/assets/js/site.js?v=d1b4eb08485e" defer></script>
 <script src="/assets/js/atmosphere.js?v=777612ecd7bf" defer></script>
 </head>
 <body class="blog-page article-page">
@@ -77,7 +77,7 @@
 <blockquote>
 <p>安装 Anaconda</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~
+<div data-lang="Bash" class="codehilite"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~
 wget<span class="w"> </span>--user-agent<span class="o">=</span><span class="s2">"Mozilla"</span><span class="w"> </span>https://mirrors.tuna.tsinghua.edu.cn/anaconda/archive/Anaconda3-2024.10-1-Linux-aarch64.sh
 sh<span class="w"> </span>Anaconda3-2024.10-1-Linux-aarch64.sh
 <span class="c1"># 如果不能使用conda命令，在环境变量最后加上</span>
@@ -89,13 +89,13 @@ nano<span class="w"> </span>~/.bashrc
 <blockquote>
 <p>创建 yolo11 环境并激活</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code>conda<span class="w"> </span>create<span class="w"> </span>-y<span class="w"> </span>-n<span class="w"> </span>yolo11<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.10
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>conda<span class="w"> </span>create<span class="w"> </span>-y<span class="w"> </span>-n<span class="w"> </span>yolo11<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.10
 conda<span class="w"> </span>activate<span class="w"> </span>yolo11
 </code></pre></div>
 
 <h2 id="_2">模型选择</h2>
 <h3 id="onnx">板端下载官方预转换的 ONNX 模型</h3>
-<div class="codehilite"><pre><span></span><code><span class="c1"># yolo11n</span>
+<div data-lang="Bash" class="codehilite"><pre><span></span><code><span class="c1"># yolo11n</span>
 wget<span class="w"> </span>https://ftrg.zbox.filez.com/v2/delivery/data/95f00b0fc900458ba134f8b180b3f7a1/examples/yolo11/yolo11n.onnx
 <span class="c1"># yolo11s</span>
 wget<span class="w"> </span>https://ftrg.zbox.filez.com/v2/delivery/data/95f00b0fc900458ba134f8b180b3f7a1/examples/yolo11/yolo11s.onnx
@@ -106,11 +106,11 @@ wget<span class="w"> </span>https://ftrg.zbox.filez.com/v2/delivery/data/95f00b0
 <h3 id="_3">使用服务器训练好的模型</h3>
 <h2 id="_4">模型部署</h2>
 <h3 id="cmake">板端升级 Cmake 版本</h3>
-<div class="codehilite"><pre><span></span><code>conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span><span class="nv">cmake</span><span class="o">=</span><span class="m">3</span>.25.*
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span><span class="nv">cmake</span><span class="o">=</span><span class="m">3</span>.25.*
 </code></pre></div>
 
 <h3 id="rknn-toolkit230">板端安装 rknn-toolkit（2.3.0 版本）</h3>
-<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>v2.3.0<span class="w"> </span>https://github.com/airockchip/rknn-toolkit2.git
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>v2.3.0<span class="w"> </span>https://github.com/airockchip/rknn-toolkit2.git
 <span class="nb">cd</span><span class="w"> </span>rknn-toolkit2/packages/arm64
 
 conda<span class="w"> </span>activate<span class="w"> </span>yolo11
@@ -130,31 +130,31 @@ sudo<span class="w"> </span>cp<span class="w"> </span>*<span class="w"> </span>/
 <blockquote>
 <p>注意！务必检查安装的 torch 版本是否等于 1.13.1，版本不对会报错</p>
 </blockquote>
-<div class="codehilite"><pre><span></span><code><span class="c1"># 若版本不对，使用下面命令重新安装torch</span>
+<div data-lang="Bash" class="codehilite"><pre><span></span><code><span class="c1"># 若版本不对，使用下面命令重新安装torch</span>
 pip<span class="w"> </span>install<span class="w"> </span><span class="nv">torch</span><span class="o">==</span><span class="m">1</span>.13.1<span class="w"> </span>-i<span class="w"> </span>https://pypi.tuna.tsinghua.edu.cn/simple
 </code></pre></div>
 
 <h3 id="model">板端克隆官方 Model 仓库</h3>
-<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/airockchip/rknn_model_zoo.git
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/airockchip/rknn_model_zoo.git
 </code></pre></div>
 
 <h3 id="onnx-rknn">板端 ONNX 转 RKNN 模型</h3>
-<div class="codehilite"><pre><span></span><code><span class="c1"># 将ONNX模型放在rknn_model_zoo/examples/yolo11/model</span>
+<div data-lang="Bash" class="codehilite"><pre><span></span><code><span class="c1"># 将ONNX模型放在rknn_model_zoo/examples/yolo11/model</span>
 <span class="nb">cd</span><span class="w"> </span>rknn_model_zoo/examples/yolo11/python
 python<span class="w"> </span>convert.py<span class="w"> </span>../model/best.onnx<span class="w"> </span>rk3588<span class="w"> </span><span class="c1"># model文件夹会得到yolo11.rknn</span>
 </code></pre></div>
 
 <h3 id="_5">板端运行示例代码</h3>
-<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>yolo11.py<span class="w"> </span>--model_path<span class="w"> </span>../model/yolo11.rknn<span class="w"> </span>--target<span class="w"> </span>rk3588<span class="w"> </span>--img_show
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>python<span class="w"> </span>yolo11.py<span class="w"> </span>--model_path<span class="w"> </span>../model/yolo11.rknn<span class="w"> </span>--target<span class="w"> </span>rk3588<span class="w"> </span>--img_show
 </code></pre></div>
 
 <h2 id="_6">其他</h2>
 <h3 id="npu">查看 NPU 驱动版本</h3>
-<div class="codehilite"><pre><span></span><code>cat<span class="w"> </span>/sys/kernel/debug/rknpu/driver_version
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>cat<span class="w"> </span>/sys/kernel/debug/rknpu/driver_version
 </code></pre></div>
 
 <h3 id="npu_1">查看实时 NPU 占用</h3>
-<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>watch<span class="w"> </span>-n<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="s2">"cat /sys/kernel/debug/rknpu/load"</span>
+<div data-lang="Bash" class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>watch<span class="w"> </span>-n<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="s2">"cat /sys/kernel/debug/rknpu/load"</span>
 </code></pre></div></article><div class="signature article-signature" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg"
      class="shine-signature"
      viewBox="0 0 280 120"
