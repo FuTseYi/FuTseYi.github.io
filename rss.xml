@@ -1,5 +1,206 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>FuTseYi (Shine) · Blog</title><link>https://www.futseyi.com/blog/</link><description>傅谢懿 FuTseYi (Shine), MPhil student at HKUST. Personal website with research, projects, and writing.</description><language>en</language><item><title>Orca 接入 DeepSeek Harness：通过 ACP 复用账号认证</title><link>https://www.futseyi.com/blog/orca-deepseek-harness-acp/</link><guid isPermaLink="true">https://www.futseyi.com/blog/orca-deepseek-harness-acp/</guid><pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate><description>本机已登录 DeepSeek Harness Desktop，想通过 ACP 接入 Orca 并直接复用已有账号认证，不额外配 API Key。过程中先后解决了 Node.js 版本不兼容和 ACP 默认路由指向 API Key 的问题。</description><content:encoded>&lt;p&gt;本机已登录 DeepSeek Harness Desktop，想通过 ACP 接入 Orca 并直接复用已有账号认证，不额外配 API Key。过程中先后解决了 Node.js 版本不兼容和 ACP 默认路由指向 API Key 的问题。&lt;/p&gt;
+<rss xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>FuTseYi (Shine) · Blog</title><link>https://www.futseyi.com/blog/</link><description>傅谢懿 FuTseYi (Shine), MPhil student at HKUST. Personal website with research, projects, and writing.</description><language>en</language><item><title>免费域名注册与重定向实践：Yunamo × Cloudflare</title><link>https://www.futseyi.com/blog/yunamo-cloudflare-domain-redirect/</link><guid isPermaLink="true">https://www.futseyi.com/blog/yunamo-cloudflare-domain-redirect/</guid><pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate><description>刷 X 看到 这篇帖子 ，顺手去 Yunamo 注册了四个免费域名（ .loc.cc 和 .cmd.page ），全部做成个人主站 www.futseyi.com 的备用跳转入口，不动现有的 GitHub Pages 配置。</description><content:encoded>&lt;p&gt;刷 X 看到&lt;a href="https://x.com/Jonnyhlkw/status/2133109888100581488" rel="noopener noreferrer" target="_blank"&gt;这篇帖子&lt;/a&gt;，顺手去 Yunamo 注册了四个免费域名（&lt;code&gt;.loc.cc&lt;/code&gt; 和 &lt;code&gt;.cmd.page&lt;/code&gt;），全部做成个人主站 &lt;a href="https://www.futseyi.com/"&gt;www.futseyi.com&lt;/a&gt; 的备用跳转入口，不动现有的 GitHub Pages 配置。&lt;/p&gt;
+&lt;p&gt;实际接 Cloudflare 时发现这两种后缀走的不是同一套方案，中间还踩了个「拉平 @ CNAME」的坑，下面把两套 302 重定向配置记下来。&lt;/p&gt;
+&lt;h3 id="_1"&gt;为什么分成两种接法&lt;/h3&gt;
+&lt;p&gt;原本想把域名全托管到 Cloudflare DNS 统一配跳转，但 Cloudflare 添加独立区域时会校验 Public Suffix List（PSL）：&lt;code&gt;.loc.cc&lt;/code&gt; 可以直接走独立区域激活，&lt;code&gt;.cmd.page&lt;/code&gt; 不在 PSL 里，添加站点时直接被拒绝了。&lt;/p&gt;
+&lt;p&gt;光加 CNAME 没法返回 HTTP 302，最后拆成了两种做法：&lt;code&gt;.loc.cc&lt;/code&gt; 交给 Cloudflare 管，&lt;code&gt;.cmd.page&lt;/code&gt; 留在 Yunamo 管 DNS，靠 Cloudflare Pages 的自定义域做跳转。&lt;/p&gt;
+&lt;h3 id="loccccloudflare-dns-redirect-rules"&gt;&lt;code&gt;.loc.cc&lt;/code&gt;：Cloudflare DNS + Redirect Rules&lt;/h3&gt;
+&lt;p&gt;以我的 &lt;code&gt;futseyi.loc.cc&lt;/code&gt; 为例，先在 Cloudflare 添加站点（Free 套餐），拿到分配的两条 NS 后，去 Yunamo 的 DNS 管理页切为「自定义 NS」填进去（下面是我这边分到的地址，实际以 Cloudflare 控制台为准）：&lt;/p&gt;
+&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;savanna.ns.cloudflare.com
+trey.ns.cloudflare.com
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;保存后回 Cloudflare 触发检查，等区域激活。&lt;/p&gt;
+&lt;p&gt;接着在 Cloudflare DNS 里加两条开启代理的占位 A 记录：&lt;/p&gt;
+&lt;div aria-label="Data table" class="article-table" role="region" tabindex="0"&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th scope="col"&gt;类型&lt;/th&gt;
+&lt;th scope="col"&gt;名称&lt;/th&gt;
+&lt;th scope="col"&gt;内容&lt;/th&gt;
+&lt;th scope="col"&gt;代理状态&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;A&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;@&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;192.0.2.1&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Proxied&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;A&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;www&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;192.0.2.1&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Proxied&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;&lt;p&gt;&lt;code&gt;192.0.2.1&lt;/code&gt; 是 Cloudflare 文档给的纯重定向占位地址，开启代理后请求直接在边缘被规则接管。&lt;/p&gt;
+&lt;p&gt;然后进 &lt;strong&gt;Rules → Redirect Rules&lt;/strong&gt; 建一条静态重定向规则：&lt;/p&gt;
+&lt;div aria-label="Data table" class="article-table" role="region" tabindex="0"&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th scope="col"&gt;参数&lt;/th&gt;
+&lt;th scope="col"&gt;配置&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;名称&lt;/td&gt;
+&lt;td&gt;Personal Website Redirect&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;匹配条件&lt;/td&gt;
+&lt;td&gt;All incoming requests&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;类型&lt;/td&gt;
+&lt;td&gt;Static&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;目标 URL&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;https://www.futseyi.com/&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;状态码&lt;/td&gt;
+&lt;td&gt;302 Temporary Redirect&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;保留查询字符串&lt;/td&gt;
+&lt;td&gt;否&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;&lt;p&gt;这里用 302 而不是 301，方便以后把其中某个域名拆出去跑独立项目。&lt;/p&gt;
+&lt;h3 id="cmdpageyunamo-dns-cloudflare-pages"&gt;&lt;code&gt;.cmd.page&lt;/code&gt;：Yunamo DNS + Cloudflare Pages&lt;/h3&gt;
+&lt;p&gt;主站 GitHub Pages 已经绑了 &lt;code&gt;www.futseyi.com&lt;/code&gt;，不想动原配置；Yunamo 后台的回源设置里也没有原生 URL 重定向；Cloudflare Workers 自定义域又要求域名托管在 Cloudflare DNS。最后选了 Cloudflare Pages，直接上传静态目录就行，不用建仓库，也能用外部 DNS 的 CNAME 绑自定义域。&lt;/p&gt;
+&lt;p&gt;本地建一个只有两个文件的目录，起名 &lt;code&gt;web-redirect&lt;/code&gt;，直接拖进 Cloudflare Pages 部署，拿到 &lt;code&gt;https://web-redirect.pages.dev/&lt;/code&gt;：&lt;/p&gt;
+&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;web-redirect/
+├── _redirects
+└── index.html
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;&lt;code&gt;_redirects&lt;/code&gt;（无扩展名）：&lt;/p&gt;
+&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;/* https://www.futseyi.com/ 302
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;&lt;code&gt;index.html&lt;/code&gt; 当作后备页：&lt;/p&gt;
+&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="cp"&gt;&amp;lt;!DOCTYPE html&amp;gt;&lt;/span&gt;
+&lt;span class="p"&gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;html&lt;/span&gt; &lt;span class="na"&gt;lang&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"en"&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+&lt;span class="p"&gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;head&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+    &lt;span class="p"&gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;meta&lt;/span&gt; &lt;span class="na"&gt;charset&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"UTF-8"&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+    &lt;span class="p"&gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;meta&lt;/span&gt; &lt;span class="na"&gt;name&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"viewport"&lt;/span&gt; &lt;span class="na"&gt;content&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"width=device-width, initial-scale=1.0"&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+    &lt;span class="p"&gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;meta&lt;/span&gt; &lt;span class="na"&gt;name&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"robots"&lt;/span&gt; &lt;span class="na"&gt;content&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"noindex, follow"&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+    &lt;span class="p"&gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;link&lt;/span&gt; &lt;span class="na"&gt;rel&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"canonical"&lt;/span&gt; &lt;span class="na"&gt;href&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"https://www.futseyi.com/"&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+    &lt;span class="p"&gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;title&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;FuTseYi (Shine)&lt;span class="p"&gt;&amp;lt;/&lt;/span&gt;&lt;span class="nt"&gt;title&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+&lt;span class="p"&gt;&amp;lt;/&lt;/span&gt;&lt;span class="nt"&gt;head&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+&lt;span class="p"&gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;body&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+    &lt;span class="p"&gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;a&lt;/span&gt; &lt;span class="na"&gt;href&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"https://www.futseyi.com/"&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;Visit my personal website&lt;span class="p"&gt;&amp;lt;/&lt;/span&gt;&lt;span class="nt"&gt;a&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+&lt;span class="p"&gt;&amp;lt;/&lt;/span&gt;&lt;span class="nt"&gt;body&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+&lt;span class="p"&gt;&amp;lt;/&lt;/span&gt;&lt;span class="nt"&gt;html&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;部署完进这个 Pages 项目的 &lt;strong&gt;Custom domains&lt;/strong&gt;，把三个 &lt;code&gt;.cmd.page&lt;/code&gt; 域名（&lt;code&gt;futseyi.cmd.page&lt;/code&gt;、&lt;code&gt;shine.cmd.page&lt;/code&gt;、&lt;code&gt;sudo.cmd.page&lt;/code&gt;）依次加进去，选保留现有 DNS 提供商，再到 Yunamo 对应的域名管理页各加一条 CNAME：&lt;/p&gt;
+&lt;div aria-label="Data table" class="article-table" role="region" tabindex="0"&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th scope="col"&gt;类型&lt;/th&gt;
+&lt;th scope="col"&gt;名称&lt;/th&gt;
+&lt;th scope="col"&gt;内容&lt;/th&gt;
+&lt;th scope="col"&gt;TTL&lt;/th&gt;
+&lt;th scope="col"&gt;CDN&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;CNAME&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;@&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;web-redirect.pages.dev&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;3600 秒&lt;/td&gt;
+&lt;td&gt;仅 DNS&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;&lt;p&gt;Cloudflare 引导页可能会提示记录名填 &lt;code&gt;futseyi&lt;/code&gt;、&lt;code&gt;shine&lt;/code&gt; 或 &lt;code&gt;sudo&lt;/code&gt;（它把 &lt;code&gt;cmd.page&lt;/code&gt; 当成了父域），但在 Yunamo 里已经进到了单个域名的管理页，直接填 &lt;code&gt;@&lt;/code&gt; 就行，填前缀会变成 &lt;code&gt;futseyi.futseyi.cmd.page&lt;/code&gt;。&lt;/p&gt;
+&lt;h3 id="cname"&gt;踩坑：关掉「拉平 @ CNAME」&lt;/h3&gt;
+&lt;p&gt;三个 CNAME 配完后，Pages 自定义域一直卡在待 DNS 验证。翻了下 Yunamo 的 DNS 设置，发现默认开着「拉平 @ CNAME」：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;开启&lt;/strong&gt;：对外返回 A/AAAA 记录，Cloudflare 检不到 CNAME。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;关闭&lt;/strong&gt;：由父区直接发布 CNAME，走父区 DNSSEC。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;关掉这个开关，等同步完成后用 PowerShell 确认解析已经返回指向 &lt;code&gt;web-redirect.pages.dev&lt;/code&gt; 的 CNAME：&lt;/p&gt;
+&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nb"&gt;Resolve-DnsName&lt;/span&gt; &lt;span class="n"&gt;futseyi&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;cmd&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;page&lt;/span&gt; &lt;span class="n"&gt;-Type&lt;/span&gt; &lt;span class="n"&gt;CNAME&lt;/span&gt;
+&lt;span class="nb"&gt;Resolve-DnsName&lt;/span&gt; &lt;span class="n"&gt;shine&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;cmd&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;page&lt;/span&gt; &lt;span class="n"&gt;-Type&lt;/span&gt; &lt;span class="n"&gt;CNAME&lt;/span&gt;
+&lt;span class="nb"&gt;Resolve-DnsName&lt;/span&gt; &lt;span class="n"&gt;sudo&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;cmd&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;page&lt;/span&gt; &lt;span class="n"&gt;-Type&lt;/span&gt; &lt;span class="n"&gt;CNAME&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;再回 Pages 重新点一下验证，三个域名的状态和 HTTPS 证书很快就都变成 &lt;code&gt;Active&lt;/code&gt; 了。&lt;/p&gt;
+&lt;h3 id="_2"&gt;最终链路和验证&lt;/h3&gt;
+&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;futseyi.loc.cc ──── Cloudflare DNS / Redirect Rules ──┐
+                                                      │
+futseyi.cmd.page ──┐                                  ├── www.futseyi.com
+shine.cmd.page ────┼── Cloudflare Pages / 302 ────────┘
+sudo.cmd.page ─────┘
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;用 &lt;code&gt;curl&lt;/code&gt; 把五个地址测一遍：&lt;/p&gt;
+&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nv"&gt;$domains&lt;/span&gt; &lt;span class="p"&gt;=&lt;/span&gt; &lt;span class="p"&gt;@(&lt;/span&gt;
+    &lt;span class="s2"&gt;"web-redirect.pages.dev"&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
+    &lt;span class="s2"&gt;"futseyi.loc.cc"&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
+    &lt;span class="s2"&gt;"futseyi.cmd.page"&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
+    &lt;span class="s2"&gt;"shine.cmd.page"&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
+    &lt;span class="s2"&gt;"sudo.cmd.page"&lt;/span&gt;
+&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;span class="k"&gt;foreach&lt;/span&gt; &lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;$domain&lt;/span&gt; &lt;span class="k"&gt;in&lt;/span&gt; &lt;span class="nv"&gt;$domains&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+    &lt;span class="nb"&gt;Write-Host&lt;/span&gt; &lt;span class="s2"&gt;"&lt;/span&gt;&lt;span class="se"&gt;`n&lt;/span&gt;&lt;span class="s2"&gt;--- $domain ---"&lt;/span&gt;
+    &lt;span class="n"&gt;curl&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;exe&lt;/span&gt; &lt;span class="n"&gt;-IL&lt;/span&gt; &lt;span class="p"&gt;-&lt;/span&gt;&lt;span class="n"&gt;-max-redirs&lt;/span&gt; &lt;span class="n"&gt;5&lt;/span&gt; &lt;span class="s2"&gt;"https://$domain/"&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;五个地址都正常返回 &lt;code&gt;302&lt;/code&gt; 和 &lt;code&gt;Location: https://www.futseyi.com/&lt;/code&gt;，跟随跳转正常打开主站。&lt;/p&gt;
+&lt;p&gt;Yunamo 会定期校验免费域名的可用性和联系邮箱，正常的 3xx 跳转符合要求，别长期失效就行。&lt;/p&gt;
+&lt;h3 id="_3"&gt;附：域名与账号备忘&lt;/h3&gt;
+&lt;div aria-label="Data table" class="article-table" role="region" tabindex="0"&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th scope="col"&gt;域名&lt;/th&gt;
+&lt;th scope="col"&gt;接入方式&lt;/th&gt;
+&lt;th scope="col"&gt;注册账号前缀&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;a href="https://futseyi.loc.cc/" rel="noopener noreferrer" target="_blank"&gt;futseyi.loc.cc&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Cloudflare DNS + Redirect Rules&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;tseyiglobal&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;a href="https://futseyi.cmd.page/" rel="noopener noreferrer" target="_blank"&gt;futseyi.cmd.page&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Yunamo DNS + Cloudflare Pages&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;tseyilink&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;a href="https://shine.cmd.page/" rel="noopener noreferrer" target="_blank"&gt;shine.cmd.page&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Yunamo DNS + Cloudflare Pages&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;futseyi&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;a href="https://sudo.cmd.page/" rel="noopener noreferrer" target="_blank"&gt;sudo.cmd.page&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Yunamo DNS + Cloudflare Pages&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;tseyicontact&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;&lt;h3 id="_4"&gt;参考资料&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://developers.cloudflare.com/fundamentals/manage-domains/redirect-domain/" rel="noopener noreferrer" target="_blank"&gt;Cloudflare — Redirect one domain to another&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://developers.cloudflare.com/pages/get-started/direct-upload/" rel="noopener noreferrer" target="_blank"&gt;Cloudflare Pages — Direct Upload&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://developers.cloudflare.com/pages/configuration/redirects/" rel="noopener noreferrer" target="_blank"&gt;Cloudflare Pages — Redirects&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://developers.cloudflare.com/pages/configuration/custom-domains/" rel="noopener noreferrer" target="_blank"&gt;Cloudflare Pages — Custom domains&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://developers.cloudflare.com/dns/cname-flattening/" rel="noopener noreferrer" target="_blank"&gt;Cloudflare — CNAME flattening&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.nodeloc.com/t/121893" rel="noopener noreferrer" target="_blank"&gt;Yunamo 域名使用状态及邮箱有效性校验公告&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</content:encoded></item><item><title>Orca 接入 DeepSeek Harness：通过 ACP 复用账号认证</title><link>https://www.futseyi.com/blog/orca-deepseek-harness-acp/</link><guid isPermaLink="true">https://www.futseyi.com/blog/orca-deepseek-harness-acp/</guid><pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate><description>本机已登录 DeepSeek Harness Desktop，想通过 ACP 接入 Orca 并直接复用已有账号认证，不额外配 API Key。过程中先后解决了 Node.js 版本不兼容和 ACP 默认路由指向 API Key 的问题。</description><content:encoded>&lt;p&gt;本机已登录 DeepSeek Harness Desktop，想通过 ACP 接入 Orca 并直接复用已有账号认证，不额外配 API Key。过程中先后解决了 Node.js 版本不兼容和 ACP 默认路由指向 API Key 的问题。&lt;/p&gt;
 &lt;h3 id="1-nodejs-24"&gt;1. 升级 Node.js 到 24&lt;/h3&gt;
 &lt;p&gt;Orca 的 Chat 模式通过 &lt;code&gt;dsh --profile acp&lt;/code&gt; 启动，只需安装 DeepSeek Harness CLI（不依赖 &lt;code&gt;dsh-tui&lt;/code&gt;）：&lt;/p&gt;
 &lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;npm&lt;/span&gt; &lt;span class="n"&gt;install&lt;/span&gt; &lt;span class="n"&gt;-g&lt;/span&gt; &lt;span class="nv"&gt;@deepseek&lt;/span&gt;&lt;span class="n"&gt;-ai&lt;/span&gt;&lt;span class="p"&gt;/&lt;/span&gt;&lt;span class="n"&gt;dsh&lt;/span&gt;&lt;span class="nv"&gt;@latest&lt;/span&gt;
