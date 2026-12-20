@@ -521,10 +521,10 @@ strong { font-weight: 600; }
 
 .portrait-frame img {
     display: block;
-    width: auto;
+    width: min(calc(100vw - 48px), 206px, calc(256px * var(--portrait-w, 1378) / var(--portrait-h, 2065)));
     height: auto;
-    max-width: min(calc(100vw - 48px), 206px);
-    max-height: 256px;
+    aspect-ratio: var(--portrait-w, 1378) / var(--portrait-h, 2065);
+    object-fit: cover;
   }
 
 .portrait-note {
