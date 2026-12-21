@@ -38,9 +38,9 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=69a278a5b227"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
-<script src="/assets/js/site.js?v=d1b4eb08485e" defer></script>
-<script src="/assets/js/atmosphere.js?v=aa42d2d209cd" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=f709f4b9e66b"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<script src="/assets/js/site.js?v=c9abc550088b" defer></script>
+<script src="/assets/js/atmosphere.js?v=bd685ae6def5" defer></script>
 </head>
 <body class="blog-page article-page">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -68,7 +68,7 @@
     </nav>
   </div>
 </header>
-<main class="blog-container wrap" id="main"><div class="article-layout"><div class="article-main"><a class="back-link" href="/blog/"><span class="link-arrow link-arrow-left" aria-hidden="true"></span>All posts</a><div class="article-head"><span class="blog-kicker">BLOG & NOTES</span><h1>Cloudflare Email Routing：自有域名邮件转发实践</h1><div class="article-meta"><time class="post-date" datetime="2026-10-14">Oct 14, 2026</time><a class="post-date" href="https://github.com/FuTseYi/FuTseYi/edit/main/posts/cloudflare-email-routing-outlook-forwarding/index.md" target="_blank" rel="noopener noreferrer"><em>Edit on GitHub</em></a></div><div class="post-tags"><a class="post-tag" href="/blog/tags/#tag-a5b966cdcb60"># Cloudflare</a><a class="post-tag" href="/blog/tags/#tag-6865f7006342"># Email Routing</a><a class="post-tag" href="/blog/tags/#tag-84add5b29527"># Email</a></div></div><div class="article-toc-inline"><button class="article-toc-toggle" type="button" aria-expanded="false" aria-controls="article-toc-links">On this page</button><div class="article-toc-panel"><div class="article-toc-clip"><nav id="article-toc-links" aria-label="Article contents"><a href="#_1" class="toc-level-1">原理和前提</a><a href="#_2" class="toc-level-1">配置过程</a><a href="#1-email-routing-dns" class="toc-level-2">1. 启用 Email Routing 并确认 DNS</a><a href="#2-outlook" class="toc-level-2">2. 添加并验证 Outlook 目标邮箱</a><a href="#3" class="toc-level-2">3. 创建四个自定义地址</a><a href="#4-catch-all" class="toc-level-2">4. 关掉 Catch-all</a><a href="#_3" class="toc-level-1">测试收信</a><a href="#_4" class="toc-level-1">参考资料</a></nav></div></div></div><article class="article" data-pagefind-body><p>一直想给自己的域名配几个对外邮箱地址，但平时收信我习惯全放在 Outlook 里管，也不想为此买企业邮箱或者自己搭邮件服务器。对我来说，只要别人往我的域名邮箱发信时能自动转到 Outlook 就够了。</p>
+<main class="blog-container wrap" id="main"><div class="article-layout"><div class="article-main"><a class="back-link" href="/blog/"><span class="link-arrow link-arrow-left" aria-hidden="true"></span>All posts</a><div class="article-head"><h1>Cloudflare Email Routing：自有域名邮件转发实践</h1><div class="article-meta"><time class="post-date" datetime="2026-10-14"><svg class="meta-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2.5"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Oct 14, 2026</span></time><a class="post-date" href="https://github.com/FuTseYi/FuTseYi/edit/main/posts/cloudflare-email-routing-outlook-forwarding/index.md" target="_blank" rel="noopener noreferrer"><svg class="meta-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4Z"/></svg><em>Edit on GitHub</em></a></div><div class="post-tags"><a class="post-tag" href="/blog/tags/#tag-a5b966cdcb60"># Cloudflare</a><a class="post-tag" href="/blog/tags/#tag-6865f7006342"># Email Routing</a><a class="post-tag" href="/blog/tags/#tag-84add5b29527"># Email</a></div></div><div class="article-toc-inline"><button class="article-toc-toggle" type="button" aria-expanded="false" aria-controls="article-toc-links">On this page</button><div class="article-toc-panel"><div class="article-toc-clip"><nav id="article-toc-links" aria-label="Article contents"><a href="#_1" class="toc-level-1">原理和前提</a><a href="#_2" class="toc-level-1">配置过程</a><a href="#1-email-routing-dns" class="toc-level-2">1. 启用 Email Routing 并确认 DNS</a><a href="#2-outlook" class="toc-level-2">2. 添加并验证 Outlook 目标邮箱</a><a href="#3" class="toc-level-2">3. 创建四个自定义地址</a><a href="#4-catch-all" class="toc-level-2">4. 关掉 Catch-all</a><a href="#_3" class="toc-level-1">测试收信</a><a href="#_4" class="toc-level-1">参考资料</a></nav></div></div></div><article class="article" data-pagefind-body><p>一直想给自己的域名配几个对外邮箱地址，但平时收信我习惯全放在 Outlook 里管，也不想为此买企业邮箱或者自己搭邮件服务器。对我来说，只要别人往我的域名邮箱发信时能自动转到 Outlook 就够了。</p>
 <p>最后用了 <a href="https://developers.cloudflare.com/email-service/" rel="noopener noreferrer" target="_blank">Cloudflare Email Routing</a>，免费、不用搭服务器，配完拿别的邮箱测了一轮收信，转发很稳。下面把整套配置过程和几个容易踩的细节记下来。文中邮箱和域名统一用 <code>example.com</code> 代替。</p>
 <h3 id="_1">原理和前提</h3>
 <p>这套转发的链路很直接：发件人发给 <code>me@example.com</code> 这类地址，Cloudflare 收到后按规则直接转进已经验证过的 Outlook 收件箱，邮件存储、分类和搜索都继续在 Outlook 里完成。</p>
@@ -87,26 +87,26 @@
 <div aria-label="Data table" class="article-table" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th scope="col">记录类型</th>
-<th scope="col">用途</th>
-<th scope="col">留意点</th>
+<th class="table-compact" scope="col">记录类型</th>
+<th class="table-label" scope="col">用途</th>
+<th class="table-prose" scope="col">留意点</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>MX</code></td>
-<td>把入站邮件交给 Cloudflare 处理</td>
-<td>直接用 Cloudflare 自动生成的记录和优先级</td>
+<td class="table-compact"><code>MX</code></td>
+<td class="table-label">把入站邮件交给 Cloudflare 处理</td>
+<td class="table-prose">直接用 Cloudflare 自动生成的记录和优先级</td>
 </tr>
 <tr>
-<td><code>TXT (SPF)</code></td>
-<td>声明发信/转发授权</td>
-<td>同一个域名下如果原本就有 <code>v=spf1</code> 记录，要合并，不要再多加一条冲突的</td>
+<td class="table-compact"><code>TXT (SPF)</code></td>
+<td class="table-label">声明发信/转发授权</td>
+<td class="table-prose">同一个域名下如果原本就有 <code>v=spf1</code> 记录，要合并，不要再多加一条冲突的</td>
 </tr>
 <tr>
-<td><code>TXT (DKIM)</code></td>
-<td>邮件认证</td>
-<td>按控制台提示保持同步即可</td>
+<td class="table-compact"><code>TXT (DKIM)</code></td>
+<td class="table-label">邮件认证</td>
+<td class="table-prose">按控制台提示保持同步即可</td>
 </tr>
 </tbody>
 </table>
@@ -129,26 +129,26 @@
 <div aria-label="Data table" class="article-table" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th scope="col">示例地址</th>
-<th scope="col">用途</th>
+<th class="table-label" scope="col">示例地址</th>
+<th class="table-label" scope="col">用途</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>me@example.com</code></td>
-<td>个人数字身份与名片</td>
+<td class="table-label"><code>me@example.com</code></td>
+<td class="table-label">个人数字身份与名片</td>
 </tr>
 <tr>
-<td><code>contact@example.com</code></td>
-<td>正式联系、简历与求职</td>
+<td class="table-label"><code>contact@example.com</code></td>
+<td class="table-label">正式联系、简历与求职</td>
 </tr>
 <tr>
-<td><code>hello@example.com</code></td>
-<td>个人网站、日常交流</td>
+<td class="table-label"><code>hello@example.com</code></td>
+<td class="table-label">个人网站、日常交流</td>
 </tr>
 <tr>
-<td><code>research@example.com</code></td>
-<td>学术与科研合作</td>
+<td class="table-label"><code>research@example.com</code></td>
+<td class="table-label">学术与科研合作</td>
 </tr>
 </tbody>
 </table>

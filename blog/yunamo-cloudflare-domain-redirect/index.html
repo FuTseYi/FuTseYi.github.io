@@ -39,9 +39,9 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=69a278a5b227"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
-<script src="/assets/js/site.js?v=d1b4eb08485e" defer></script>
-<script src="/assets/js/atmosphere.js?v=aa42d2d209cd" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=f709f4b9e66b"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<script src="/assets/js/site.js?v=c9abc550088b" defer></script>
+<script src="/assets/js/atmosphere.js?v=bd685ae6def5" defer></script>
 </head>
 <body class="blog-page article-page">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -69,7 +69,7 @@
     </nav>
   </div>
 </header>
-<main class="blog-container wrap" id="main"><div class="article-layout"><div class="article-main"><a class="back-link" href="/blog/"><span class="link-arrow link-arrow-left" aria-hidden="true"></span>All posts</a><div class="article-head"><span class="blog-kicker">BLOG & NOTES</span><h1>免费域名注册与重定向实践：Yunamo × Cloudflare</h1><div class="article-meta"><time class="post-date" datetime="2026-12-16">Dec 16, 2026</time><a class="post-date" href="https://github.com/FuTseYi/FuTseYi/edit/main/posts/yunamo-cloudflare-domain-redirect/index.md" target="_blank" rel="noopener noreferrer"><em>Edit on GitHub</em></a></div><div class="post-tags"><a class="post-tag" href="/blog/tags/#tag-a5b966cdcb60"># Cloudflare</a><a class="post-tag" href="/blog/tags/#tag-8c3268ba47f8"># Cloudflare Pages</a><a class="post-tag" href="/blog/tags/#tag-3ddc21b1eaa5"># DNS</a><a class="post-tag" href="/blog/tags/#tag-d5d2bb7e07c2"># Yunamo</a></div></div><div class="article-toc-inline"><button class="article-toc-toggle" type="button" aria-expanded="false" aria-controls="article-toc-links">On this page</button><div class="article-toc-panel"><div class="article-toc-clip"><nav id="article-toc-links" aria-label="Article contents"><a href="#_1" class="toc-level-1">为什么分成两种接法</a><a href="#loccccloudflare-dns-redirect-rules" class="toc-level-1">.loc.cc：Cloudflare DNS + Redirect Rules</a><a href="#cmdpageyunamo-dns-cloudflare-pages" class="toc-level-1">.cmd.page：Yunamo DNS + Cloudflare Pages</a><a href="#cname" class="toc-level-1">踩坑：关掉「拉平 @ CNAME」</a><a href="#_2" class="toc-level-1">最终链路和验证</a><a href="#_3" class="toc-level-1">附：域名与账号备忘</a><a href="#_4" class="toc-level-1">参考资料</a></nav></div></div></div><article class="article" data-pagefind-body><p>刷 X 看到<a href="https://x.com/Jonnyhlkw/status/2133109888100581488" rel="noopener noreferrer" target="_blank">这篇帖子</a>，顺手去 Yunamo 注册了四个免费域名（<code>.loc.cc</code> 和 <code>.cmd.page</code>），全部做成个人主站 <a href="/">www.futseyi.com</a> 的备用跳转入口，不动现有的 GitHub Pages 配置。</p>
+<main class="blog-container wrap" id="main"><div class="article-layout"><div class="article-main"><a class="back-link" href="/blog/"><span class="link-arrow link-arrow-left" aria-hidden="true"></span>All posts</a><div class="article-head"><h1>免费域名注册与重定向实践：Yunamo × Cloudflare</h1><div class="article-meta"><time class="post-date" datetime="2026-12-16"><svg class="meta-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2.5"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Dec 16, 2026</span></time><a class="post-date" href="https://github.com/FuTseYi/FuTseYi/edit/main/posts/yunamo-cloudflare-domain-redirect/index.md" target="_blank" rel="noopener noreferrer"><svg class="meta-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4Z"/></svg><em>Edit on GitHub</em></a></div><div class="post-tags"><a class="post-tag" href="/blog/tags/#tag-a5b966cdcb60"># Cloudflare</a><a class="post-tag" href="/blog/tags/#tag-8c3268ba47f8"># Cloudflare Pages</a><a class="post-tag" href="/blog/tags/#tag-3ddc21b1eaa5"># DNS</a><a class="post-tag" href="/blog/tags/#tag-d5d2bb7e07c2"># Yunamo</a></div></div><div class="article-toc-inline"><button class="article-toc-toggle" type="button" aria-expanded="false" aria-controls="article-toc-links">On this page</button><div class="article-toc-panel"><div class="article-toc-clip"><nav id="article-toc-links" aria-label="Article contents"><a href="#_1" class="toc-level-1">为什么分成两种接法</a><a href="#loccccloudflare-dns-redirect-rules" class="toc-level-1">.loc.cc：Cloudflare DNS + Redirect Rules</a><a href="#cmdpageyunamo-dns-cloudflare-pages" class="toc-level-1">.cmd.page：Yunamo DNS + Cloudflare Pages</a><a href="#cname" class="toc-level-1">踩坑：关掉「拉平 @ CNAME」</a><a href="#_2" class="toc-level-1">最终链路和验证</a><a href="#_3" class="toc-level-1">附：域名与账号备忘</a><a href="#_4" class="toc-level-1">参考资料</a></nav></div></div></div><article class="article" data-pagefind-body><p>刷 X 看到<a href="https://x.com/Jonnyhlkw/status/2133109888100581488" rel="noopener noreferrer" target="_blank">这篇帖子</a>，顺手去 Yunamo 注册了四个免费域名（<code>.loc.cc</code> 和 <code>.cmd.page</code>），全部做成个人主站 <a href="/">www.futseyi.com</a> 的备用跳转入口，不动现有的 GitHub Pages 配置。</p>
 <p>实际接 Cloudflare 时发现这两种后缀走的不是同一套方案，中间还踩了个「拉平 @ CNAME」的坑，下面把两套 302 重定向配置记下来。</p>
 <h3 id="_1">为什么分成两种接法</h3>
 <p>原本想把域名全托管到 Cloudflare DNS 统一配跳转，但 Cloudflare 添加独立区域时会校验 Public Suffix List（PSL）：<code>.loc.cc</code> 可以直接走独立区域激活，<code>.cmd.page</code> 不在 PSL 里，添加站点时直接被拒绝了。</p>
@@ -85,24 +85,24 @@ trey.ns.cloudflare.com
 <div aria-label="Data table" class="article-table" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th scope="col">类型</th>
-<th scope="col">名称</th>
-<th scope="col">内容</th>
-<th scope="col">代理状态</th>
+<th class="table-compact" scope="col">类型</th>
+<th class="table-compact" scope="col">名称</th>
+<th class="table-compact" scope="col">内容</th>
+<th class="table-compact" scope="col">代理状态</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>A</td>
-<td><code>@</code></td>
-<td><code>192.0.2.1</code></td>
-<td>Proxied</td>
+<td class="table-compact">A</td>
+<td class="table-compact"><code>@</code></td>
+<td class="table-compact"><code>192.0.2.1</code></td>
+<td class="table-compact">Proxied</td>
 </tr>
 <tr>
-<td>A</td>
-<td><code>www</code></td>
-<td><code>192.0.2.1</code></td>
-<td>Proxied</td>
+<td class="table-compact">A</td>
+<td class="table-compact"><code>www</code></td>
+<td class="table-compact"><code>192.0.2.1</code></td>
+<td class="table-compact">Proxied</td>
 </tr>
 </tbody>
 </table>
@@ -111,34 +111,34 @@ trey.ns.cloudflare.com
 <div aria-label="Data table" class="article-table" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th scope="col">参数</th>
-<th scope="col">配置</th>
+<th class="table-compact" scope="col">参数</th>
+<th class="table-label" scope="col">配置</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>名称</td>
-<td>Personal Website Redirect</td>
+<td class="table-compact">名称</td>
+<td class="table-label">Personal Website Redirect</td>
 </tr>
 <tr>
-<td>匹配条件</td>
-<td>All incoming requests</td>
+<td class="table-compact">匹配条件</td>
+<td class="table-label">All incoming requests</td>
 </tr>
 <tr>
-<td>类型</td>
-<td>Static</td>
+<td class="table-compact">类型</td>
+<td class="table-label">Static</td>
 </tr>
 <tr>
-<td>目标 URL</td>
-<td><code>https://www.futseyi.com/</code></td>
+<td class="table-compact">目标 URL</td>
+<td class="table-label"><code>https://www.futseyi.com/</code></td>
 </tr>
 <tr>
-<td>状态码</td>
-<td>302 Temporary Redirect</td>
+<td class="table-compact">状态码</td>
+<td class="table-label">302 Temporary Redirect</td>
 </tr>
 <tr>
-<td>保留查询字符串</td>
-<td>否</td>
+<td class="table-compact">保留查询字符串</td>
+<td class="table-label">否</td>
 </tr>
 </tbody>
 </table>
@@ -175,20 +175,20 @@ trey.ns.cloudflare.com
 <div aria-label="Data table" class="article-table" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th scope="col">类型</th>
-<th scope="col">名称</th>
-<th scope="col">内容</th>
-<th scope="col">TTL</th>
-<th scope="col">CDN</th>
+<th class="table-compact" scope="col">类型</th>
+<th class="table-compact" scope="col">名称</th>
+<th class="table-label" scope="col">内容</th>
+<th class="table-compact" scope="col">TTL</th>
+<th class="table-compact" scope="col">CDN</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>CNAME</td>
-<td><code>@</code></td>
-<td><code>web-redirect.pages.dev</code></td>
-<td>3600 秒</td>
-<td>仅 DNS</td>
+<td class="table-compact">CNAME</td>
+<td class="table-compact"><code>@</code></td>
+<td class="table-label"><code>web-redirect.pages.dev</code></td>
+<td class="table-compact">3600 秒</td>
+<td class="table-compact">仅 DNS</td>
 </tr>
 </tbody>
 </table>
@@ -234,31 +234,31 @@ sudo.cmd.page ─────┘
 <div aria-label="Data table" class="article-table" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th scope="col">域名</th>
-<th scope="col">接入方式</th>
-<th scope="col">注册账号前缀</th>
+<th class="table-compact" scope="col">域名</th>
+<th class="table-label" scope="col">接入方式</th>
+<th class="table-compact" scope="col">注册账号前缀</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="https://futseyi.loc.cc/" rel="noopener noreferrer" target="_blank">futseyi.loc.cc</a></td>
-<td>Cloudflare DNS + Redirect Rules</td>
-<td><code>tseyiglobal</code></td>
+<td class="table-compact"><a class="table-link-nowrap" href="https://futseyi.loc.cc/" rel="noopener noreferrer" target="_blank">futseyi.loc.cc</a></td>
+<td class="table-label">Cloudflare DNS + Redirect Rules</td>
+<td class="table-compact"><code>tseyiglobal</code></td>
 </tr>
 <tr>
-<td><a href="https://futseyi.cmd.page/" rel="noopener noreferrer" target="_blank">futseyi.cmd.page</a></td>
-<td>Yunamo DNS + Cloudflare Pages</td>
-<td><code>tseyilink</code></td>
+<td class="table-compact"><a href="https://futseyi.cmd.page/" rel="noopener noreferrer" target="_blank">futseyi.cmd.page</a></td>
+<td class="table-label">Yunamo DNS + Cloudflare Pages</td>
+<td class="table-compact"><code>tseyilink</code></td>
 </tr>
 <tr>
-<td><a href="https://shine.cmd.page/" rel="noopener noreferrer" target="_blank">shine.cmd.page</a></td>
-<td>Yunamo DNS + Cloudflare Pages</td>
-<td><code>futseyi</code></td>
+<td class="table-compact"><a class="table-link-nowrap" href="https://shine.cmd.page/" rel="noopener noreferrer" target="_blank">shine.cmd.page</a></td>
+<td class="table-label">Yunamo DNS + Cloudflare Pages</td>
+<td class="table-compact"><code>futseyi</code></td>
 </tr>
 <tr>
-<td><a href="https://sudo.cmd.page/" rel="noopener noreferrer" target="_blank">sudo.cmd.page</a></td>
-<td>Yunamo DNS + Cloudflare Pages</td>
-<td><code>tseyicontact</code></td>
+<td class="table-compact"><a class="table-link-nowrap" href="https://sudo.cmd.page/" rel="noopener noreferrer" target="_blank">sudo.cmd.page</a></td>
+<td class="table-label">Yunamo DNS + Cloudflare Pages</td>
+<td class="table-compact"><code>tseyicontact</code></td>
 </tr>
 </tbody>
 </table>

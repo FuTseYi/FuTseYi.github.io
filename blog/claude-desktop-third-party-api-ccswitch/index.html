@@ -39,9 +39,9 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     })();
   </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=69a278a5b227"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
-<script src="/assets/js/site.js?v=d1b4eb08485e" defer></script>
-<script src="/assets/js/atmosphere.js?v=aa42d2d209cd" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=f709f4b9e66b"><script src="/assets/js/swup.umd.js?v=fc010a639ff3" defer></script>
+<script src="/assets/js/site.js?v=c9abc550088b" defer></script>
+<script src="/assets/js/atmosphere.js?v=bd685ae6def5" defer></script>
 </head>
 <body class="blog-page article-page">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -69,7 +69,7 @@
     </nav>
   </div>
 </header>
-<main class="blog-container wrap" id="main"><div class="article-layout"><div class="article-main"><a class="back-link" href="/blog/"><span class="link-arrow link-arrow-left" aria-hidden="true"></span>All posts</a><div class="article-head"><span class="blog-kicker">BLOG & NOTES</span><h1>Claude Desktop 第三方模型接入：CC Switch 配置实践</h1><div class="article-meta"><time class="post-date" datetime="2026-04-30">Apr 30, 2026</time><a class="post-date" href="https://github.com/FuTseYi/FuTseYi/edit/main/posts/claude-desktop-third-party-api-ccswitch/index.md" target="_blank" rel="noopener noreferrer"><em>Edit on GitHub</em></a></div><div class="post-tags"><a class="post-tag" href="/blog/tags/#tag-c0f8a6bc2e30"># Claude Desktop</a><a class="post-tag" href="/blog/tags/#tag-e5567c51831c"># CC Switch</a><a class="post-tag" href="/blog/tags/#tag-2b8939917b6a"># DeepSeek</a><a class="post-tag" href="/blog/tags/#tag-370515d5b19f"># LLM</a></div></div><div class="article-toc-inline"><button class="article-toc-toggle" type="button" aria-expanded="false" aria-controls="article-toc-links">On this page</button><div class="article-toc-panel"><div class="article-toc-clip"><nav id="article-toc-links" aria-label="Article contents"><a href="#_1" class="toc-level-1">先分清两套链路</a><a href="#1-ccswitch" class="toc-level-1">1. 先在 ccswitch 开本地路由</a><a href="#2-claude-desktop-gateway" class="toc-level-1">2. 配置 Claude Desktop 的 Gateway</a><a href="#3-reg-inferencemodels-v1models-404" class="toc-level-1">3. 导出 .reg 手动补 inferenceModels（解决 /v1/models 404）</a><a href="#_2" class="toc-level-1">几个容易踩的细节</a><a href="#haiku-sonnet-opus" class="toc-level-2">haiku / sonnet / opus 只是槽位别名</a><a href="#1m-http-400" class="toc-level-2">模型名里的 [1m] 后缀和 HTTP 400</a><a href="#thinking-false" class="toc-level-2">thinking: false 不用一上来就加</a><a href="#ccswitch" class="toc-level-1">确认请求真的走了 ccswitch</a></nav></div></div></div><article class="article" data-pagefind-body><p>想让 Claude Desktop 也能像 Claude Code 一样，通过 ccswitch 切不同的第三方模型 API 用。主要参考了 LINUX DO 上 sandleft 佬的这篇教程：<a href="https://linux.do/t/topic/2032344" rel="noopener noreferrer" target="_blank">《如何用功能更强大更美观的 claude 桌面端替代 cli 还能随意切换模型？》</a>。</p>
+<main class="blog-container wrap" id="main"><div class="article-layout"><div class="article-main"><a class="back-link" href="/blog/"><span class="link-arrow link-arrow-left" aria-hidden="true"></span>All posts</a><div class="article-head"><h1>Claude Desktop 第三方模型接入：CC Switch 配置实践</h1><div class="article-meta"><time class="post-date" datetime="2026-04-30"><svg class="meta-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2.5"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Apr 30, 2026</span></time><a class="post-date" href="https://github.com/FuTseYi/FuTseYi/edit/main/posts/claude-desktop-third-party-api-ccswitch/index.md" target="_blank" rel="noopener noreferrer"><svg class="meta-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4Z"/></svg><em>Edit on GitHub</em></a></div><div class="post-tags"><a class="post-tag" href="/blog/tags/#tag-c0f8a6bc2e30"># Claude Desktop</a><a class="post-tag" href="/blog/tags/#tag-e5567c51831c"># CC Switch</a><a class="post-tag" href="/blog/tags/#tag-2b8939917b6a"># DeepSeek</a><a class="post-tag" href="/blog/tags/#tag-370515d5b19f"># LLM</a></div></div><div class="article-toc-inline"><button class="article-toc-toggle" type="button" aria-expanded="false" aria-controls="article-toc-links">On this page</button><div class="article-toc-panel"><div class="article-toc-clip"><nav id="article-toc-links" aria-label="Article contents"><a href="#_1" class="toc-level-1">先分清两套链路</a><a href="#1-ccswitch" class="toc-level-1">1. 先在 ccswitch 开本地路由</a><a href="#2-claude-desktop-gateway" class="toc-level-1">2. 配置 Claude Desktop 的 Gateway</a><a href="#3-reg-inferencemodels-v1models-404" class="toc-level-1">3. 导出 .reg 手动补 inferenceModels（解决 /v1/models 404）</a><a href="#_2" class="toc-level-1">几个容易踩的细节</a><a href="#haiku-sonnet-opus" class="toc-level-2">haiku / sonnet / opus 只是槽位别名</a><a href="#1m-http-400" class="toc-level-2">模型名里的 [1m] 后缀和 HTTP 400</a><a href="#thinking-false" class="toc-level-2">thinking: false 不用一上来就加</a><a href="#ccswitch" class="toc-level-1">确认请求真的走了 ccswitch</a></nav></div></div></div><article class="article" data-pagefind-body><p>想让 Claude Desktop 也能像 Claude Code 一样，通过 ccswitch 切不同的第三方模型 API 用。主要参考了 LINUX DO 上 sandleft 佬的这篇教程：<a href="https://linux.do/t/topic/2032344" rel="noopener noreferrer" target="_blank">《如何用功能更强大更美观的 claude 桌面端替代 cli 还能随意切换模型？》</a>。</p>
 <p>原教程把核心思路讲得很明白：<strong>让 Claude Desktop 通过官方 3P Gateway 连到 ccswitch 的本地路由，再由 ccswitch 转发给当前选中的 Provider。</strong> 不过我实际照着配的时候还是踩了几个坑，尤其是：</p>
 <div class="codehilite"><pre><span></span><code>Gateway returned HTTP 400
 Gateway returned HTTP 404
@@ -111,14 +111,22 @@ Gateway auth scheme = bearer
 <p>绕过办法是在 Windows 注册表里手动把模型列表写进去：</p>
 <ol>
 <li>在上面填好 Gateway 表单后，点右下角 <strong>Export</strong> 导出 <code>.reg</code> 文件。</li>
-<li>用记事本打开，找到 <code>[HKEY_CURRENT_USER\SOFTWARE\Policies\Claude]</code>，在下面补一行：
-   <code>reg
-   "inferenceModels"="[\"haiku\",\"sonnet\",\"opus\"]"</code>
-   只想先测单个模型的话，也可以先写 <code>"inferenceModels"="[\"sonnet\"]"</code>。</li>
-<li>保存后双击导入，或者在 PowerShell 里跑：
-   <code>powershell
-   reg import "C:\path\to\your.reg"</code></li>
-<li>从系统托盘<strong>彻底退出</strong> Claude Desktop（不要只关窗口），再重新打开。</li>
+<li>
+<p>用记事本打开，找到 <code>[HKEY_CURRENT_USER\SOFTWARE\Policies\Claude]</code>，在下面补一行：</p>
+<div data-lang="reg" class="codehilite"><pre><span></span><code>"inferenceModels"="[\"haiku\",\"sonnet\",\"opus\"]"
+</code></pre></div>
+
+<p>只想先测单个模型的话，也可以先写 <code>"inferenceModels"="[\"sonnet\"]"</code>。</p>
+</li>
+<li>
+<p>保存后双击导入，或者在 PowerShell 里跑：</p>
+<div data-lang="PowerShell" class="codehilite"><pre><span></span><code><span class="n">reg</span> <span class="n">import</span> <span class="s2">"C:\path\to\your.reg"</span>
+</code></pre></div>
+
+</li>
+<li>
+<p>从系统托盘<strong>彻底退出</strong> Claude Desktop（不要只关窗口），再重新打开。</p>
+</li>
 </ol>
 <p>重启后别只盯着设置页的 Check again，直接新开一个会话发消息测试，能正常回复就说明通了。</p>
 <h3 id="_2">几个容易踩的细节</h3>
