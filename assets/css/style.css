@@ -975,7 +975,7 @@ html:not(.js) .search-open,html:not(.js) .search-dialog{display:none}
 .article a:not(:has(img)){color:var(--accent);background-image:none;text-decoration-line:underline;text-decoration-thickness:1.25px;text-underline-offset:.24em;text-decoration-skip-ink:auto;text-decoration-color:color-mix(in srgb,var(--accent) 36%,transparent);transition:color .16s ease,text-decoration-color .16s ease}
 .article a:not(:has(img)):is(:where(html:not(.touch-input)) :hover,:active,:focus-visible){color:var(--gold-ink);text-decoration-color:color-mix(in srgb,var(--gold) 88%,transparent)}
 .article a > code{color:inherit;border-color:color-mix(in srgb,currentColor 24%,transparent)}
-.article img{display:block;width:auto;max-width:100%;max-height:min(70vh,640px);height:auto;margin-inline:auto;border-radius:10px;border:1px solid var(--article-border)}
+.article img{display:block;width:auto;max-width:100%;max-height:min(60vh,500px);height:auto;margin-inline:auto;border-radius:10px}
 .article figure{margin:28px 0;text-align:center}
 .article figure img{max-height:none}
 .article figcaption{margin-top:10px;color:var(--ink-faint);font-size:13px;line-height:1.6;text-align:center}
