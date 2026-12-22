@@ -719,13 +719,7 @@ OneDrive
 &lt;li&gt;顺手清一遍重复项、死链和已经不需要的旧文件夹。&lt;/li&gt;
 &lt;li&gt;给常用浏览器装上 Raindrop 扩展，以后新收藏都直接存进去。&lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;刚切过去的时候我没急着删浏览器原来的书签，先并行用了一阵，确认该迁的都在、搜索也顺手，再彻底把 Raindrop 当主入口。平时隔一段时间也会导出一份备份文件留底，毕竟攒了这么久的网页索引，手里有一份本地副本总踏实些。&lt;/p&gt;</content:encoded></item><item><title>Codex Browser 与 Computer Use 网络异常排查</title><link>https://www.futseyi.com/blog/codex-browser-computer-use-network-issue/</link><guid isPermaLink="true">https://www.futseyi.com/blog/codex-browser-computer-use-network-issue/</guid><pubDate>Sat, 26 Sep 2026 00:00:00 +0000</pubDate><description>用 Codex 桌面端的 Browser 和 Computer Use 功能时，遇到一个奇怪的网络报错：平时开着 Clash Verge 上网、查资料都没问题，但一跑自动化任务就发不出请求，直接报：</description><content:encoded>&lt;p&gt;用 Codex 桌面端的 Browser 和 Computer Use 功能时，遇到一个奇怪的网络报错：平时开着 Clash Verge 上网、查资料都没问题，但一跑自动化任务就发不出请求，直接报：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;nodeRepl.fetch request failed
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
-
-&lt;p&gt;一开始我还以为是 Codex 服务挂了或者浏览器环境出了问题。后来反应过来，我当时 Clash Verge 只开了系统代理，没开 TUN 模式。&lt;/p&gt;
-&lt;p&gt;普通浏览器会按系统代理走流量，但桌面应用里拉起来的独立进程或自动化组件不一定认系统代理——所以才会出现浏览器正常访问、Codex 这边却 fetch 失败的反差。&lt;/p&gt;
-&lt;p&gt;最后解决起来也很简单：直接在 Clash Verge 里把 &lt;strong&gt;TUN 模式&lt;/strong&gt;打开，让虚拟网卡直接接管流量，再重新跑一遍 Browser / Computer Use，&lt;code&gt;nodeRepl.fetch request failed&lt;/code&gt; 就消失了，功能也恢复正常。&lt;/p&gt;</content:encoded></item><item><title>Windows 代理环境下 OneDrive 登录异常排查</title><link>https://www.futseyi.com/blog/onedrive-proxy-login-uwp/</link><guid isPermaLink="true">https://www.futseyi.com/blog/onedrive-proxy-login-uwp/</guid><pubDate>Thu, 24 Sep 2026 00:00:00 +0000</pubDate><description>在 Windows 下挂代理时，碰到了一个很烦的情况：浏览器打开微软官网完全正常，但 OneDrive 就是登不上去。</description><content:encoded>&lt;p&gt;在 Windows 下挂代理时，碰到了一个很烦的情况：浏览器打开微软官网完全正常，但 OneDrive 就是登不上去。&lt;/p&gt;
+&lt;p&gt;刚切过去的时候我没急着删浏览器原来的书签，先并行用了一阵，确认该迁的都在、搜索也顺手，再彻底把 Raindrop 当主入口。平时隔一段时间也会导出一份备份文件留底，毕竟攒了这么久的网页索引，手里有一份本地副本总踏实些。&lt;/p&gt;</content:encoded></item><item><title>Windows 代理环境下 OneDrive 登录异常排查</title><link>https://www.futseyi.com/blog/onedrive-proxy-login-uwp/</link><guid isPermaLink="true">https://www.futseyi.com/blog/onedrive-proxy-login-uwp/</guid><pubDate>Thu, 24 Sep 2026 00:00:00 +0000</pubDate><description>在 Windows 下挂代理时，碰到了一个很烦的情况：浏览器打开微软官网完全正常，但 OneDrive 就是登不上去。</description><content:encoded>&lt;p&gt;在 Windows 下挂代理时，碰到了一个很烦的情况：浏览器打开微软官网完全正常，但 OneDrive 就是登不上去。&lt;/p&gt;
 &lt;p&gt;折腾了一圈才想起来是 UWP / AppContainer 网络隔离的锅。Windows 默认禁止这类应用访问本机回环地址，而本地代理就监听在回环上，所以浏览器能正常走代理，到了走系统认证流程的微软应用就卡住了。&lt;/p&gt;
 &lt;p&gt;我用的是 Clash Verge，自带 UWP 环回豁免工具，按下面几步处理完就正常了：&lt;/p&gt;
 &lt;ol&gt;
@@ -738,23 +732,7 @@ OneDrive
 &lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;Microsoft.AAD.BrokerPlugin
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
-&lt;p&gt;微软系的登录并不是全由 OneDrive 主程序自己完成的，弹窗和身份验证这一步会交给系统的账号认证组件去跑。如果只折腾 OneDrive 本体，漏掉这个组件，登录流程还是会卡住。把它和“邮件和日历”一起加进回环豁免、重启应用之后，登录就能顺畅走代理了。&lt;/p&gt;</content:encoded></item><item><title>Clash Verge 校园网代理连接异常排查</title><link>https://www.futseyi.com/blog/clash-verge-campus-network-proxy/</link><guid isPermaLink="true">https://www.futseyi.com/blog/clash-verge-campus-network-proxy/</guid><pubDate>Thu, 24 Sep 2026 00:00:00 +0000</pubDate><description>同一台电脑、同一份 Clash Verge 配置，连手机热点时代理节点都好好的，切回校园网之后突然大面积连不上。</description><content:encoded>&lt;p&gt;同一台电脑、同一份 Clash Verge 配置，连手机热点时代理节点都好好的，切回校园网之后突然大面积连不上。&lt;/p&gt;
-&lt;p&gt;当时先确认了一下基本情况：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;连手机热点，代理节点正常。&lt;/li&gt;
-&lt;li&gt;连校园网且关掉代理，国内网站能正常打开。&lt;/li&gt;
-&lt;li&gt;连校园网打开 Clash Verge（&lt;strong&gt;TUN 关闭、系统代理开启&lt;/strong&gt;），不少节点直接报错。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;翻日志的时候看到一条类似的记录：&lt;/p&gt;
-&lt;div class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;[TCP] dial DIRECT (match RuleSet/cn)
-127.0.0.1:9397 --&amp;gt; p207-ckdatabase.icloud.com.cn:443
-error: dial tcp 36.110.170.240:443:
-connectex: A socket operation was attempted to an unreachable network
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
-
-&lt;p&gt;这条日志本身命中的是 &lt;code&gt;RuleSet/cn&lt;/code&gt; 的直连（&lt;code&gt;dial DIRECT&lt;/code&gt;），说明校园网这边在切换网络后的路由或出口上就有异常；再加上手机热点下同一批节点能正常连，基本排除了订阅失效的可能。我之前在校园网也折腾过 TUN 模式和 UWP 环回工具，一开始怕是配置改乱了，但忍住没去重置全部规则。&lt;/p&gt;
-&lt;p&gt;最后管用的操作反而很直接：切到校园网之后，&lt;strong&gt;完全退出 Clash Verge&lt;/strong&gt;，再重新启动客户端，等节点和连接状态重新加载出来。&lt;/p&gt;
-&lt;p&gt;重启之后，一批节点就恢复正常了。虽然校园网下可用的节点还是比手机热点少一些，但至少能正常用了。遇到从热点切校园网后节点大面积连不上的情况，先别急着刷订阅或重置配置，彻底退出客户端重开往往更直接。&lt;/p&gt;</content:encoded></item><item><title>土区 Apple ID 订阅 ChatGPT Plus</title><link>https://www.futseyi.com/blog/turkey-apple-id-chatgpt-plus/</link><guid isPermaLink="true">https://www.futseyi.com/blog/turkey-apple-id-chatgpt-plus/</guid><pubDate>Sat, 16 May 2026 00:00:00 +0000</pubDate><description>最近重新折腾了一遍土耳其区 Apple ID，从注册账号、买礼品卡充值，到在 iPhone 上直接内购订阅 ChatGPT Plus 全部走通了，顺便还把这个土区号拉进了国区 Apple 家庭，方便以后共享土区 iCloud。整套流程跑下来比预想的稳，把完整步骤和几个容易卡住的地方记一下。</description><content:encoded>&lt;p&gt;最近重新折腾了一遍土耳其区 Apple ID，从注册账号、买礼品卡充值，到在 iPhone 上直接内购订阅 ChatGPT Plus 全部走通了，顺便还把这个土区号拉进了国区 Apple 家庭，方便以后共享土区 iCloud。整套流程跑下来比预想的稳，把完整步骤和几个容易卡住的地方记一下。&lt;/p&gt;
+&lt;p&gt;微软系的登录并不是全由 OneDrive 主程序自己完成的，弹窗和身份验证这一步会交给系统的账号认证组件去跑。如果只折腾 OneDrive 本体，漏掉这个组件，登录流程还是会卡住。把它和“邮件和日历”一起加进回环豁免、重启应用之后，登录就能顺畅走代理了。&lt;/p&gt;</content:encoded></item><item><title>土区 Apple ID 订阅 ChatGPT Plus</title><link>https://www.futseyi.com/blog/turkey-apple-id-chatgpt-plus/</link><guid isPermaLink="true">https://www.futseyi.com/blog/turkey-apple-id-chatgpt-plus/</guid><pubDate>Sat, 16 May 2026 00:00:00 +0000</pubDate><description>最近重新折腾了一遍土耳其区 Apple ID，从注册账号、买礼品卡充值，到在 iPhone 上直接内购订阅 ChatGPT Plus 全部走通了，顺便还把这个土区号拉进了国区 Apple 家庭，方便以后共享土区 iCloud。整套流程跑下来比预想的稳，把完整步骤和几个容易卡住的地方记一下。</description><content:encoded>&lt;p&gt;最近重新折腾了一遍土耳其区 Apple ID，从注册账号、买礼品卡充值，到在 iPhone 上直接内购订阅 ChatGPT Plus 全部走通了，顺便还把这个土区号拉进了国区 Apple 家庭，方便以后共享土区 iCloud。整套流程跑下来比预想的稳，把完整步骤和几个容易卡住的地方记一下。&lt;/p&gt;
 &lt;p&gt;选土区主要图订阅便宜、礼品卡好买，而且 &lt;strong&gt;ChatGPT 登录账号不需要跟着换土区&lt;/strong&gt;——只有付款用的 Apple ID 需要是土区，平时用自己原来的 GPT 账号登录就行。&lt;/p&gt;
 &lt;h3 id="_1"&gt;前期准备&lt;/h3&gt;
 &lt;ul&gt;
@@ -987,84 +965,7 @@ model = 实际上游模型
 status_code = 200
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
-&lt;p&gt;再次感谢 LINUX DO 的 sandleft 佬分享的原方案。&lt;/p&gt;</content:encoded></item><item><title>傅氏祖厝重建落成记：一生难忘，仅此一次</title><link>https://www.futseyi.com/blog/fushi-zucuo-2026/</link><guid isPermaLink="true">https://www.futseyi.com/blog/fushi-zucuo-2026/</guid><pubDate>Tue, 20 Jan 2026 00:00:00 +0000</pubDate><description>男： 尊敬的各位领导、各位嘉宾。</description><content:encoded>&lt;h2 id="_1"&gt;傅氏傅厝井朵桥祖厝重建落成庆典主持词&lt;/h2&gt;
-&lt;h3 id="_2"&gt;开场白&lt;/h3&gt;
-&lt;p&gt;&lt;strong&gt;男：&lt;/strong&gt; 尊敬的各位领导、各位嘉宾。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;女：&lt;/strong&gt; 亲爱的宗亲长辈、姑姑姑丈。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;合：&lt;/strong&gt; 大家好！&lt;/p&gt;
-&lt;h4 id="_3"&gt;自我介绍&lt;/h4&gt;
-&lt;p&gt;&lt;strong&gt;男：&lt;/strong&gt; 非常感谢各位拨冗莅临。今天由我们两位后辈担任主持，与大家共同见证祖厝落成之喜。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;男：&lt;/strong&gt; 我是主持人xxx，来自xxx，今日与诸位同堂共贺，倍感荣幸。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;女：&lt;/strong&gt; 我是主持人xxx，来自xxx，谢各位宗亲长辈、嘉宾朋友莅临共襄盛举。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;男：&lt;/strong&gt; 岁律回周，家道昌隆。今日，我们怀着无比崇敬与喜悦的心情，相聚在这里，共同迎来傅氏傅厝井朵桥祖厝华堂落成、光耀门楣的荣耀时刻！&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;女：&lt;/strong&gt; 回望往昔，我们的祖厝历经四百五十余载岁月风霜。它曾一度断壁残垣、瓦砾覆苔，承载着几多沧桑。而今，在族人共同努力下，这座精神家园终于重焕生机。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;男：&lt;/strong&gt; 看着眼前焕然一新的祖厝，红墙黛瓦，飞檐翘角，锣鼓声声里满是喜庆。我知道，这一砖一瓦，都凝聚着海内外宗亲的心血与汗水；这一梁一柱，都承载着长辈们对故土的眷恋，对家族根脉的守护与期盼。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;女：&lt;/strong&gt; 从提议重建到踊跃捐资，从献策出力到用心督造，长辈们用行动告诉我们，什么是血脉相连，什么是众志成城。祖厝是我们傅氏家族的根，是安放乡愁的港湾，更是传承家风的课堂。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;男：&lt;/strong&gt; 作为晚辈，我们是家族故事的倾听者，更要做家族精神的传承人。往后，我们会铭记长辈们的教诲，把这份团结奋进、尊祖敬宗的情怀刻在心里，努力成长，为家族争光，让傅氏家风代代相传，生生不息！&lt;/p&gt;
-&lt;hr /&gt;
-&lt;h3 id="_4"&gt;代表发言&lt;/h3&gt;
-&lt;p&gt;&lt;strong&gt;女：&lt;/strong&gt; 祖厝的落成，离不开宗亲们的慷慨解囊，更离不开筹委会的奔波操劳。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;男：&lt;/strong&gt; 正如古话所说，“众志成城”。在修建过程中，大家联络宗亲、筹措资金，无怨无悔，才有了今日的壮观景象。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;女：&lt;/strong&gt; 下面，我们要邀请出几位重要嘉宾进行发言。首先，有请傅氏傅厝井朵桥祖厝筹委会主任——傅文生先生上台致辞！掌声欢迎！&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;【傅文生先生发言】&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;&lt;strong&gt;男：&lt;/strong&gt; 感谢傅文生主任，掌声欢送傅主任入座。下面，有请朵桥村委会主任——傅鑫泉先生上台发言！&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;【傅鑫泉先生发言】&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;&lt;strong&gt;女：&lt;/strong&gt; 感谢傅鑫泉主任，掌声欢送傅主任入座。傅氏血脉同源，有请福建省姓氏源流研究会傅氏委员会秘书长——傅湘进先生上台致辞！&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;【傅湘进先生发言】&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;&lt;strong&gt;男：&lt;/strong&gt; 感谢傅湘进秘书长的发言，掌声欢送傅秘书长入座。最后有请傅厝井宗亲代表——傅乌番先生发言！&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;【傅乌番先生发言】&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;&lt;strong&gt;女：&lt;/strong&gt; 感谢您的发言，让我们掌声欢送傅乌番先生入座。感谢代表们的精彩发言。字字句句都充满了对先祖的敬畏和对家族未来的美好憧憬。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;男：&lt;/strong&gt; 同时也感谢宗亲长辈们的嘱托。看着这座倾注海内外宗亲心血的华堂，我们深感责任重大。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;女：&lt;/strong&gt; 长辈们众志成城的行动就是最好的教科书，我们必当将教诲转化为奋斗动力，精进学业、扎实工作。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;男：&lt;/strong&gt; 请长辈放心，晚辈必铭记“忠、孝、廉、节”祖训，用实际行动传承家风。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;女：&lt;/strong&gt; 是的，我们作为后辈定当努力成长、刻苦奋斗、为家族争光！&lt;/p&gt;
-&lt;hr /&gt;
-&lt;h3 id="_5"&gt;表演环节&lt;/h3&gt;
-&lt;p&gt;&lt;strong&gt;男：&lt;/strong&gt; 感恩的心，化作了建设的动力；而喜悦的心，则要通过歌舞来尽情表达。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;女：&lt;/strong&gt; 让我们在欢快的节奏中，感受傅氏家族生机勃勃、欣欣向荣的气象，用精彩的表演为祖厝的落成增光添彩。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;男：&lt;/strong&gt; 下面，请欣赏表演《……》，让我们在鼓乐声中迎接福气、迎接好运！&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;【表演开始】&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;hr /&gt;
-&lt;h3 id="_6"&gt;敬酒环节&lt;/h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;注：敬酒环节安排在上第五份菜前。&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;&lt;strong&gt;男：&lt;/strong&gt; 尊敬的各位来宾、各位宗亲长辈，各位姑姑、姑丈，今日高朋满座，血脉相连，情深意重。此刻，让我们用热烈的掌声，有请宗亲代表带着傅氏家族的祝福为我们举杯祝酒，共话情谊，同贺庆典！掌声有请！&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;【宗亲代表祝酒】&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;&lt;strong&gt;男：&lt;/strong&gt; 礼毕乐起，让我们把所有的喜悦与感激都融进这浓浓的美酒之中。请各位嘉宾、各位宗亲、各位金姑，共同举杯！&lt;/p&gt;
-&lt;h4 id="_7"&gt;第一杯酒：敬贵客临门&lt;/h4&gt;
-&lt;p&gt;&lt;strong&gt;男：&lt;/strong&gt; 尊敬的各位嘉宾、各位宗亲、各位金姑们：这第一杯，敬在场的每一位！感恩大家百忙之中拨冗前来，与我们共同见证傅氏傅厝井朵桥祖厝竣工庆典的荣耀时刻！&lt;/p&gt;
-&lt;p&gt;让我们共同举杯——这一杯，敬贵客临门！&lt;/p&gt;
-&lt;p&gt;谢谢各位！请大家先轻轻落杯、稍作回味。&lt;/p&gt;
-&lt;p&gt;有了贵客到场，更有家族同心，才成就今日盛典；第二杯，我们敬“同心同德”。&lt;/p&gt;
-&lt;h4 id="_8"&gt;第二杯酒：敬家族同心&lt;/h4&gt;
-&lt;p&gt;&lt;strong&gt;女：&lt;/strong&gt; 这一杯，专敬傅氏海内外宗亲、各位金姑！感恩大家同心同德、携手并肩，才有了今天祖厝的雕梁画栋、焕然一新！祝愿傅氏家族枝繁叶茂、英才辈出，时代荣昌！&lt;/p&gt;
-&lt;p&gt;请大家再次举杯——这一杯，敬家族同心！&lt;/p&gt;
-&lt;p&gt;感谢大家！这一杯敬的是团结，也敬的是传承。&lt;/p&gt;
-&lt;p&gt;接下来第三杯，我们把祝福送给每一位来宾、每一个家庭，也把好日子敬向未来。&lt;/p&gt;
-&lt;h4 id="_9"&gt;第三杯酒：敬美好未来&lt;/h4&gt;
-&lt;p&gt;&lt;strong&gt;男：&lt;/strong&gt; 这最后一杯，敬所有来宾、宗亲与金姑们！衷心祝愿大家阖家欢乐、事业兴旺、如意安康、越来越顺！&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;女：&lt;/strong&gt; 请大家满杯。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;合：&lt;/strong&gt; 让我们干杯！敬美好未来！&lt;/p&gt;
-&lt;hr /&gt;
-&lt;h3 id="_10"&gt;结尾&lt;/h3&gt;
-&lt;p&gt;&lt;strong&gt;男：&lt;/strong&gt; 宏图大展，家族常兴。今天的庆典虽然渐入尾声，但傅氏家族奋斗不息的精神将永远传承。祖厝的落成是一个新的起点。它将像一盏明灯，指引着我们每一位傅氏子孙铭记祖训，砥砺前行。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;女：&lt;/strong&gt; 往后，我们会铭记长辈们的教诲，把这份团结奋进、尊祖敬宗的情怀刻在心里，努力成长，为家族争光，让傅氏家风代代相传，生生不息！&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;男：&lt;/strong&gt; 再次感谢各位宗亲、朋友们的厚爱与到来。祝愿大家事业兴旺、阖家幸福！&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;女：&lt;/strong&gt; 傅氏傅厝井朵桥祖厝重建落成庆典，到此圆满结束！&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;合：&lt;/strong&gt; 谢谢大家！&lt;/p&gt;</content:encoded></item><item><title>Waline 邮件通知配置：iCloud 与 Gmail</title><link>https://www.futseyi.com/blog/waline-email-notifications/</link><guid isPermaLink="true">https://www.futseyi.com/blog/waline-email-notifications/</guid><pubDate>Sun, 12 Oct 2025 00:00:00 +0000</pubDate><description>给博客配完 Waline 评论之后，顺手把邮件通知也接上了，这样有人留言或回复时不用老去后台翻。我分别试过 iCloud 和 Gmail 两种发信方案，环境变量都在 Vercel 里改完重新部署就行，把具体参数和几个避坑点记一下。</description><content:encoded>&lt;p&gt;给博客配完 Waline 评论之后，顺手把邮件通知也接上了，这样有人留言或回复时不用老去后台翻。我分别试过 iCloud 和 Gmail 两种发信方案，环境变量都在 Vercel 里改完重新部署就行，把具体参数和几个避坑点记一下。&lt;/p&gt;
+&lt;p&gt;再次感谢 LINUX DO 的 sandleft 佬分享的原方案。&lt;/p&gt;</content:encoded></item><item><title>Waline 邮件通知配置：iCloud 与 Gmail</title><link>https://www.futseyi.com/blog/waline-email-notifications/</link><guid isPermaLink="true">https://www.futseyi.com/blog/waline-email-notifications/</guid><pubDate>Sun, 12 Oct 2025 00:00:00 +0000</pubDate><description>给博客配完 Waline 评论之后，顺手把邮件通知也接上了，这样有人留言或回复时不用老去后台翻。我分别试过 iCloud 和 Gmail 两种发信方案，环境变量都在 Vercel 里改完重新部署就行，把具体参数和几个避坑点记一下。</description><content:encoded>&lt;p&gt;给博客配完 Waline 评论之后，顺手把邮件通知也接上了，这样有人留言或回复时不用老去后台翻。我分别试过 iCloud 和 Gmail 两种发信方案，环境变量都在 Vercel 里改完重新部署就行，把具体参数和几个避坑点记一下。&lt;/p&gt;
 &lt;p&gt;&lt;img alt="2025-10-12_21-48-58.png" src="https://www.futseyi.com/blog/waline-email-notifications/assets/20251012214915497.jpg" loading="lazy" decoding="async"  width="1314" height="530" /&gt;&lt;/p&gt;
 &lt;p&gt;&lt;img alt="2025-10-12_21-46-08.png" src="https://www.futseyi.com/blog/waline-email-notifications/assets/20251012214611993.jpg" loading="lazy" decoding="async"  width="2166" height="730" /&gt;&lt;/p&gt;
 &lt;h3 id="icloud"&gt;iCloud 邮箱配置&lt;/h3&gt;
@@ -1719,160 +1620,120 @@ const walineClientConfig = JSON.stringify({
 &lt;/li&gt;
 &lt;/ol&gt;
 &lt;h2 id="_10"&gt;参考链接&lt;/h2&gt;
-&lt;p&gt;&lt;a href="https://blog.csdn.net/qq_51173321/article/details/126287293" rel="noopener noreferrer" target="_blank"&gt;vscode优化使用体验篇（设置 | 插件）_vscode如何开启高帧率-CSDN博客&lt;/a&gt;&lt;/p&gt;</content:encoded></item><item><title>YOLOv7 在 RK3588 上的部署与多线程优化</title><link>https://www.futseyi.com/blog/yolo-v7-rk3588-deployment/</link><guid isPermaLink="true">https://www.futseyi.com/blog/yolo-v7-rk3588-deployment/</guid><pubDate>Sun, 27 Jul 2025 00:00:00 +0000</pubDate><description>YOLOv7 在 RK3588 上的部署与多线程优化</description><content:encoded>&lt;p&gt;&lt;img alt="rk3588s" src="https://www.futseyi.com/blog/yolo-v7-rk3588-deployment/assets/rk3588s.jpg" loading="lazy" decoding="async"  width="4024" height="3018" /&gt;&lt;/p&gt;
-&lt;h3 id="yolo7"&gt;多线程 YOLO7&lt;/h3&gt;
+&lt;p&gt;&lt;a href="https://blog.csdn.net/qq_51173321/article/details/126287293" rel="noopener noreferrer" target="_blank"&gt;vscode优化使用体验篇（设置 | 插件）_vscode如何开启高帧率-CSDN博客&lt;/a&gt;&lt;/p&gt;</content:encoded></item><item><title>YOLOv7 与 YOLO11 在 RK3588 上的部署与多线程优化</title><link>https://www.futseyi.com/blog/yolo-rk3588-deployment/</link><guid isPermaLink="true">https://www.futseyi.com/blog/yolo-rk3588-deployment/</guid><pubDate>Sun, 27 Jul 2025 00:00:00 +0000</pubDate><description>YOLOv7 与 YOLO11 在 RK3588 上的部署与多线程优化</description><content:encoded>&lt;p&gt;&lt;img alt="RK3588S 开发板" src="https://www.futseyi.com/blog/yolo-rk3588-deployment/assets/rk3588s.jpg" loading="lazy" decoding="async"  width="4024" height="3018" /&gt;&lt;/p&gt;
+&lt;p&gt;这篇记录在 RK3588 / RK3588S 上部署 YOLOv7 与 YOLO11 并做多线程优化的实操步骤。板端局域网直连调试和 NPU 状态查看两边通用；具体部署路径不同——YOLOv7 走的是主机端用 &lt;code&gt;rknn-toolkit2 1.5.2&lt;/code&gt; 转模型 + 板端 C++ 多线程推理，YOLO11 则是直接在板端配 Conda 环境并用 &lt;code&gt;rknn-toolkit2 2.3.0&lt;/code&gt; 完成转换与推理。&lt;/p&gt;
+&lt;h3 id="npu"&gt;通用准备：局域网调试与 NPU 状态查看&lt;/h3&gt;
+&lt;h4 id="_1"&gt;网线直连与共享网络&lt;/h4&gt;
+&lt;p&gt;用网线直连笔记本的以太网口与 RK3588 的以太网口，在 Windows 上开启“Internet 连接共享”(ICS)，把 Wi-Fi 共享到以太网：&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;8 个并行线程&lt;/li&gt;
-&lt;li&gt;8 个模型实例并行&lt;/li&gt;
-&lt;li&gt;同时处理 8 帧&lt;/li&gt;
-&lt;li&gt;实时视频流&lt;/li&gt;
-&lt;li&gt;摄像头/视频文件&lt;/li&gt;
-&lt;li&gt;RTMP/RTSP 推流&lt;/li&gt;
-&lt;li&gt;GPIO + 串口&lt;/li&gt;
-&lt;li&gt;高帧率实时处理&lt;/li&gt;
+&lt;li&gt;右键 Wi-Fi → 属性 → 切换到“共享”选项卡&lt;/li&gt;
+&lt;li&gt;勾选“允许其他网络用户通过此计算机的 Internet 连接来连接”&lt;/li&gt;
 &lt;/ul&gt;
-&lt;blockquote&gt;
-&lt;p&gt;在此方案上修改 &lt;a href="https://github.com/leafqycc/rknn-cpp-Multithreading" rel="noopener noreferrer" target="_blank"&gt;GitHub - leafqycc/rknn-cpp-Multithreading&lt;/a&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;h2 id="_1"&gt;局域网内调试&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;用网线直连笔记本的以太网口与 RK3588 的以太网口&lt;/p&gt;
-&lt;p&gt;在 Windows 开启“Internet 连接共享”(ICS)，把 Wi‑Fi 共享到以太网&lt;/p&gt;
+&lt;p&gt;设置完成后，只要 RK3588 端 &lt;code&gt;sshd&lt;/code&gt; 正在运行、网线直连且拿到了 &lt;code&gt;192.168.137.x&lt;/code&gt; 地址，就可以直接在终端或 VS Code Remote-SSH 里用 &lt;code&gt;ssh 用户名@192.168.137.x&lt;/code&gt; 连接。&lt;/p&gt;
+&lt;p&gt;如果需要手动补网段，可以在板端执行：&lt;/p&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;ip&lt;span class="w"&gt; &lt;/span&gt;addr&lt;span class="w"&gt; &lt;/span&gt;add&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;192&lt;/span&gt;.168.137.3/24&lt;span class="w"&gt; &lt;/span&gt;dev&lt;span class="w"&gt; &lt;/span&gt;eth0
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h4 id="npu_1"&gt;常用 NPU 调试命令&lt;/h4&gt;
+&lt;p&gt;查看 NPU 驱动版本：&lt;/p&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;cat&lt;span class="w"&gt; &lt;/span&gt;/sys/kernel/debug/rknpu/driver_version
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;查看实时 NPU 占用：&lt;/p&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;watch&lt;span class="w"&gt; &lt;/span&gt;-n&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"cat /sys/kernel/debug/rknpu/load"&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h3 id="yolov7-c-rknn-toolkit2-152"&gt;YOLOv7 部署（C++ 多线程，rknn-toolkit2 1.5.2）&lt;/h3&gt;
+&lt;p&gt;这一套方案基于 &lt;a href="https://github.com/leafqycc/rknn-cpp-Multithreading" rel="noopener noreferrer" target="_blank"&gt;leafqycc/rknn-cpp-Multithreading&lt;/a&gt; 修改：&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;右键 Wi‑Fi → 属性 → 切换到“共享”选项卡&lt;/li&gt;
-&lt;li&gt;勾选“允许其他网络用户通过此计算机的 Internet 连接来连接&lt;/li&gt;
-&lt;li&gt;完成以上设置后，VS Code 可通过 Remote‑SSH 连接 RK3588：在 VS Code/终端使用 ssh 用户名@192.168.137.x 进行连接。RK3588 端只要 sshd 运行、网线直连、且已拿到 192.168.137.x 地址即可&lt;/li&gt;
+&lt;li&gt;8 个并行线程 + 8 个模型实例并行，同时处理 8 帧&lt;/li&gt;
+&lt;li&gt;支持摄像头 / 视频文件实时视频流&lt;/li&gt;
+&lt;li&gt;支持 RTMP / RTSP 推流&lt;/li&gt;
+&lt;li&gt;支持 GPIO + 串口，满足高帧率实时处理需求&lt;/li&gt;
 &lt;/ul&gt;
-&lt;/blockquote&gt;
-&lt;hr /&gt;
-&lt;blockquote&gt;
-&lt;p&gt;或者可以添加网段
-sudo ip addr add 192.168.137.3/24 dev eth0&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;h2 id="_2"&gt;主机端操作&lt;/h2&gt;
-&lt;h3 id="_3"&gt;模型训练&lt;/h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;我使用 docker 挂载 file 文件夹中的 code、data、rknn&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;docker&lt;/span&gt; &lt;span class="n"&gt;attach&lt;/span&gt; &lt;span class="n"&gt;yolov7&lt;/span&gt;
+&lt;h4 id="_2"&gt;主机端：数据准备、训练与模型转换&lt;/h4&gt;
+&lt;p&gt;如果是自建数据集，先用 &lt;code&gt;labelimg&lt;/code&gt; 标注图片，标注前在 &lt;code&gt;predefined_classes.txt&lt;/code&gt; 里把各个类别写好。标注完成后，将数据集放入对应的 &lt;code&gt;data&lt;/code&gt; 目录，并按实际类别和路径修改训练代码中的 &lt;code&gt;data/*.yaml&lt;/code&gt; 配置文件。&lt;/p&gt;
+&lt;p&gt;训练在 Docker 容器里进行（宿主机 &lt;code&gt;file&lt;/code&gt; 目录下的 &lt;code&gt;code&lt;/code&gt;、&lt;code&gt;data&lt;/code&gt;、&lt;code&gt;rknn&lt;/code&gt; 分别挂载存放训练代码、数据集与转换工具）：&lt;/p&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;docker&lt;span class="w"&gt; &lt;/span&gt;attach&lt;span class="w"&gt; &lt;/span&gt;yolov7
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
-&lt;blockquote&gt;
-&lt;p&gt;训练&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 开始&lt;/span&gt;
-&lt;span class="n"&gt;python&lt;/span&gt; &lt;span class="n"&gt;train&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;py&lt;/span&gt; &lt;span class="o"&gt;--&lt;/span&gt;&lt;span class="n"&gt;data&lt;/span&gt; &lt;span class="n"&gt;data&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;VisDrone&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;yaml&lt;/span&gt; &lt;span class="o"&gt;--&lt;/span&gt;&lt;span class="n"&gt;name&lt;/span&gt; &lt;span class="n"&gt;yolov7&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;vis2019&lt;/span&gt;
+&lt;p&gt;训练与恢复训练：&lt;/p&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 开始训练&lt;/span&gt;
+python&lt;span class="w"&gt; &lt;/span&gt;train.py&lt;span class="w"&gt; &lt;/span&gt;--data&lt;span class="w"&gt; &lt;/span&gt;data/VisDrone.yaml&lt;span class="w"&gt; &lt;/span&gt;--name&lt;span class="w"&gt; &lt;/span&gt;yolov7-vis2019
 
-&lt;span class="c1"&gt;# 恢复&lt;/span&gt;
-&lt;span class="n"&gt;python&lt;/span&gt; &lt;span class="n"&gt;train&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;py&lt;/span&gt; &lt;span class="o"&gt;--&lt;/span&gt;&lt;span class="n"&gt;resume&lt;/span&gt;
-&lt;span class="c1"&gt;#or 指定恢复&lt;/span&gt;
-&lt;span class="n"&gt;python&lt;/span&gt; &lt;span class="n"&gt;train&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;py&lt;/span&gt; &lt;span class="o"&gt;--&lt;/span&gt;&lt;span class="n"&gt;resume&lt;/span&gt; &lt;span class="n"&gt;runs&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;train&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;yolov7&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;vis2019&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;weights&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;last&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;pt&lt;/span&gt;
+&lt;span class="c1"&gt;# 恢复训练&lt;/span&gt;
+python&lt;span class="w"&gt; &lt;/span&gt;train.py&lt;span class="w"&gt; &lt;/span&gt;--resume
+&lt;span class="c1"&gt;# 或指定权重恢复&lt;/span&gt;
+python&lt;span class="w"&gt; &lt;/span&gt;train.py&lt;span class="w"&gt; &lt;/span&gt;--resume&lt;span class="w"&gt; &lt;/span&gt;runs/train/yolov7-vis2019/weights/last.pt
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
-&lt;h3 id="bestpt-onnx"&gt;best.pt 转换为 onnx 模型&lt;/h3&gt;
-&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;python&lt;/span&gt; &lt;span class="n"&gt;export&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;py&lt;/span&gt; &lt;span class="o"&gt;--&lt;/span&gt;&lt;span class="n"&gt;rknpu&lt;/span&gt; &lt;span class="n"&gt;rk3588&lt;/span&gt; &lt;span class="o"&gt;--&lt;/span&gt;&lt;span class="n"&gt;weight&lt;/span&gt; &lt;span class="o"&gt;./&lt;/span&gt;&lt;span class="n"&gt;runs&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;train&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;yolov7&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;vis2019&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;weights&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;best&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;pt&lt;/span&gt; &lt;span class="c1"&gt;# ./当前目录&lt;/span&gt;
+&lt;p&gt;将 &lt;code&gt;best.pt&lt;/code&gt; 导出为 ONNX：&lt;/p&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;python&lt;span class="w"&gt; &lt;/span&gt;export.py&lt;span class="w"&gt; &lt;/span&gt;--rknpu&lt;span class="w"&gt; &lt;/span&gt;rk3588&lt;span class="w"&gt; &lt;/span&gt;--weight&lt;span class="w"&gt; &lt;/span&gt;./runs/train/yolov7-vis2019/weights/best.pt
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
-&lt;h3 id="onnx-rknn-rknn-toolkit"&gt;onnx 转 rknn 模型 (安装 rknn-toolkit 工具)&lt;/h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;请注意,要在此项目上运行新的 onnx 转 rknn 的模型,需要特定的 toolkit 版本 -&amp;gt;1.5.2
-&lt;a href="https://github.com/airockchip/rknn-toolkit2/tree/v1.5.2" rel="noopener noreferrer" target="_blank"&gt;GitHub - airockchip/rknn-toolkit2 at v1.5.2&lt;/a&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# python&lt;/span&gt;
-&lt;span class="n"&gt;conda&lt;/span&gt; &lt;span class="n"&gt;activate&lt;/span&gt; &lt;span class="n"&gt;rknntoolkit&lt;/span&gt;
-
-&lt;span class="n"&gt;pip&lt;/span&gt; &lt;span class="n"&gt;install&lt;/span&gt; &lt;span class="n"&gt;rknn_toolkit2&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="mf"&gt;1.5.2&lt;/span&gt;&lt;span class="o"&gt;+&lt;/span&gt;&lt;span class="n"&gt;b642f30c&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;cp36&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;cp36m&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;linux_x86_64&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;whl&lt;/span&gt;
+&lt;p&gt;ONNX 转 RKNN 需要使用特定版本的 &lt;code&gt;rknn-toolkit2 1.5.2&lt;/code&gt;（&lt;a href="https://github.com/airockchip/rknn-toolkit2/tree/v1.5.2" rel="noopener noreferrer" target="_blank"&gt;airockchip/rknn-toolkit2 at v1.5.2&lt;/a&gt;）：&lt;/p&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;conda&lt;span class="w"&gt; &lt;/span&gt;activate&lt;span class="w"&gt; &lt;/span&gt;rknntoolkit
+pip&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;rknn_toolkit2-1.5.2+b642f30c-cp36-cp36m-linux_x86_64.whl
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
-&lt;blockquote&gt;
-&lt;p&gt;在 file/rknn/rknn_model_zoo/examples/yolov7/python 中运行代码进行 onnx -&amp;gt; rknn&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;div data-lang="Python" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;python&lt;/span&gt; &lt;span class="n"&gt;convert&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;py&lt;/span&gt; &lt;span class="o"&gt;../&lt;/span&gt;&lt;span class="n"&gt;model&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;best&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;onnx&lt;/span&gt; &lt;span class="n"&gt;rk3588&lt;/span&gt;
+&lt;p&gt;然后在 &lt;code&gt;file/rknn/rknn_model_zoo/examples/yolov7/python&lt;/code&gt; 下执行转换：&lt;/p&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;python&lt;span class="w"&gt; &lt;/span&gt;convert.py&lt;span class="w"&gt; &lt;/span&gt;../model/best.onnx&lt;span class="w"&gt; &lt;/span&gt;rk3588
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
-&lt;h2 id="_4"&gt;板端操作&lt;/h2&gt;
-&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;#烧入镜像后修改 orangepi 初始密码并通过 orange-config 设置串口 0/1&lt;/span&gt;
-
-sudo&lt;span class="w"&gt; &lt;/span&gt;passwd&lt;span class="w"&gt; &lt;/span&gt;orangepi&lt;span class="w"&gt;  &lt;/span&gt;改成&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;423&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="c1"&gt;#修改的是orangepi这个账户密码&lt;/span&gt;
-
-&lt;span class="c1"&gt;#赋予整个文件夹执行权限&lt;/span&gt;
-
+&lt;h4 id="_3"&gt;板端：环境配置与启动&lt;/h4&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 赋予整个文件夹执行权限&lt;/span&gt;
 sudo&lt;span class="w"&gt; &lt;/span&gt;chmod&lt;span class="w"&gt; &lt;/span&gt;-R&lt;span class="w"&gt; &lt;/span&gt;+x&lt;span class="w"&gt; &lt;/span&gt;/home/orangepi/rknn-cpp-Multithreading-yolov7-1.5.2
 
-&lt;span class="c1"&gt;#安装依赖&lt;/span&gt;
+&lt;span class="c1"&gt;# 安装依赖&lt;/span&gt;
 sudo&lt;span class="w"&gt; &lt;/span&gt;apt-get&lt;span class="w"&gt; &lt;/span&gt;update
-
 sudo&lt;span class="w"&gt; &lt;/span&gt;apt&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;cmake&lt;span class="w"&gt; &lt;/span&gt;gstreamer1.0-rtsp&lt;span class="w"&gt; &lt;/span&gt;libopencv-dev
 
-&lt;span class="c1"&gt;#增强性能&lt;/span&gt;
-
+&lt;span class="c1"&gt;# 增强性能&lt;/span&gt;
 sudo&lt;span class="w"&gt; &lt;/span&gt;./performance.sh
 
-&lt;span class="c1"&gt;#自启动&lt;/span&gt;
-
+&lt;span class="c1"&gt;# 配置自启动&lt;/span&gt;
 mv&lt;span class="w"&gt; &lt;/span&gt;detect.desktop&lt;span class="w"&gt; &lt;/span&gt;../.config/autostart/
-
-
-
-&lt;span class="c1"&gt;##说明&lt;/span&gt;
-
-postprocess.h&lt;span class="w"&gt; &lt;/span&gt;文件定义了解析和翻译神经网络原始输出的规则和工具，是连接“AI&lt;span class="w"&gt; &lt;/span&gt;模型推理”和“最终可用结果”之间的桥梁。
-
-postprocess.cc&lt;span class="w"&gt; &lt;/span&gt;是&lt;span class="w"&gt; &lt;/span&gt;postprocess.h&lt;span class="w"&gt; &lt;/span&gt;的具体实现。
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
-&lt;h3 id="_5"&gt;修改模型后需要的步骤&lt;/h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;基础修改&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;将转换好的模型拷贝至部署代码的model/RK3588的文件夹中，同时参照model文件夹中的文本编写类别信息
-
-修改include/postprocess.h中OBJ_CLASS_NUM（类别数）&lt;span class="w"&gt; &lt;/span&gt;
-
-和src/postprocess.cc的LABEL_NALE_TXT_PATH（类别信息文本的地址）
+&lt;p&gt;手动启动推理：&lt;/p&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;./start.sh
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
-&lt;blockquote&gt;
-&lt;p&gt;记得修改锚点数组数据&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;ul&gt;
-&lt;li&gt;通常换新的模型,输出的锚点会不同 RK_anchors
-&lt;img alt="2025-08-05_14-58-59.png" src="https://www.futseyi.com/blog/yolo-v7-rk3588-deployment/assets/20250805145902420.png" loading="lazy" decoding="async"  width="1605" height="466" /&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;blockquote&gt;
-&lt;p&gt;修改模型后记得重新编译&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;h4 id="_4"&gt;更换模型后的修改与重编译&lt;/h4&gt;
+&lt;p&gt;后处理逻辑分布在两个文件里：&lt;code&gt;postprocess.h&lt;/code&gt; 定义了解析和翻译神经网络原始输出的规则与工具，&lt;code&gt;postprocess.cc&lt;/code&gt; 是对应的具体实现。&lt;/p&gt;
+&lt;p&gt;换新模型时需要按顺序做以下修改：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;将转换好的 &lt;code&gt;.rknn&lt;/code&gt; 模型拷贝到部署代码的 &lt;code&gt;model/RK3588&lt;/code&gt; 文件夹中，同时参照 &lt;code&gt;model&lt;/code&gt; 文件夹下的文本格式编写类别信息文件。&lt;/li&gt;
+&lt;li&gt;修改 &lt;code&gt;include/postprocess.h&lt;/code&gt; 中的 &lt;code&gt;OBJ_CLASS_NUM&lt;/code&gt;（类别数），以及 &lt;code&gt;src/postprocess.cc&lt;/code&gt; 中的 &lt;code&gt;LABEL_NALE_TXT_PATH&lt;/code&gt;（类别信息文本路径）。&lt;/li&gt;
+&lt;li&gt;换新模型时输出的锚点通常会变化，记得同步修改 &lt;code&gt;src/postprocess.cc&lt;/code&gt; 中的锚点数组（&lt;code&gt;RK_anchors&lt;/code&gt;）：&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;img alt="修改 postprocess.cc 中的锚点数组" src="https://www.futseyi.com/blog/yolo-rk3588-deployment/assets/20250805145902420.png" loading="lazy" decoding="async"  width="1605" height="466" /&gt;&lt;/p&gt;
+&lt;ol start="4"&gt;
+&lt;li&gt;修改完成后重新编译：&lt;/li&gt;
+&lt;/ol&gt;
 &lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;./build-linux_RK3588.sh
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
-&lt;h2 id="_6"&gt;手动启动&lt;/h2&gt;
-&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;./start.sh
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</content:encoded></item><item><title>YOLO11 在 RK3588 上的部署与多线程优化</title><link>https://www.futseyi.com/blog/yolo-v11-rk3588-deployment/</link><guid isPermaLink="true">https://www.futseyi.com/blog/yolo-v11-rk3588-deployment/</guid><pubDate>Sat, 26 Jul 2025 00:00:00 +0000</pubDate><description>YOLO11 在 RK3588 上的部署与多线程优化</description><content:encoded>&lt;p&gt;&lt;img alt="rk3588s" src="https://www.futseyi.com/blog/yolo-v11-rk3588-deployment/assets/rk3588s.jpg" loading="lazy" decoding="async"  width="4024" height="3018" /&gt;&lt;/p&gt;
-&lt;p&gt;参考项目&lt;a href="https://github.com/leafqycc/rknn-multi-threaded" rel="noopener noreferrer" target="_blank"&gt;https://github.com/leafqycc/rknn-multi-threaded&lt;/a&gt;&lt;/p&gt;
-&lt;h2 id="_1"&gt;环境部署&lt;/h2&gt;
-&lt;h2 id="rk3588rk3588s"&gt;RK3588/RK3588S&lt;/h2&gt;
-&lt;h3 id="anaconda"&gt;板端 Anaconda 环境创建&lt;/h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;安装 Anaconda&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;h3 id="yolo11-conda-rknn-toolkit2-230"&gt;YOLO11 部署（板端 Conda 环境，rknn-toolkit2 2.3.0）&lt;/h3&gt;
+&lt;p&gt;参考项目：&lt;a href="https://github.com/leafqycc/rknn-multi-threaded" rel="noopener noreferrer" target="_blank"&gt;leafqycc/rknn-multi-threaded&lt;/a&gt;。这一套直接在 RK3588 / RK3588S 板端配置 Anaconda 环境并完成转换与运行。&lt;/p&gt;
+&lt;h4 id="anaconda-python"&gt;板端 Anaconda 与 Python 环境&lt;/h4&gt;
+&lt;p&gt;安装 Anaconda：&lt;/p&gt;
 &lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nb"&gt;cd&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;~
 wget&lt;span class="w"&gt; &lt;/span&gt;--user-agent&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;"Mozilla"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;https://mirrors.tuna.tsinghua.edu.cn/anaconda/archive/Anaconda3-2024.10-1-Linux-aarch64.sh
 sh&lt;span class="w"&gt; &lt;/span&gt;Anaconda3-2024.10-1-Linux-aarch64.sh
-&lt;span class="c1"&gt;# 如果不能使用conda命令，在环境变量最后加上&lt;/span&gt;
+&lt;span class="c1"&gt;# 如果不能使用 conda 命令，在环境变量最后加上&lt;/span&gt;
 nano&lt;span class="w"&gt; &lt;/span&gt;~/.bashrc
 &lt;span class="nb"&gt;export&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;PATH&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;/home/orangepi/anaconda3/bin:&lt;span class="nv"&gt;$PATH&lt;/span&gt;
 &lt;span class="nb"&gt;source&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;~/.bashrc
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
-&lt;blockquote&gt;
-&lt;p&gt;创建 yolo11 环境并激活&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;p&gt;创建并激活 &lt;code&gt;yolo11&lt;/code&gt; 环境：&lt;/p&gt;
 &lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;conda&lt;span class="w"&gt; &lt;/span&gt;create&lt;span class="w"&gt; &lt;/span&gt;-y&lt;span class="w"&gt; &lt;/span&gt;-n&lt;span class="w"&gt; &lt;/span&gt;yolo11&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;python&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;3&lt;/span&gt;.10
 conda&lt;span class="w"&gt; &lt;/span&gt;activate&lt;span class="w"&gt; &lt;/span&gt;yolo11
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
-&lt;h2 id="_2"&gt;模型选择&lt;/h2&gt;
-&lt;h3 id="onnx"&gt;板端下载官方预转换的 ONNX 模型&lt;/h3&gt;
+&lt;h4 id="_5"&gt;模型获取&lt;/h4&gt;
+&lt;p&gt;可以直接在板端下载官方预转换的 ONNX 模型，也可以用服务器训练后导出的模型：&lt;/p&gt;
 &lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# yolo11n&lt;/span&gt;
 wget&lt;span class="w"&gt; &lt;/span&gt;https://ftrg.zbox.filez.com/v2/delivery/data/95f00b0fc900458ba134f8b180b3f7a1/examples/yolo11/yolo11n.onnx
 &lt;span class="c1"&gt;# yolo11s&lt;/span&gt;
@@ -1881,13 +1742,12 @@ wget&lt;span class="w"&gt; &lt;/span&gt;https://ftrg.zbox.filez.com/v2/delivery/
 wget&lt;span class="w"&gt; &lt;/span&gt;https://ftrg.zbox.filez.com/v2/delivery/data/95f00b0fc900458ba134f8b180b3f7a1/examples/yolo11/yolo11m.onnx
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
-&lt;h3 id="_3"&gt;使用服务器训练好的模型&lt;/h3&gt;
-&lt;h2 id="_4"&gt;模型部署&lt;/h2&gt;
-&lt;h3 id="cmake"&gt;板端升级 Cmake 版本&lt;/h3&gt;
+&lt;h4 id="rknn-toolkit2-230"&gt;安装 rknn-toolkit2 2.3.0 与运行环境&lt;/h4&gt;
+&lt;p&gt;先在板端升级 CMake 版本：&lt;/p&gt;
 &lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;conda&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;-c&lt;span class="w"&gt; &lt;/span&gt;conda-forge&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;cmake&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;3&lt;/span&gt;.25.*
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
-&lt;h3 id="rknn-toolkit230"&gt;板端安装 rknn-toolkit（2.3.0 版本）&lt;/h3&gt;
+&lt;p&gt;克隆并安装 &lt;code&gt;rknn-toolkit2&lt;/code&gt; 与 &lt;code&gt;rknn-toolkit-lite2&lt;/code&gt;（&lt;code&gt;v2.3.0&lt;/code&gt;），同时把 runtime 里的可执行文件和动态库复制到系统标准路径中，方便系统识别和调用：&lt;/p&gt;
 &lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;git&lt;span class="w"&gt; &lt;/span&gt;clone&lt;span class="w"&gt; &lt;/span&gt;--branch&lt;span class="w"&gt; &lt;/span&gt;v2.3.0&lt;span class="w"&gt; &lt;/span&gt;https://github.com/airockchip/rknn-toolkit2.git
 &lt;span class="nb"&gt;cd&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;rknn-toolkit2/packages/arm64
 
@@ -1898,7 +1758,6 @@ pip&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&g
 &lt;span class="nb"&gt;cd&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;~/rknn-toolkit2/rknn-toolkit-lite2/packages
 pip&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;rknn_toolkit_lite2-2.3.0-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
 
-&lt;span class="c1"&gt;# 把 RKNN-Toolkit2 里的可执行文件和动态库手动复制到系统的标准路径中，方便系统识别和调用&lt;/span&gt;
 &lt;span class="nb"&gt;cd&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;~/rknn-toolkit2/rknpu2/runtime/Linux/rknn_server/aarch64/usr/bin
 sudo&lt;span class="w"&gt; &lt;/span&gt;cp&lt;span class="w"&gt; &lt;/span&gt;*&lt;span class="w"&gt; &lt;/span&gt;/usr/bin/
 &lt;span class="nb"&gt;cd&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;~/rknn-toolkit2/rknpu2/runtime/Linux/librknn_api/aarch64
@@ -1906,35 +1765,24 @@ sudo&lt;span class="w"&gt; &lt;/span&gt;cp&lt;span class="w"&gt; &lt;/span&gt;*&
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;blockquote&gt;
-&lt;p&gt;注意！务必检查安装的 torch 版本是否等于 1.13.1，版本不对会报错&lt;/p&gt;
+&lt;p&gt;务必检查安装的 &lt;code&gt;torch&lt;/code&gt; 版本是否等于 &lt;code&gt;1.13.1&lt;/code&gt;，版本不对会报错：&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 若版本不对，使用下面命令重新安装torch&lt;/span&gt;
-pip&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;torch&lt;/span&gt;&lt;span class="o"&gt;==&lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt;.13.1&lt;span class="w"&gt; &lt;/span&gt;-i&lt;span class="w"&gt; &lt;/span&gt;https://pypi.tuna.tsinghua.edu.cn/simple
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;pip&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;torch&lt;/span&gt;&lt;span class="o"&gt;==&lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt;.13.1&lt;span class="w"&gt; &lt;/span&gt;-i&lt;span class="w"&gt; &lt;/span&gt;https://pypi.tuna.tsinghua.edu.cn/simple
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
-&lt;h3 id="model"&gt;板端克隆官方 Model 仓库&lt;/h3&gt;
+&lt;h4 id="onnx-rknn"&gt;板端 ONNX 转 RKNN 与示例运行&lt;/h4&gt;
+&lt;p&gt;克隆官方 Model Zoo 仓库：&lt;/p&gt;
 &lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;git&lt;span class="w"&gt; &lt;/span&gt;clone&lt;span class="w"&gt; &lt;/span&gt;https://github.com/airockchip/rknn_model_zoo.git
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
-&lt;h3 id="onnx-rknn"&gt;板端 ONNX 转 RKNN 模型&lt;/h3&gt;
-&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 将ONNX模型放在rknn_model_zoo/examples/yolo11/model&lt;/span&gt;
-&lt;span class="nb"&gt;cd&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;rknn_model_zoo/examples/yolo11/python
-python&lt;span class="w"&gt; &lt;/span&gt;convert.py&lt;span class="w"&gt; &lt;/span&gt;../model/best.onnx&lt;span class="w"&gt; &lt;/span&gt;rk3588&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c1"&gt;# model文件夹会得到yolo11.rknn&lt;/span&gt;
+&lt;p&gt;将 ONNX 模型放到 &lt;code&gt;rknn_model_zoo/examples/yolo11/model&lt;/code&gt; 目录后执行转换：&lt;/p&gt;
+&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nb"&gt;cd&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;rknn_model_zoo/examples/yolo11/python
+python&lt;span class="w"&gt; &lt;/span&gt;convert.py&lt;span class="w"&gt; &lt;/span&gt;../model/best.onnx&lt;span class="w"&gt; &lt;/span&gt;rk3588&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="c1"&gt;# model 文件夹会得到 yolo11.rknn&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
-&lt;h3 id="_5"&gt;板端运行示例代码&lt;/h3&gt;
+&lt;p&gt;运行板端示例代码验证：&lt;/p&gt;
 &lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;python&lt;span class="w"&gt; &lt;/span&gt;yolo11.py&lt;span class="w"&gt; &lt;/span&gt;--model_path&lt;span class="w"&gt; &lt;/span&gt;../model/yolo11.rknn&lt;span class="w"&gt; &lt;/span&gt;--target&lt;span class="w"&gt; &lt;/span&gt;rk3588&lt;span class="w"&gt; &lt;/span&gt;--img_show
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
-
-&lt;h2 id="_6"&gt;其他&lt;/h2&gt;
-&lt;h3 id="npu"&gt;查看 NPU 驱动版本&lt;/h3&gt;
-&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;cat&lt;span class="w"&gt; &lt;/span&gt;/sys/kernel/debug/rknpu/driver_version
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
-
-&lt;h3 id="npu_1"&gt;查看实时 NPU 占用&lt;/h3&gt;
-&lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;watch&lt;span class="w"&gt; &lt;/span&gt;-n&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"cat /sys/kernel/debug/rknpu/load"&lt;/span&gt;
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</content:encoded></item><item><title>Zotero 配置备份与恢复：Tara 插件</title><link>https://www.futseyi.com/blog/zotero-tara-backup-restore/</link><guid isPermaLink="true">https://www.futseyi.com/blog/zotero-tara-backup-restore/</guid><pubDate>Mon, 21 Jul 2025 00:00:00 +0000</pubDate><description>Zotero 配置备份与恢复：Tara 插件</description><content:encoded>&lt;p&gt;&lt;img alt="logo" src="https://www.futseyi.com/blog/zotero-tara-backup-restore/assets/logo.png" loading="lazy" decoding="async"  width="676" height="676" /&gt;&lt;/p&gt;
-&lt;blockquote&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</content:encoded></item><item><title>Zotero 配置备份与恢复：Tara 插件</title><link>https://www.futseyi.com/blog/zotero-tara-backup-restore/</link><guid isPermaLink="true">https://www.futseyi.com/blog/zotero-tara-backup-restore/</guid><pubDate>Mon, 21 Jul 2025 00:00:00 +0000</pubDate><description>原文 蒲公英 | Zotero 中文社区</description><content:encoded>&lt;blockquote&gt;
 &lt;p&gt;原文 &lt;a href="https://zotero-chinese.com/user-guide/plugins/tara" rel="noopener noreferrer" target="_blank"&gt;蒲公英 | Zotero 中文社区&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h2 id="tara"&gt;蒲公英 Tara&lt;/h2&gt;
@@ -2074,8 +1922,7 @@ python&lt;span class="w"&gt; &lt;/span&gt;convert.py&lt;span class="w"&gt; &lt;/
 &lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://laozhang.org/archives/3506.html" rel="noopener noreferrer" target="_blank"&gt;Obsidian多端同步终极大法Syncthing、备份终极大法Kopia | 老张博客&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href="https://blog.zdawn.net/archives/obisidian-sync-to-syncthing" rel="noopener noreferrer" target="_blank"&gt;Obsidian利用Syncthing全平台同步终极方案 - Janz Blog&lt;/a&gt;&lt;/p&gt;
-&lt;/blockquote&gt;</content:encoded></item><item><title>Ubuntu 新机初始化与开发环境配置</title><link>https://www.futseyi.com/blog/ubuntu-new-machine-setup/</link><guid isPermaLink="true">https://www.futseyi.com/blog/ubuntu-new-machine-setup/</guid><pubDate>Thu, 17 Jul 2025 00:00:00 +0000</pubDate><description>Ubuntu 新机初始化与开发环境配置</description><content:encoded>&lt;p&gt;&lt;img alt="linux" src="https://www.futseyi.com/blog/ubuntu-new-machine-setup/assets/linux.gif" loading="lazy" decoding="async"  width="1920" height="1080" /&gt;&lt;/p&gt;
-&lt;h2 id="_1"&gt;我新机到手一般都会做如下配置&lt;/h2&gt;
+&lt;/blockquote&gt;</content:encoded></item><item><title>Ubuntu 新机初始化与开发环境配置</title><link>https://www.futseyi.com/blog/ubuntu-new-machine-setup/</link><guid isPermaLink="true">https://www.futseyi.com/blog/ubuntu-new-machine-setup/</guid><pubDate>Thu, 17 Jul 2025 00:00:00 +0000</pubDate><description>按顺序执行</description><content:encoded>&lt;h2 id="_1"&gt;我新机到手一般都会做如下配置&lt;/h2&gt;
 &lt;blockquote&gt;
 &lt;p&gt;按顺序执行&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -4817,38 +4664,7 @@ sudo&lt;span class="w"&gt; &lt;/span&gt;apt-get&lt;span class="w"&gt; &lt;/span&
 &lt;ul&gt;
 &lt;li&gt;出现 successful 就是大功告成啦!&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;img alt="2025-07-10_10-47-39.png" src="https://www.futseyi.com/blog/jetson-orin-nano-flashing/assets/20250710104748635.png" loading="lazy" decoding="async"  width="1001" height="179" /&gt;&lt;/p&gt;</content:encoded></item><item><title>YOLOv7 目标检测模型训练与 RKNN 适配</title><link>https://www.futseyi.com/blog/rknn-yolov7/</link><guid isPermaLink="true">https://www.futseyi.com/blog/rknn-yolov7/</guid><pubDate>Tue, 08 Jul 2025 00:00:00 +0000</pubDate><description>YOLOv7 目标检测模型训练与 RKNN 适配</description><content:encoded>&lt;p&gt;&lt;img alt="rk3588s" src="https://www.futseyi.com/blog/rknn-yolov7/assets/rk3588s.jpg" loading="lazy" decoding="async"  width="4024" height="3018" /&gt;&lt;/p&gt;
-&lt;h2 id="_1"&gt;数据标注&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;通过 labelimg 软件进行图片数据标注。&lt;/li&gt;
-&lt;li&gt;深入解析 LabelImage：图像标注工具的全面指南 -CSDN 博客&lt;/li&gt;
-&lt;li&gt;提前 predefined_classes.txt 文本中修改不同类别的数据。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2 id="_2"&gt;模型训练&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;以 RKNN 系列模型为例，训练一个 yolov7 的目标检测模型。&lt;/li&gt;
-&lt;li&gt;通过 SSH 进入计算服务器的 Docker 中，按照 readme 文件进行模型训练。&lt;/li&gt;
-&lt;li&gt;&lt;a href="http://10.1.0.100:9000/" rel="noopener noreferrer" target="_blank"&gt;http://10.1.0.100:9000/&lt;/a&gt; user:cnb keyword:cnb423423&lt;/li&gt;
-&lt;li&gt;docker attach yolov7-gzq&lt;/li&gt;
-&lt;li&gt;通常情况下将标注好的数据放入 yolov7-rknn/datasets 文件夹中，修改
-yolov7-rknn/data 文件夹中的数据集配置文件，在 yolov7-rknn 文件夹
-中执行 python train.py --data ./data/XXX.yaml --workers 8 --batch 64
---device 0 --epoch 300 进行训练&lt;/li&gt;
-&lt;li&gt;执行后运行 python export.py --rknpu rk3588 --
-weight ./runs/train/expXX/weights/best.pt 导出 onnx 文件以供转换。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2 id="_3"&gt;模型转换与部署&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;参照 airockchip/rknn-toolkit2 at v1.5.2 进行模型转换。&lt;/li&gt;
-&lt;li&gt;将转换好的模型拷贝至部署代码的 model/RK3588 的文件夹中，同
-时参照 model 文件夹中的文本编写类别信息。&lt;/li&gt;
-&lt;li&gt;修改 include/postprocess.h 中 OBJ_CLASS_NUM（类别数） 和
-src/postprocess.cc 的 LABEL_NALE_TXT_PATH（类别信息文本的地
-址）。&lt;/li&gt;
-&lt;li&gt;重新执行编译脚本编译代码。&lt;/li&gt;
-&lt;li&gt;按照 install.md 文件执行，并使用 orangepi-config 使能串口 0 和串
-口 1。&lt;/li&gt;
-&lt;/ul&gt;</content:encoded></item><item><title>Jetson Orin Nano 开发指南</title><link>https://www.futseyi.com/blog/jetson-orin-nano-guide/</link><guid isPermaLink="true">https://www.futseyi.com/blog/jetson-orin-nano-guide/</guid><pubDate>Tue, 08 Jul 2025 00:00:00 +0000</pubDate><description>Jetson Orin Nano 开发指南</description><content:encoded>&lt;p&gt;&lt;img alt="jetson orin nano qtr numbered" src="https://www.futseyi.com/blog/jetson-orin-nano-guide/assets/jetson-orin-nano-qtr-numbered.jpg" loading="lazy" decoding="async"  width="1900" height="1460" /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt="2025-07-10_10-47-39.png" src="https://www.futseyi.com/blog/jetson-orin-nano-flashing/assets/20250710104748635.png" loading="lazy" decoding="async"  width="1001" height="179" /&gt;&lt;/p&gt;</content:encoded></item><item><title>Jetson Orin Nano 开发指南</title><link>https://www.futseyi.com/blog/jetson-orin-nano-guide/</link><guid isPermaLink="true">https://www.futseyi.com/blog/jetson-orin-nano-guide/</guid><pubDate>Tue, 08 Jul 2025 00:00:00 +0000</pubDate><description>Jetson Orin Nano 开发指南</description><content:encoded>&lt;p&gt;&lt;img alt="jetson orin nano qtr numbered" src="https://www.futseyi.com/blog/jetson-orin-nano-guide/assets/jetson-orin-nano-qtr-numbered.jpg" loading="lazy" decoding="async"  width="1900" height="1460" /&gt;&lt;/p&gt;
 &lt;h2 id="_1"&gt;换源&lt;/h2&gt;
 &lt;h3 id="_2"&gt;验证架构和源兼容性&lt;/h3&gt;
 &lt;ul&gt;
@@ -5789,56 +5605,7 @@ imagenet.py&lt;span class="w"&gt; &lt;/span&gt;/dev/video0
 &lt;li&gt;&lt;a href="https://baike.baidu.com/item/%E7%93%A6%E8%82%AF%E4%B8%BE%E6%89%8B%E7%A4%BC/9025434" rel="noopener noreferrer" target="_blank"&gt;百度百科：瓦肯举手礼&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="http://qnck.cyol.com/content/2010-04/27/content_3204214.htm" rel="noopener noreferrer" target="_blank"&gt;青年参考：五种流行手势背后的故事&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://m.qidian.com/ask/qhvzfxaycwz" rel="noopener noreferrer" target="_blank"&gt;起点中文：瓦肯举手礼的功能&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;</content:encoded></item><item><title>初识 MCP：概念与应用</title><link>https://www.futseyi.com/blog/mcp-introduction/</link><guid isPermaLink="true">https://www.futseyi.com/blog/mcp-introduction/</guid><pubDate>Mon, 16 Jun 2025 00:00:00 +0000</pubDate><description>初识 MCP：概念与应用</description><content:encoded>&lt;p&gt;&lt;img alt="mcp" src="https://www.futseyi.com/blog/mcp-introduction/assets/mcp.gif" loading="lazy" decoding="async"  width="1184" height="1100" /&gt;&lt;/p&gt;
-&lt;p&gt;MCP（Model Context Protocol，模型上下文协议）是 Anthropic 在 2024 年 11 月推出的一套开放协议，用来统一大语言模型与外部工具、数据源之间的连接方式。&lt;/p&gt;
-&lt;p&gt;常见的一个类比是 AI 领域的 &lt;strong&gt;USB-C 接口&lt;/strong&gt;：以前每让模型接一个新工具（数据库、本地文件、Web API、邮件系统等），往往都要为不同应用单独写一套适配代码；有了 MCP 之后，工具方按协议暴露能力，AI 应用按协议接入，两边解耦，接入和复用都省事很多。&lt;/p&gt;
-&lt;h3 id="_1"&gt;三个核心角色&lt;/h3&gt;
-&lt;p&gt;MCP 采用客户端-服务器（C/S）架构，拆成三层：&lt;/p&gt;
-&lt;div aria-label="Data table" class="article-table" role="region" tabindex="0"&gt;&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th class="table-compact" scope="col"&gt;角色&lt;/th&gt;
-&lt;th class="table-prose" scope="col"&gt;职责&lt;/th&gt;
-&lt;th class="table-prose" scope="col"&gt;例子&lt;/th&gt;
-&lt;th class="table-compact" scope="col"&gt;类比&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td class="table-compact"&gt;&lt;strong&gt;Host（主机）&lt;/strong&gt;&lt;/td&gt;
-&lt;td class="table-prose"&gt;用户直接交互的 AI 应用，内置 MCP Client&lt;/td&gt;
-&lt;td class="table-prose"&gt;Claude Desktop、IDE 插件、Agent 应用&lt;/td&gt;
-&lt;td class="table-compact"&gt;电脑主机&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td class="table-compact"&gt;&lt;strong&gt;Client（客户端）&lt;/strong&gt;&lt;/td&gt;
-&lt;td class="table-prose"&gt;嵌在 Host 里的通信模块，负责和 Server 建连与收发消息&lt;/td&gt;
-&lt;td class="table-prose"&gt;应用内置的 MCP Client&lt;/td&gt;
-&lt;td class="table-compact"&gt;USB 驱动&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td class="table-compact"&gt;&lt;strong&gt;Server（服务器）&lt;/strong&gt;&lt;/td&gt;
-&lt;td class="table-prose"&gt;按 MCP 协议对外暴露具体数据或功能的服务&lt;/td&gt;
-&lt;td class="table-prose"&gt;文件服务、数据库、天气 API 封装&lt;/td&gt;
-&lt;td class="table-compact"&gt;外设 / U 盘&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;/div&gt;&lt;h3 id="server"&gt;Server 对外暴露的三类能力&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Tools（工具）&lt;/strong&gt;：模型可以主动调用的操作，比如查天气、查数据库、发邮件、执行脚本。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Resources（资源）&lt;/strong&gt;：供模型读取的数据内容，比如本地文件、日志或知识库条目。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Prompts（提示模板）&lt;/strong&gt;：预设好的指令模板，方便在常见任务里复用。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id="_2"&gt;一次完整的调用流程&lt;/h3&gt;
-&lt;p&gt;以在 AI 助手里问“帮我查下明天北京的天气”为例，整个过程大致是：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;&lt;strong&gt;建立连接与能力发现&lt;/strong&gt;：Host 启动后，内置的 MCP Client 与对应的 MCP Server 建连，拿到 Server 提供的工具和资源清单。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;模型决定调用工具&lt;/strong&gt;：用户输入问题后，模型判断需要查天气，通过 Client 向天气 MCP Server 发出工具调用请求。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Server 执行并返回&lt;/strong&gt;：MCP Server 调用上游天气 API，把查到的数据返回给 Client，再转交给 Host。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;整理答复&lt;/strong&gt;：模型拿到返回结果，组织成自然语言回复给用户（比如“明天北京多云，最高温度 28℃”）。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;MCP 做的事情其实不玄乎：把“模型怎么发现工具、怎么读数据、怎么收结果”定成一套通用协议，少写重复的胶水代码，也方便给不同 AI 应用挂载同一批外部能力。&lt;/p&gt;</content:encoded></item><item><title>Qwen2.5-VL 的 vLLM 部署与图像分析</title><link>https://www.futseyi.com/blog/qwen25-vl-vllm-deployment/</link><guid isPermaLink="true">https://www.futseyi.com/blog/qwen25-vl-vllm-deployment/</guid><pubDate>Sun, 15 Jun 2025 00:00:00 +0000</pubDate><description>1.首先安装所需依赖</description><content:encoded>&lt;h2 id="_1"&gt;环境搭建工作&lt;/h2&gt;
+&lt;/ul&gt;</content:encoded></item><item><title>Qwen2.5-VL 的 vLLM 部署与图像分析</title><link>https://www.futseyi.com/blog/qwen25-vl-vllm-deployment/</link><guid isPermaLink="true">https://www.futseyi.com/blog/qwen25-vl-vllm-deployment/</guid><pubDate>Sun, 15 Jun 2025 00:00:00 +0000</pubDate><description>1.首先安装所需依赖</description><content:encoded>&lt;h2 id="_1"&gt;环境搭建工作&lt;/h2&gt;
 &lt;h3 id="conda"&gt;使用 Conda 创建环境&lt;/h3&gt;
 &lt;div data-lang="Bash" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;conda&lt;span class="w"&gt; &lt;/span&gt;create&lt;span class="w"&gt; &lt;/span&gt;-n&lt;span class="w"&gt; &lt;/span&gt;qwen&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;python&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;3&lt;/span&gt;.11&lt;span class="w"&gt; &lt;/span&gt;-y
 
@@ -6099,8 +5866,7 @@ sudo&lt;span class="w"&gt; &lt;/span&gt;apt&lt;span class="w"&gt; &lt;/span&gt;u
 
 &lt;span class="k"&gt;if&lt;/span&gt; &lt;span class="vm"&gt;__name__&lt;/span&gt; &lt;span class="o"&gt;==&lt;/span&gt; &lt;span class="s2"&gt;"__main__"&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
     &lt;span class="n"&gt;main&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</content:encoded></item><item><title>Ollama 远程部署与 Chatbox 连接</title><link>https://www.futseyi.com/blog/chatbox-ollama/</link><guid isPermaLink="true">https://www.futseyi.com/blog/chatbox-ollama/</guid><pubDate>Wed, 11 Jun 2025 00:00:00 +0000</pubDate><description>Ollama 远程部署与 Chatbox 连接</description><content:encoded>&lt;p&gt;&lt;img alt="image" src="https://www.futseyi.com/blog/chatbox-ollama/assets/image.gif" loading="lazy" decoding="async"  width="1248" height="938" /&gt;&lt;/p&gt;
-&lt;h3 id="systemd-ollama"&gt;在服务器上安装并用 systemd 管理 Ollama&lt;/h3&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</content:encoded></item><item><title>Ollama 远程部署与 Chatbox 连接</title><link>https://www.futseyi.com/blog/chatbox-ollama/</link><guid isPermaLink="true">https://www.futseyi.com/blog/chatbox-ollama/</guid><pubDate>Wed, 11 Jun 2025 00:00:00 +0000</pubDate><description>服务器直连下载慢的话，建议直接在本地从 GitHub Release 下好压缩包传到服务器解压。我的 Ubuntu 服务器是 x86_64 ，下的是 ollama-linux-amd64.tgz （不确定架构可以先跑 uname -a 看一眼）。</description><content:encoded>&lt;h3 id="systemd-ollama"&gt;在服务器上安装并用 systemd 管理 Ollama&lt;/h3&gt;
 &lt;p&gt;服务器直连下载慢的话，建议直接在本地从 GitHub Release 下好压缩包传到服务器解压。我的 Ubuntu 服务器是 &lt;code&gt;x86_64&lt;/code&gt;，下的是 &lt;code&gt;ollama-linux-amd64.tgz&lt;/code&gt;（不确定架构可以先跑 &lt;code&gt;uname -a&lt;/code&gt; 看一眼）。&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;建一个安装目录并解压：&lt;/li&gt;
