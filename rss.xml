@@ -1,5 +1,37 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>FuTseYi (Shine) · Blog</title><link>https://www.futseyi.com/blog/</link><description>傅谢懿 FuTseYi (Shine), MPhil student at HKUST. Personal website with research, projects, and writing.</description><language>en</language><item><title>免费域名注册与重定向实践：Yunamo × Cloudflare</title><link>https://www.futseyi.com/blog/yunamo-cloudflare-domain-redirect/</link><guid isPermaLink="true">https://www.futseyi.com/blog/yunamo-cloudflare-domain-redirect/</guid><pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate><description>刷 X 看到 这篇帖子 ，顺手去 Yunamo 注册了四个免费域名（ .loc.cc 和 .cmd.page ），全部做成个人主站 www.futseyi.com 的备用跳转入口，不动现有的 GitHub Pages 配置。</description><content:encoded>&lt;p&gt;刷 X 看到&lt;a href="https://x.com/Jonnyhlkw/status/2133109888100581488" rel="noopener noreferrer" target="_blank"&gt;这篇帖子&lt;/a&gt;，顺手去 Yunamo 注册了四个免费域名（&lt;code&gt;.loc.cc&lt;/code&gt; 和 &lt;code&gt;.cmd.page&lt;/code&gt;），全部做成个人主站 &lt;a href="https://www.futseyi.com/"&gt;www.futseyi.com&lt;/a&gt; 的备用跳转入口，不动现有的 GitHub Pages 配置。&lt;/p&gt;
+<rss xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>FuTseYi (Shine) · Blog</title><link>https://www.futseyi.com/blog/</link><description>傅谢懿 FuTseYi (Shine), MPhil student at HKUST. Personal website with research, projects, and writing.</description><language>en</language><item><title>AI 越快，人越忙：Agent 协作的五步拆解</title><link>https://www.futseyi.com/blog/ai-agent-five-step-collaboration/</link><guid isPermaLink="true">https://www.futseyi.com/blog/ai-agent-five-step-collaboration/</guid><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><description>这两天看了晓辉博士（ @xiaohuiyuan ）的一期视频。她把 Claude Code 开发者 Boris Cherny、Grok Bot 团队的 Lauren Tan（土豆姐）和 Anthropic 的 Addy Osmani 近期关于 AI Agent 协作的分享做了汇总，提炼成一套五步方法。</description><content:encoded>&lt;p&gt;这两天看了晓辉博士（&lt;a href="https://x.com/xiaohuiyuan/status/2136293350945030444" rel="noopener noreferrer" target="_blank"&gt;@xiaohuiyuan&lt;/a&gt;）的一期视频。她把 Claude Code 开发者 Boris Cherny、Grok Bot 团队的 Lauren Tan（土豆姐）和 Anthropic 的 Addy Osmani 近期关于 AI Agent 协作的分享做了汇总，提炼成一套五步方法。&lt;/p&gt;
+&lt;p&gt;很多人用上 AI 之后反而更忙了——执行变快，但人的注意力、确认、纠错和补背景成了新瓶颈，一不小心就变成“点确认的机器”。视频把三人的经验合并成了一条主线：&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;结果 → 背景 → 自查 → 规矩 → 留给人&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id="_1"&gt;一、说清结果：给终点，不给步骤&lt;/h3&gt;
+&lt;p&gt;AI 越强，越需要先讲清楚“做成什么样算完成”。&lt;/p&gt;
+&lt;p&gt;Lauren Tan 提到一个很直接的点：概念和词汇越清楚，需求就越容易说清。最常见的反例是“改得好看一点”，这种描述没有标准，AI 只能瞎猜。&lt;/p&gt;
+&lt;p&gt;Boris Cherny 的做法也一样——不手把手规定步骤，而是给明确的终点。比如不说“修这个测试”，而是说“用 CI 数据排查并修复所有 flaky 测试的根因，每周持续跑，保持代码库健康”，让 AI 自己去规划路径。&lt;/p&gt;
+&lt;h3 id="ai"&gt;二、给足背景：你看见的，AI 未必看见&lt;/h3&gt;
+&lt;p&gt;人眼看到的界面、数据、约束、历史踩坑和环境信息，AI 并不天然知道。背景给得不全，返工就会成倍增加。&lt;/p&gt;
+&lt;p&gt;Boris 反复提到的做法，是用 MCP 工具和共享文档（比如 &lt;code&gt;PRODUCT.md&lt;/code&gt;、&lt;code&gt;DESIGN.md&lt;/code&gt;、&lt;code&gt;SECURITY.md&lt;/code&gt;）把上下文稳定地喂给 AI，而不是每次临时靠口头补充。很多时候我们默认“它应该知道”，其实它根本看不见。&lt;/p&gt;
+&lt;h3 id="ai_1"&gt;三、让 AI 自查：别让它自己出题、自己判卷&lt;/h3&gt;
+&lt;p&gt;视频引用了 Addy Osmani 的观点：如果题是它自己出的，歪着也能通过；自己挖的门自己过，检查就没有意义。&lt;/p&gt;
+&lt;p&gt;更可靠的做法，是用另一个 AI 交叉审，或者给它独立、可验证的手段——单测、截图、日志、端到端检查、模拟器等。Boris 也提到，给 Claude 接上验证自己产出的工具（Chrome 扩展、Docker、技能文件等），输出质量能拉开明显差距。&lt;/p&gt;
+&lt;h3 id="_2"&gt;四、把纠正变成规矩：同一个错只教一次&lt;/h3&gt;
+&lt;p&gt;每次纠正 AI 之后，把经验沉淀成持久规则，写进 &lt;code&gt;CLAUDE.md&lt;/code&gt; 或类似的共享文件里，避免下次重复交代。&lt;/p&gt;
+&lt;p&gt;Boris 团队的习惯是，只要看到 Claude 犯错，就立刻把规则补进共享的 &lt;code&gt;CLAUDE.md&lt;/code&gt;，全团队同步生效；Lauren Tan 也会把常见失败模式固化成技能或原则。少操心重复错误，才能腾出精力去提更难的任务目标。&lt;/p&gt;
+&lt;h3 id="_3"&gt;五、关键留给人：花钱、发布、删除、凭据&lt;/h3&gt;
+&lt;p&gt;高风险操作必须由人来最终确认。视频里给了一组对比数据：习惯性一路点“确认”的人，真正能识别危险操作的比例只有约 13.6%；而把低风险交给自动化放行、只在关键节点问人，拦截率能到 89%。&lt;/p&gt;
+&lt;p&gt;把确认留给真正不可逆的决策，而不是消耗在每一次琐碎弹窗里。&lt;/p&gt;
+&lt;h3 id="_4"&gt;落地方式&lt;/h3&gt;
+&lt;p&gt;视频最后给了一个挺实在的练手办法：挑一件你每周都会做的重复任务，按这五项填一遍——&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;结果：做成什么样算完成？&lt;/li&gt;
+&lt;li&gt;背景：它需要哪些上下文，有没有给全？&lt;/li&gt;
+&lt;li&gt;自查：靠什么外部手段验证结果？&lt;/li&gt;
+&lt;li&gt;规矩：改过的错有没有写进规则文件？&lt;/li&gt;
+&lt;li&gt;边界：哪些动作必须留给人确认？&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="_5"&gt;感想&lt;/h3&gt;
+&lt;p&gt;说实话，看完视频后我有点被戳到。
+以前总觉得“再多点确认”“再仔细一点”就够了，结果发现自己正在用最笨的方式对抗最快的工具。
+AI 越能干，越会放大人身上那些含糊、懒惰和侥幸。
+这五步与其说是技巧，不如说是在提醒：先把自己想清楚，再把事交给它。&lt;/p&gt;</content:encoded></item><item><title>免费域名注册与重定向实践：Yunamo × Cloudflare</title><link>https://www.futseyi.com/blog/yunamo-cloudflare-domain-redirect/</link><guid isPermaLink="true">https://www.futseyi.com/blog/yunamo-cloudflare-domain-redirect/</guid><pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate><description>刷 X 看到 这篇帖子 ，顺手去 Yunamo 注册了四个免费域名（ .loc.cc 和 .cmd.page ），全部做成个人主站 www.futseyi.com 的备用跳转入口，不动现有的 GitHub Pages 配置。</description><content:encoded>&lt;p&gt;刷 X 看到&lt;a href="https://x.com/Jonnyhlkw/status/2133109888100581488" rel="noopener noreferrer" target="_blank"&gt;这篇帖子&lt;/a&gt;，顺手去 Yunamo 注册了四个免费域名（&lt;code&gt;.loc.cc&lt;/code&gt; 和 &lt;code&gt;.cmd.page&lt;/code&gt;），全部做成个人主站 &lt;a href="https://www.futseyi.com/"&gt;www.futseyi.com&lt;/a&gt; 的备用跳转入口，不动现有的 GitHub Pages 配置。&lt;/p&gt;
 &lt;p&gt;实际接 Cloudflare 时发现这两种后缀走的不是同一套方案，中间还踩了个「拉平 @ CNAME」的坑，下面把两套 302 重定向配置记下来。&lt;/p&gt;
 &lt;h3 id="_1"&gt;为什么分成两种接法&lt;/h3&gt;
 &lt;p&gt;原本想把域名全托管到 Cloudflare DNS 统一配跳转，但 Cloudflare 添加独立区域时会校验 Public Suffix List（PSL）：&lt;code&gt;.loc.cc&lt;/code&gt; 可以直接走独立区域激活，&lt;code&gt;.cmd.page&lt;/code&gt; 不在 PSL 里，添加站点时直接被拒绝了。&lt;/p&gt;
@@ -201,7 +233,7 @@ sudo.cmd.page ─────┘
 &lt;li&gt;&lt;a href="https://developers.cloudflare.com/dns/cname-flattening/" rel="noopener noreferrer" target="_blank"&gt;Cloudflare — CNAME flattening&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://www.nodeloc.com/t/121893" rel="noopener noreferrer" target="_blank"&gt;Yunamo 域名使用状态及邮箱有效性校验公告&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;</content:encoded></item><item><title>Orca 接入 DeepSeek Harness：通过 ACP 复用账号认证</title><link>https://www.futseyi.com/blog/orca-deepseek-harness-acp/</link><guid isPermaLink="true">https://www.futseyi.com/blog/orca-deepseek-harness-acp/</guid><pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate><description>本机已登录 DeepSeek Harness Desktop，想通过 ACP 接入 Orca 并直接复用已有账号认证，不额外配 API Key。过程中先后解决了 Node.js 版本不兼容和 ACP 默认路由指向 API Key 的问题。</description><content:encoded>&lt;p&gt;本机已登录 DeepSeek Harness Desktop，想通过 ACP 接入 Orca 并直接复用已有账号认证，不额外配 API Key。过程中先后解决了 Node.js 版本不兼容和 ACP 默认路由指向 API Key 的问题。&lt;/p&gt;
-&lt;h3 id="1-nodejs-24"&gt;1. 升级 Node.js 到 24&lt;/h3&gt;
+&lt;h3 id="nodejs-24"&gt;升级 Node.js 到 24&lt;/h3&gt;
 &lt;p&gt;Orca 的 Chat 模式通过 &lt;code&gt;dsh --profile acp&lt;/code&gt; 启动，只需安装 DeepSeek Harness CLI（不依赖 &lt;code&gt;dsh-tui&lt;/code&gt;）：&lt;/p&gt;
 &lt;div data-lang="PowerShell" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;npm&lt;/span&gt; &lt;span class="n"&gt;install&lt;/span&gt; &lt;span class="n"&gt;-g&lt;/span&gt; &lt;span class="nv"&gt;@deepseek&lt;/span&gt;&lt;span class="n"&gt;-ai&lt;/span&gt;&lt;span class="p"&gt;/&lt;/span&gt;&lt;span class="n"&gt;dsh&lt;/span&gt;&lt;span class="nv"&gt;@latest&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
@@ -219,7 +251,7 @@ sudo.cmd.page ─────┘
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;升级后 &lt;code&gt;node -v&lt;/code&gt; 为 &lt;code&gt;v24.22.3&lt;/code&gt;，&lt;code&gt;dsh --version&lt;/code&gt; 正常。&lt;/p&gt;
-&lt;h3 id="2-orca"&gt;2. 定位 Orca 认证失败原因&lt;/h3&gt;
+&lt;h3 id="orca"&gt;定位 Orca 认证失败原因&lt;/h3&gt;
 &lt;p&gt;手动执行 &lt;code&gt;dsh --profile acp&lt;/code&gt; 无报错，但在 Orca 中新建 DeepSeek Harness 会话直接 &lt;code&gt;Failed&lt;/code&gt;，提示未登录或缺少认证。&lt;/p&gt;
 &lt;p&gt;分别测了 &lt;code&gt;web&lt;/code&gt; 和 &lt;code&gt;headless&lt;/code&gt; 模式：&lt;/p&gt;
 &lt;div data-lang="PowerShell" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;dsh&lt;/span&gt; &lt;span class="n"&gt;web&lt;/span&gt;
@@ -256,7 +288,7 @@ sudo.cmd.page ─────┘
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;这个问题在 Orca 仓库已有对应反馈（&lt;a href="https://github.com/stablyai/orca/issues/62094" rel="noopener noreferrer" target="_blank"&gt;stablyai/orca#62094&lt;/a&gt;）：DSH Desktop 登录后只会把 &lt;code&gt;deepseek-account&lt;/code&gt; 写进 &lt;code&gt;profiles/desktop/cordis.patch.yml&lt;/code&gt;，而 &lt;code&gt;acp&lt;/code&gt; profile 仍默认指向 &lt;code&gt;deepseek-official&lt;/code&gt;。&lt;/p&gt;
-&lt;h3 id="3-acp-profile"&gt;3. 覆盖 &lt;code&gt;acp&lt;/code&gt; Profile 配置&lt;/h3&gt;
+&lt;h3 id="acp-profile"&gt;覆盖 &lt;code&gt;acp&lt;/code&gt; Profile 配置&lt;/h3&gt;
 &lt;p&gt;DSH 在 &lt;code&gt;~/.dsh/profiles/&amp;lt;profile&amp;gt;/cordis.patch.yml&lt;/code&gt; 支持按 profile 单独覆盖配置。确认 &lt;code&gt;$env:USERPROFILE\.dsh\profiles\acp\cordis.patch.yml&lt;/code&gt; 初始为空数组 &lt;code&gt;[]&lt;/code&gt; 后，将两处 &lt;code&gt;provider&lt;/code&gt; 改为 &lt;code&gt;deepseek-account&lt;/code&gt;：&lt;/p&gt;
 &lt;div data-lang="PowerShell" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nv"&gt;$p&lt;/span&gt; &lt;span class="p"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"$env:USERPROFILE\.dsh\profiles\acp\cordis.patch.yml"&lt;/span&gt;
 
@@ -275,7 +307,7 @@ sudo.cmd.page ─────┘
 &lt;span class="sh"&gt;'@&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt; &lt;span class="nb"&gt;Set-Content&lt;/span&gt; &lt;span class="n"&gt;-Path&lt;/span&gt; &lt;span class="nv"&gt;$p&lt;/span&gt; &lt;span class="n"&gt;-Encoding&lt;/span&gt; &lt;span class="n"&gt;utf8&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
-&lt;h3 id="4"&gt;4. 验证&lt;/h3&gt;
+&lt;h3 id="_1"&gt;验证&lt;/h3&gt;
 &lt;p&gt;再次查看 &lt;code&gt;acp&lt;/code&gt; 实际生效配置：&lt;/p&gt;
 &lt;div data-lang="PowerShell" class="codehilite"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;dsh&lt;/span&gt; &lt;span class="p"&gt;-&lt;/span&gt;&lt;span class="n"&gt;-profile&lt;/span&gt; &lt;span class="n"&gt;acp&lt;/span&gt; &lt;span class="p"&gt;-&lt;/span&gt;&lt;span class="n"&gt;-dump-config&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt;
     &lt;span class="nb"&gt;Select-String&lt;/span&gt; &lt;span class="n"&gt;-Pattern&lt;/span&gt; &lt;span class="s2"&gt;"provider:|model:|agent-default-model"&lt;/span&gt;
